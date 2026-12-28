@@ -120,7 +120,7 @@ export default function Home() {
           <nav className={open ? "show" : ""} onClick={() => O(false)}>
             <a href="#kereso">Kereső</a>
             <a href="/uticelok">Úti célok</a><a href="/orszagok">Országok</a>
-            <a href="/magazin">Magazin</a>
+            <a href="/magazin">Magazin</a><a href="/utazastervezo">Utazástervező</a>
             <a href="#premium">
               <Crown size={16} /> Premium
             </a>
@@ -163,6 +163,7 @@ export default function Home() {
                 key={i}
                 aria-pressed={mode === i}
                 onClick={() => {
+                  if(i===2){window.location.href="/utazastervezo";return;}
                   M(i);
                   reset();
                 }}
