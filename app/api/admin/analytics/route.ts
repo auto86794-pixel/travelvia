@@ -1,0 +1,4 @@
+import {authorized} from '../../../admin/auth';
+import {db} from '../../../admin/db';
+export const dynamic='force-dynamic';
+export async function GET(){if(!await authorized())return new Response('Unauthorized',{status:401});try{const sql=db();const rows=await sql`SELECT partner_id,reference,day::text,currency,status,amount::text FROM travelvia_commissions ORDER BY day DESC`;const fields=['partner_id','reference','day','currency','status','amount'];const cell=(v:unknown)=>{let s=String(v??'');if(/^[\s]*[=+@-]|^[\t\r\n]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';};return new Response('\uFEFF'+[fields.join(';'),...rows.map(r=>fields.map(k=>cell(r[k])).join(';'))].join('\r\n'),{headers:{'Content-Type':'text/csv; charset=utf-8','Content-Disposition':'attachment; filename="travelvia-commissions.csv"','Cache-Control':'no-store'}});}catch{return new Response('Adatbázishiba',{status:503});}}
