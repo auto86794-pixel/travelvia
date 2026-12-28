@@ -45,3 +45,6 @@ Public route /ai-asszisztens. No new SQL. Local recommendations work without API
 
 ## 2.2 SEO & GEO
 Egyedi canonical és megosztási metaadatok a főoldalon, gyűjtőoldalakon, ország- és úti cél oldalakon. WebSite, BreadcrumbList, TouristDestination és CollectionPage strukturált adatok, látható GYIK és kapcsolódó útikalauzok. A sitemap meglévő nyilvános URL-jeit megtartja; az admin és API nincs benne. Nincs új SQL vagy API-kulcs. A Search Console-ban a sitemap.xml beküldése és URL-ellenőrzés szükséges. A költségbecslések nem élő árak. A keresési és AI-megjelenés nem garantált.
+
+## 2.3 Partnerközpont
+/admin/partners: kilenc partner, jelentkezési állapot, megjegyzés, jóváhagyott link és aktiválás. A meglévő 1.8 és 1.9 táblák használatosak. A régi környezeti változók alapértelmezésként megmaradnak; admin mentés felülírja őket. Booking.com esetén jóváhagyott link hiányában normál, nem affiliate keresés nyílik. Aktív affiliate link változtatás nélkül kerül átadásra; a cél és dátum nem feltétlenül kerül át. A kattintások átirányítási kérések, nem igazolt egyedi látogatók vagy foglalások. Automatikus jutalék API nincs, az 1.9 kézi elszámolása megmarad. AI aktiválás nem szükséges.
