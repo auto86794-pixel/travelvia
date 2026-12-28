@@ -1,5 +1,7 @@
 "use client";
 import { useState } from "react";
+import Comparison from "./Comparison";
+import {toggleComparison} from "./comparison";
 import {
   rank,
   selectOffers,
@@ -107,6 +109,7 @@ export default function Suggestions({
     style: styles[0],
     countries: [],
   };
+  const [selected, setSelected] = useState<string[]>([]);
   const [p, change] = useState<Profile>(valid(saved, today) ? saved : initial);
   const [count, more] = useState(3),
     [msg, set] = useState(
@@ -116,6 +119,7 @@ export default function Suggestions({
     ),
     [busy, wait] = useState(false);
   const update = (patch: Partial<Profile>) => {
+    setSelected([]);
     change({ ...p, ...patch });
     more(3);
     set("");
@@ -124,7 +128,7 @@ export default function Suggestions({
     wait(true);
     try {
       if (!(await savePreferences(clear ? null : p))) throw Error();
-      if (clear) change(initial);
+      if (clear) { change(initial); setSelected([]); }
       set(
         clear
           ? "Mentett beállítások törölve."
@@ -298,6 +302,8 @@ export default function Suggestions({
           </div>
           <p role="status">{results.length} úti cél · A szűrés a repülőjegy nélküli becslésre vonatkozik.</p>
           {!results.length && <p>Nincs megfelelő úti cél. Módosítsd a keretet vagy a szűrést.</p>}
+          {selected.length > 0 && <Comparison key={JSON.stringify([p,selected])} p={p} rows={selected.flatMap(slug=>all.filter(x=>x.d.slug===slug))} remove={slug=>setSelected(old=>old.filter(x=>x!==slug))} clear={()=>setSelected([])}/>}
+          <p>Válassz legfeljebb három úti célt az összehasonlításhoz ({selected.length}/3).</p>
           <div className="tv-cards">
             {results.slice(0, count).map(({ d, low, high, reasons }) => (
               <article key={d.slug}>
@@ -326,6 +332,8 @@ export default function Suggestions({
                           money(p.budget - high) +
                           "."}
                   </p>
+                  <button type="button" aria-pressed={selected.includes(d.slug)} disabled={selected.length>=3&&!selected.includes(d.slug)} onClick={()=>setSelected(old=>toggleComparison(old,d.slug))}>{selected.includes(d.slug)?"✓ Kijelölve – eltávolítás":"+ Összehasonlítás"}</button>
+                  {selected.includes(d.slug)&&<a href="#osszehasonlitas">Összehasonlítás megnyitása ↑</a>}
                   <Flight
                     key={JSON.stringify(p)}
                     p={p}

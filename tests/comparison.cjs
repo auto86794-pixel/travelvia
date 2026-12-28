@@ -1,0 +1,15 @@
+const assert=require('node:assert/strict');
+const ts=require('typescript');
+const fs=require('node:fs');
+const out={};
+new Function('exports',ts.transpileModule(fs.readFileSync(require.resolve('../app/fiok/comparison.ts'),'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS}}).outputText)(out);
+const {toggleComparison,comparisonCost,cheapestComplete}=out;
+assert.deepEqual(toggleComparison(['a','b','c'],'d'),['a','b','c']);
+assert.deepEqual(toggleComparison(['a','b','c'],'b'),['a','c']);
+assert.deepEqual(toggleComparison(['a'],'b'),['a','b']);
+assert.deepEqual(comparisonCost(100,200,50,300),{low:150,high:250,remaining:50,complete:true});
+assert.equal(comparisonCost(100,200,null,150).complete,false);
+assert.equal(comparisonCost(100,200,null,150).remaining,-50);
+assert.deepEqual(cheapestComplete([{slug:'a',high:200,complete:true},{slug:'b',high:100,complete:false}]),[]);
+assert.deepEqual(cheapestComplete([{slug:'a',high:200,complete:true},{slug:'b',high:100,complete:true}]),['b']);
+console.log('2.6.1 comparison OK');

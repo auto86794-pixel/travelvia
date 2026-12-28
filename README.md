@@ -99,3 +99,6 @@ A Vercel naplóban a [daily-prices] szűrő adja az összesítést. Az accepted 
 
 ## 2.6.0 – Ajánlatok továbbfejlesztése
 A fiók Neked ajánljuk modulja helyi költség szerinti szűrést, három rendezést és keretösszesítést kapott. A repülőjegy keresése külön, kérésre történik; a helyi becslés nem élő szállásár. Nincs új SQL vagy környezeti változó. A 2.5.3 cron változatlan.
+
+## 2.6.1
+My TravelVia → Neked ajánljuk: legfeljebb három cél összehasonlítása, azonos utazási paraméterekkel, külön indítható jegyárkereséssel. A helyi költségek becslések; hiányzó jegyár esetén nincs teljes költségrangsor. Nincs új SQL vagy környezeti változó. Teszt: `node tests/comparison.cjs`.

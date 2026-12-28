@@ -123,3 +123,9 @@
 .tv-offer-summary strong {font-size:20px;color:#163d34;}
 .tv-offer-controls {grid-template-columns:repeat(auto-fit,minmax(200px,1fr));}
 .tv-budget-tag {align-self:flex-start;border:1px solid #aac7bc;border-radius:8px;padding:4px 8px;font-size:13px;font-weight:700;color:#163d34;}
+.tv-comparison {margin:24px 0;padding:clamp(12px,2vw,24px);border:1px solid #aac7bc;border-radius:16px;background:#f7faf8;scroll-margin-top:24px;}
+.tv-comparison .tv-cards {grid-template-columns:repeat(3,minmax(0,1fr));}
+.tv-comparison .tv-cards article {border:1px solid #aac7bc;overflow-wrap:anywhere;}
+.tv-picks button[aria-pressed=true] {background:#fff;color:#11604c;border:1px solid #11604c;}
+@media(max-width:980px){.tv-comparison .tv-cards{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:660px){.tv-comparison .tv-cards{grid-template-columns:1fr;}}
