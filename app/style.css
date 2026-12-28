@@ -656,3 +656,25 @@ h1,
 .tv-profile-link{display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;background:#0b464b;color:#fff;padding:11px 16px;border-radius:28px;font-weight:750;font-size:14px;flex-shrink:0}.top nav{gap:clamp(10px,1.3vw,22px)}.top nav a{white-space:nowrap}.tv-account-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:20px;font-weight:750}.tv-account-hero{border-radius:24px;padding:clamp(28px,6vw,72px);color:white;background:linear-gradient(90deg,rgba(8,48,54,.96),rgba(8,48,54,.58)),url('/photos/santorini.webp') center/cover}.tv-account-hero h1{font-size:clamp(32px,5vw,58px);line-height:1.12;max-width:680px;margin:12px 0}.tv-account-hero small{letter-spacing:2px;color:#b9eadb;font-weight:750}.tv-account-hero p{max-width:550px;line-height:1.7}.tv-account-grid{gap:24px}.tv-account form{padding:clamp(18px,3vw,32px);border-radius:20px;box-shadow:0 8px 26px #103c430a}.tv-account form p{line-height:1.6}.tv-account label:has(input[type=checkbox]){display:flex;align-items:flex-start;gap:10px;line-height:1.5}.tv-account input[type=checkbox]{flex-shrink:0}.tv-account button{min-height:44px;font-weight:750}.tv-account-welcome{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:24px;overflow-wrap:anywhere}.tv-account-welcome form{padding:0;background:none;border:0;box-shadow:none}.tv-account [role=alert]{padding:14px;border:1px solid #d5a39a;border-radius:10px;margin-top:16px;color:#8b3023;background:#fff4ef}@media(max-width:1150px){.top .menu{display:block}.top nav{display:none}.top nav.show{position:absolute;top:100%;left:0;right:0;display:grid;background:white;padding:20px;gap:16px}.top .tv-profile-link{margin-left:auto}}@media(max-width:420px){.top{gap:8px;width:94%}.top .tv-profile-link{font-size:12px;padding:9px 10px;gap:5px}.top .brand{font-size:20px}.top .brand span{margin-right:5px}.tv-account{padding-block:24px}}
 
 .tv-dashboard{margin:24px 0;color:#173c35}.tv-dashboard-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}.tv-dashboard-stats>div,.tv-dashboard-next{background:#fff;border:1px solid #dce5df;border-radius:16px;padding:20px;min-width:0}.tv-dashboard-stats small{display:block;color:#52665e}.tv-dashboard-stats strong{display:block;font-size:clamp(20px,3vw,30px);overflow-wrap:anywhere;margin-top:8px}.tv-dashboard-next{margin-top:12px}.tv-dashboard-next nav{display:flex;flex-wrap:wrap;gap:12px}.tv-dashboard-next nav a{color:#145c49;text-decoration:underline;font-weight:600}.tv-dashboard-next h3{margin-top:0}
+.tv-account :is(form,label,details,section,div){min-width:0;overflow-wrap:anywhere}
+.tv-account :is(input,textarea,select,button){max-width:100%;font-size:16px}
+.tv-account input[type=checkbox]{accent-color:#17694f}
+.tv-typo,.tv-account [role=status]{background:#e2f5ec;border-radius:12px;padding:14px;margin:12px 0;line-height:1.55}
+.tv-typo button{display:block;margin:10px 0;overflow-wrap:anywhere}
+.tv-security{margin-top:24px;padding:22px;border-radius:18px;background:#edf3ef}
+.tv-security a{display:inline-block;text-decoration:underline;padding:10px 0}
+.tv-security form{background:none;border:none;padding:0;box-shadow:none}
+.tv-danger summary{cursor:pointer;color:#932d22;font-weight:700;padding:12px 0}
+.tv-danger button{background:#932d22}
+.tv-dashboard-next nav{position:static;padding-top:16px}
+.tv-dashboard-next strong{display:block;font-size:24px;margin:10px 0}
+@media(max-width:720px){
+.tv-account-grid{grid-template-columns:minmax(0,1fr);gap:10px}
+.tv-account form{margin:6px 0}
+.tv-dashboard-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tv-dashboard-stats>div{padding:12px}
+.tv-dashboard-next nav a{min-height:44px}
+.tv-account button{width:100%}
+.tv-account-grid input:not([type=checkbox]),.tv-account-grid select{min-height:46px}
+.tv-account-grid label:has(input[type=checkbox]){min-height:44px;align-items:center}
+}

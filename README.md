@@ -60,3 +60,11 @@ A telepítés előtt ellenőrizd a Neon sémát, majd futtasd a `sql/accounts-2.
 
 ## 2.4.2.1 Hotfix
 Safe account-mail diagnostics in Vercel runtime logs: search `[account-mail]`. No email addresses, tokens, API keys or raw provider responses are logged. No SQL migration. Retry activation after deployment.
+
+## 2.4.4 – Fiókvédelem és mobilnézet
+
+A 2.4.3-as verzióról frissítve nincs új SQL vagy környezeti változó. A /fiok oldalon a gyakori elírásokat javításra ajánljuk fel, az eredeti cím külön megerősítéssel megtartható. Az indulás napját budapesti idő szerint számoljuk.
+
+A Fiók és adatvédelem részben elérhető a személyes JSON-export és az összes munkamenet lezárása. A letöltött fájl személyes adatokat tartalmaz. A végleges törléshez a jelszó és külön jelölőnégyzet szükséges. A törlést csak erre létrehozott tesztfiókon próbáld ki.
+
+Telepítés után ellenőrizd a /fiok oldalt és a saját tesztcímedre küldött levél kézbesítését. Az aktiváló link megnyitása után a Megerősítés gomb véglegesíti az aktiválást.
