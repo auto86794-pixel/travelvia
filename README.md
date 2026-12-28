@@ -1,4 +1,4 @@
-# TravelVia 1.4
+# TravelVia 1.3
 
 A teljes csomag a projekt gyökerébe kerül. A .git, .env.local és a meglévő Vercel változók megmaradnak.
 Node 22.18+ vagy 24. Helyben npm ci, npm run dev. Ellenőrzés npm run build és node tests/check.mjs.
@@ -25,10 +25,5 @@ A képek helyi WebP változatok. A hiányzó városfotókat semleges repülőgé
 - athens https://images.unsplash.com/photo-1555993539-1732b0258235
 - dubai https://images.unsplash.com/photo-1512453979798-5ea266f8880c
 
-## 1.4 – Útiterv, szállás és admin
-A korábbi környezeti változók megmaradnak. A TravelVia Neon projektben a sql/stays.sql szerinti tábla már létezik. Másik telepítésnél a schema.sql után futtasd a stays.sql fájlt is.
-A Vercel Production környezetében a TRAVELVIA_ADMIN_KEY változó Sensitive típusú legyen. Használj jelszókezelővel generált egyedi, legalább 32 karakteres véletlen alfanumerikus értéket. Az értéket csak a jelszókezelőben és a Vercelben tárold. A kód minimum 20 karaktert vár. Beállítás nélkül az admin zárva marad. A változó hozzáadása után új telepítés szükséges.
-Az /admin útvonalhoz egy közös kezelőkulcs tartozik, nincs felhasználókezelés. Csak saját használatra javasolt. A kulcsot az oldal memóriában tartja kilépésig vagy újratöltésig. A marketingkomponens az adminoldalon nem indul el.
-A szállás rögzítéséhez add meg a járat célvárosának IATA-kódját (például IST), a pontos időszakot, a létszámot és az összes éjszaka teljes árát minden vendégre együtt. Kizárólag nyilvános HTTPS linket adj meg. A piszkozat a Közzététel után jelenik meg, az Elrejtés visszavonja. Az oldalt frissítsd a változások megjelenítéséhez. Az adatbázisban manuálisan karbantartott díjak változhatnak. A publikus lista legfeljebb 1000, az adminlista 500 sort kér le.
-Útiterv módban a város, érkezés, távozás, felnőttek és szűrők alapján a legolcsóbb egyező szállás kerül a járat mellé. A kalkuláció a járatok indulási napjait használja. Éjszakai járatnál külön ellenőrizd a tényleges bejelentkezést. Saját becslés esetén éjszakánként a teljes társaság díját add meg. A csillag vagy ellátás kiválasztása kizárja a saját becslést. Egyéb költség az egész útra vonatkozik. A két foglalás külön történik. A Booking.com keresőlinkhez nincs igazolt jutalék vagy automatikus szállásár.
-Teszt: node tests/stays.mjs
+## 1.4 – új tartalmi modul
+10 úti cél, magazin, 3 tájékoztató oldal, kibővített sitemap. Nincs új SQL. A NEXT_PUBLIC_BOOKING_PARTNER_URL csak jóváhagyott partnerlink lehet; megadása esetén általános céloldalra visz, nem továbbítja a keresési paramétereket. Üresen a normál Booking kereső működik, jutalék nem igazolt. Az üzemeltető és kapcsolat változókat töltsd ki, az adatkezelési szöveget véglegesítsd publikálás előtt. A Drive engedélyezését külön ellenőrizd a partnerfeltételek alapján. Kattintásmérés még nincs.

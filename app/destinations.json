@@ -1,0 +1,132 @@
+[
+  {
+    "slug": "roma",
+    "name": "Róma",
+    "country": "Olaszország",
+    "photo": "rome",
+    "sights": [
+      "Colosseum",
+      "Forum Romanum",
+      "Pantheon"
+    ],
+    "area": "Trastevere",
+    "tip": "A történelmi központ gyalog is bejárható. A népszerű műemlékekhez érdemes előre időpontot foglalni."
+  },
+  {
+    "slug": "athen",
+    "name": "Athén",
+    "country": "Görögország",
+    "photo": "athens",
+    "sights": [
+      "Akropolisz",
+      "Plaka",
+      "Ókori agora"
+    ],
+    "area": "Monastiraki",
+    "tip": "A régészeti helyszíneket nyáron reggel érdemes felkeresni."
+  },
+  {
+    "slug": "barcelona",
+    "name": "Barcelona",
+    "country": "Spanyolország",
+    "photo": "barcelona",
+    "sights": [
+      "Sagrada Família",
+      "Gótikus negyed",
+      "Montjuïc"
+    ],
+    "area": "Eixample",
+    "tip": "A metró jól összeköti a városrészeket. A Gaudí-épületekhez előzetes jegy ajánlott."
+  },
+  {
+    "slug": "isztambul",
+    "name": "Isztambul",
+    "country": "Törökország",
+    "photo": "istanbul",
+    "sights": [
+      "Hagia Sophia",
+      "Topkapı palota",
+      "Boszporusz"
+    ],
+    "area": "Sultanahmet",
+    "tip": "A kompokkal az európai és az ázsiai oldal is felfedezhető."
+  },
+  {
+    "slug": "parizs",
+    "name": "Párizs",
+    "country": "Franciaország",
+    "photo": "paris",
+    "sights": [
+      "Eiffel-torony",
+      "Louvre",
+      "Montmartre"
+    ],
+    "area": "Latin negyed",
+    "tip": "A múzeumok nyitvatartását és a jegyfoglalási feltételeket indulás előtt ellenőrizd."
+  },
+  {
+    "slug": "london",
+    "name": "London",
+    "country": "Egyesült Királyság",
+    "photo": "london",
+    "sights": [
+      "British Museum",
+      "Westminster",
+      "Tower Bridge"
+    ],
+    "area": "South Bank",
+    "tip": "A tömegközlekedés költségeit és a beutazási feltételeket külön ellenőrizd."
+  },
+  {
+    "slug": "szantorini",
+    "name": "Szantorini",
+    "country": "Görögország",
+    "photo": "santorini",
+    "sights": [
+      "Oia",
+      "Fira",
+      "Akrotiri"
+    ],
+    "area": "Fira",
+    "tip": "A szigeten a buszmenetrend szezonális; a naplementés helyszínek zsúfoltak lehetnek."
+  },
+  {
+    "slug": "dubaj",
+    "name": "Dubaj",
+    "country": "Egyesült Arab Emírségek",
+    "photo": "dubai",
+    "sights": [
+      "Burj Khalifa",
+      "Dubai Creek",
+      "Jumeirah"
+    ],
+    "area": "Dubai Marina",
+    "tip": "A nyári hőség miatt a szabadtéri programokat a hűvösebb órákra időzítsd."
+  },
+  {
+    "slug": "velence",
+    "name": "Velence",
+    "country": "Olaszország",
+    "photo": "italy",
+    "sights": [
+      "Szent Márk tér",
+      "Rialto híd",
+      "Dózse-palota"
+    ],
+    "area": "Cannaregio",
+    "tip": "A vízibuszok díjait és az esetleges belépési szabályokat előre ellenőrizd."
+  },
+  {
+    "slug": "budapest",
+    "name": "Budapest",
+    "country": "Magyarország",
+    "photo": "wing",
+    "sights": [
+      "Budai Vár",
+      "Parlament",
+      "Margitsziget"
+    ],
+    "area": "Belváros",
+    "tip": "A villamos és a metró kényelmesen összeköti a főbb látnivalókat."
+  }
+]

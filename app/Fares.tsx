@@ -1,7 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
 import { ArrowUpRight, Plane, CalendarDays, ChevronDown } from "lucide-react";
-import { pair, hotelLink, type Stay } from "./stays";
 import data from "./cities.json";
 export const cities: Record<string, string> = data;
 export const photos: Record<string, string> = {
@@ -53,18 +52,7 @@ export default function Fares({
   trip,
   people,
   budget,
-  home = false,
-  plan,
 }: {
-  home?: boolean;
-  plan?: {
-    night: number;
-    extra: number;
-    stars: number;
-    board: string;
-    stays: Stay[];
-    loaded: boolean;
-  };
   trip: Trip;
   people: number;
   budget: number;
@@ -125,38 +113,10 @@ export default function Fares({
     });
     return () => controller.abort();
   }, [trip]);
-  const all = state.rows
-    .map((r) => {
-      const nights = r.end
-        ? (Date.parse(r.end) - Date.parse(r.start)) / 86400000
-        : 0;
-      const stay =
-        plan &&
-        pair(
-          plan.stays,
-          r.city,
-          r.start,
-          r.end,
-          people,
-          plan.stars,
-          plan.board,
-        );
-      const estimate =
-        plan && !stay && !plan.board && !plan.stars && plan.night > 0
-          ? plan.night * nights
-          : 0;
-      const hotel = stay?.price || estimate;
-      const total = r.unit * people + hotel + (plan?.extra || 0);
-      return { ...r, nights, stay, hotel, total };
-    })
+  const matches = state.rows
     .filter(
       (r) =>
-        r.total <= budget &&
-        (!plan ||
-          (r.nights > 0 &&
-            plan.loaded &&
-            ((!plan.board && !plan.stars) || !!r.stay))) &&
-        (!home || r.nights > 0) &&
+        r.unit * people <= budget &&
         (stops === "all" ||
           (stops === "direct"
             ? r.out === 0 && r.inbound === 0
@@ -165,66 +125,47 @@ export default function Fares({
     .sort((a, b) =>
       sort === "date"
         ? a.start.localeCompare(b.start)
-        : (a.total - b.total) * (sort === "asc" ? 1 : -1),
+        : (a.unit - b.unit) * (sort === "asc" ? 1 : -1),
     );
-  const matches = home
-    ? origins
-        .map((o) => all.find((r) => r.from === o))
-        .filter((r): r is (typeof all)[number] => !!r)
-        .sort((a, b) => a.total - b.total)
-    : all;
-  if (home && !matches.length) return null;
   return (
     <section className="wrap results" aria-live="polite">
-      {home ? (
-        <>
-          <div className="kicker">KIEMELT REPÜLŐJEGYEK</div>
-          <h2>Kedvező utak két főre</h2>
-        </>
-      ) : (
-        <div className="row">
-          <h2>
-            {state.done && (!plan || plan.loaded)
-              ? matches.length + " találat"
-              : "Árak keresése…"}
-          </h2>
-          <div className="controls">
-            {!trip.direct && (
-              <select
-                aria-label="Átszállás"
-                value={stops}
-                onChange={(e) => {
-                  filter(e.target.value);
-                  more(12);
-                }}
-              >
-                <option value="all">Minden járat</option>
-                <option value="direct">Közvetlen</option>
-                <option value="stops">Átszállással</option>
-              </select>
-            )}
+      <div className="row">
+        <h2>{state.done ? matches.length + " találat" : "Árak keresése…"}</h2>
+        <div className="controls">
+          {!trip.direct && (
             <select
-              aria-label="Rendezés"
-              value={sort}
-              onChange={(e) => order(e.target.value)}
+              aria-label="Átszállás"
+              value={stops}
+              onChange={(e) => {
+                filter(e.target.value);
+                more(12);
+              }}
             >
-              <option value="asc">Legolcsóbb elöl</option>
-              <option value="desc">Legdrágább elöl</option>
-              <option value="date">Legkorábbi indulás</option>
+              <option value="all">Minden járat</option>
+              <option value="direct">Közvetlen</option>
+              <option value="stops">Átszállással</option>
             </select>
-          </div>
+          )}
+          <select
+            aria-label="Rendezés"
+            value={sort}
+            onChange={(e) => order(e.target.value)}
+          >
+            <option value="asc">Legolcsóbb elöl</option>
+            <option value="desc">Legdrágább elöl</option>
+            <option value="date">Legkorábbi indulás</option>
+          </select>
         </div>
-      )}
-      {!home &&
-        state.errors.map((error) => (
-          <p key={error} role="alert">
-            {error}
-          </p>
-        ))}
-      {state.done && (!plan || plan.loaded) && !matches.length && (
+      </div>
+      {state.errors.map((error) => (
+        <p key={error} role="alert">
+          {error}
+        </p>
+      ))}
+      {state.done && !matches.length && (
         <p>
           {state.rows.length
-            ? "Nincs egyezés. Emeld meg a keretet vagy módosítsd a szűrőket. Ellátási vagy csillagszűrővel csak rögzített szállások jelennek meg."
+            ? "Emeld meg a keretet vagy módosítsd a szűrőket."
             : "A korábbi keresések között nincs megjeleníthető ár. Próbálj rugalmas dátumot vagy másik indulási helyet."}
         </p>
       )}
@@ -244,9 +185,6 @@ export default function Fares({
           link.pathname = link.pathname.replace(/1$/, String(people));
           const stop = (x: number | null) =>
             x === 0 ? "közvetlen" : x == null ? "nincs adat" : x + " átszállás";
-          const hotelURL =
-            r.stay?.url ||
-            hotelLink(cities[r.city] || r.city, r.start, r.end, people);
           return (
             <article key={r.link + i}>
               <div
@@ -280,42 +218,6 @@ export default function Fares({
                     ? "Oda: " + stop(r.out) + " · Vissza: " + stop(r.inbound)
                     : "Oda: " + stop(r.out)}
                 </p>
-                {plan && (
-                  <div className="costs">
-                    <p>
-                      Repülőjegy · {people} fő <b>{ft(r.unit * people)}</b>
-                    </p>
-                    {r.stay && (
-                      <small>
-                        {r.stay.name} · {r.stay.stars} ★ · {r.stay.board}
-                      </small>
-                    )}
-                    <p>
-                      {r.stay
-                        ? "Rögzített szállás"
-                        : r.hotel
-                          ? "Saját becslés · " + n + " éj"
-                          : "Szállás"}
-                      <b>{r.hotel ? ft(r.hotel) : "Nincs megadva"}</b>
-                    </p>
-                    <p>
-                      Egyéb költség <b>{ft(plan.extra)}</b>
-                    </p>
-                    <p className="sum">
-                      {r.hotel ? "Becsült összeg" : "Szállás nélkül"}{" "}
-                      <strong>{ft(r.total)}</strong>
-                    </p>
-                    <small>
-                      {r.hotel ? "Becsült maradvány" : "Szállásra marad"} ·{" "}
-                      {ft(budget - r.total)}
-                      {!r.hotel
-                        ? " (" +
-                          ft(Math.floor((budget - r.total) / n)) +
-                          " / éj)"
-                        : ""}
-                    </small>
-                  </div>
-                )}
                 <a
                   target="_blank"
                   rel="sponsored noreferrer"
@@ -328,21 +230,13 @@ export default function Fares({
                   }
                 >
                   <div>
-                    <strong>
-                      {plan ? "Repülőjegy" : "≈ " + ft(r.unit * people)}
-                    </strong>
+                    <strong>≈ {ft(r.unit * people)}</strong>
                     <small>
                       {people} fő · {ft(r.unit)} / fő
                     </small>
                   </div>
                   <ArrowUpRight />
                 </a>
-                {r.end && n > 0 && (
-                  <a href={hotelURL} target="_blank" rel="noreferrer sponsored">
-                    {r.stay ? "Szállás ellenőrzése" : "Szállás keresése"}
-                    <ArrowUpRight />
-                  </a>
-                )}
               </div>
             </article>
           );

@@ -1,0 +1,4 @@
+import destinations from './destinations.json';
+export function EditorialNav(){return <div className="wrap editorial-nav"><a href="/">TravelVia – Kezdőlap</a><a href="/uticelok">Úti célok</a><a href="/magazin">Magazin</a></div>}
+export function DestinationGrid(){return <div className="editorial-grid">{destinations.map(d=><a className="editorial-card" key={d.slug} href={'/uticelok/'+d.slug}><img src={'/photos/'+d.photo+'.webp'} alt={d.photo==='wing'?'Utazási illusztráció':d.name+' – utazási illusztráció'}/><div><small>{d.country}</small><h3>{d.name}</h3><p>{d.tip}</p><strong>Útikalauz →</strong></div></a>)}</div>}
+export function SiteFooter(){return <footer className="editorial-footer">© TravelVia · 1.4 · A foglalás a szolgáltató oldalán történik.<div><a href="/tajekoztato/rolunk">Rólunk és kapcsolat</a><a href="/tajekoztato/partner">Partneri tájékoztató</a><a href="/tajekoztato/adatkezeles">Adatkezelés és sütik</a></div></footer>}
