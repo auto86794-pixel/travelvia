@@ -1,0 +1,3 @@
+import {authorized} from '../../admin/auth';
+import {db} from '../../admin/db';
+export async function GET(){if(!await authorized())return new Response('Unauthorized',{status:401});const sql=db();const rows=await sql`SELECT partner_id,day::text,clicks::text FROM travelvia_partner_clicks ORDER BY day DESC,partner_id`;return new Response('partner_id,day,clicks\n'+rows.map(r=>[String(r.partner_id).replace(/[^a-z0-9_-]/gi,''),r.day,r.clicks].join(',')).join('\n'),{headers:{'Content-Type':'text/csv; charset=utf-8','Content-Disposition':'attachment; filename="travelvia-clicks.csv"','Cache-Control':'no-store'}});}

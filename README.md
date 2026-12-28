@@ -36,3 +36,6 @@ A képek helyi WebP változatok. A hiányzó városfotókat semleges repülőgé
 
 ## 1.7 Marketplace
 Run `sql/marketplace-1.7.sql` in the existing Neon database for daily aggregate click counts. No personal identifiers are stored in this table. Counts are approximate, not unique visitors or conversions. If the database is unavailable the redirect still works. Activate only approved partners: set `TRAVELVIA_PARTNER_<ID>_URL` to the approved HTTPS link and `TRAVELVIA_PARTNER_<ID>_ENABLED=true`, then redeploy. See `.env.example`. No partner is enabled by default. Destination context is displayed locally, not appended to partner URLs. Confirm each program permits redirect-based tracking before enabling. No dashboard yet; query `SELECT * FROM public.travelvia_partner_clicks ORDER BY day DESC;` in Neon. Finalize legal notices and retention policy before activation.
+
+## 1.8 Admin Center
+Run sql/admin-1.8.sql, set TRAVELVIA_ADMIN_PASSWORD and TRAVELVIA_ADMIN_SECRET as server-only secrets, redeploy, then visit /admin. Existing partner environment settings remain fallback until an admin override is saved. Destination editing affects detail pages and their SEO descriptions, not static explorer/planner data. Articles appear on /magazin. CSV exports click counts, not revenue. Use a unique high-entropy password; login rate limiting is not included in this release.
