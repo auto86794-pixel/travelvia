@@ -1,3 +1,5 @@
+import BudgetPlanner from "./BudgetPlanner";
+import {validBudget,type Budget} from "./budget";
 import Watches from "./Watches";
 import Suggestions from "./Suggestions";
 import Email from "./Email";
@@ -37,6 +39,9 @@ export default async function Account({
     u && sql
       ? await sql`SELECT slug FROM travelvia_favorites WHERE user_id=${u.id}`
       : [];
+  let plans: {id:string;payload:Budget}[] = [];
+  let budgetAvailable=false;
+  if(u && sql) { try { const rows=await sql`SELECT id,payload FROM travelvia_budgets WHERE user_id=${u.id} ORDER BY updated_at DESC`; plans=rows.filter(r=>validBudget(r.payload)).map(r=>({id:String(r.id),payload:r.payload as Budget})); budgetAvailable=true; } catch {} }
   const today = new Intl.DateTimeFormat("sv-SE", {
     timeZone: "Europe/Budapest",
   }).format(new Date());
@@ -219,6 +224,7 @@ export default async function Account({
                 <p>Még nincs közelgő utazásod. Hozd létre az első tervedet!</p>
               )}
               <nav aria-label="Gyors műveletek">
+                <a href="#koltsegtervezo">Költségtervező</a>
                 <a href="#arfigyelo">Árfigyelő</a>
                 <a href="#ajanlatok">Neked ajánljuk</a>
                 <a href="#uj-utazas">+ Új utazás</a>
@@ -232,6 +238,7 @@ export default async function Account({
             saved={u.preferences}
             favorites={favorites.map((f) => f.slug)}
           />
+          <BudgetPlanner plans={plans} available={budgetAvailable}/>
           <Watches today={today} saved={u.preferences} />
           <div className="tv-account-grid">
             <form id="uj-utazas" action={trip}>

@@ -15,6 +15,7 @@ export async function GET() {
     await sql`SELECT slug FROM travelvia_favorites WHERE user_id=${user.id} ORDER BY slug`;
   const watches =
     await sql`SELECT kind,slug,origin,start_day::text,end_day::text,people,hotel,target,history,checked_at,status,alert_mode,alert_sent,alert_result FROM travelvia_watches WHERE user_id=${user.id}`;
+  const budgets=await sql`SELECT payload,updated_at FROM travelvia_budgets WHERE user_id=${user.id}`.catch(()=>[]);
   return Response.json(
     {
       email: user.email,
@@ -22,6 +23,7 @@ export async function GET() {
       trips,
       favorites,
       watches,
+      budgets,
     },
     {
       headers: {
