@@ -21,7 +21,7 @@ export async function current() {
   if (!token) return null;
   const sql = db();
   const rows =
-    await sql`SELECT u.id,u.email FROM travelvia_users u JOIN travelvia_sessions s ON s.user_id=u.id WHERE s.token_hash=${digest(token)} AND s.expires_at>now() AND u.email_verified_at IS NOT NULL`;
+    await sql`SELECT u.id,u.email,to_jsonb(u)->'travel_preferences' AS preferences FROM travelvia_users u JOIN travelvia_sessions s ON s.user_id=u.id WHERE s.token_hash=${digest(token)} AND s.expires_at>now() AND u.email_verified_at IS NOT NULL`;
   return rows[0] || null;
 }
 export async function session(id: string, passwordHash: string) {

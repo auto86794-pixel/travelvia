@@ -1,3 +1,4 @@
+import Suggestions from "./Suggestions";
 import Email from "./Email";
 import SessionGuard from "./SessionGuard";
 import { logoutAll } from "./actions";
@@ -217,12 +218,18 @@ export default async function Account({
                 <p>Még nincs közelgő utazásod. Hozd létre az első tervedet!</p>
               )}
               <nav aria-label="Gyors műveletek">
+                <a href="#ajanlatok">Neked ajánljuk</a>
                 <a href="#uj-utazas">+ Új utazás</a>
                 <a href="#mentett-utazasok">Mentett utazások</a>
                 <a href="/uticelok">Úti célok</a>
               </nav>
             </div>
           </section>
+          <Suggestions
+            today={today}
+            saved={u.preferences}
+            favorites={favorites.map((f) => f.slug)}
+          />
           <div className="tv-account-grid">
             <form id="uj-utazas" action={trip}>
               <h2>Új utazás</h2>
@@ -320,7 +327,7 @@ export default async function Account({
             <h2>Fiók és adatvédelem</h2>
             <p>
               <a href="/fiok/adataim" download>
-                Utazásaim, kedvenceim és e-mail-címem letöltése (JSON)
+                Fiókadataim és utazási beállításaim letöltése (JSON)
               </a>
             </p>
             <a href="/tajekoztato/adatkezeles">Adatkezelési tájékoztató</a>

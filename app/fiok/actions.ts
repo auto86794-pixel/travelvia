@@ -177,3 +177,36 @@ export async function consumeLink(f: FormData) {
   }
   redirect("/fiok?verified=1");
 }
+
+import { valid, type Profile } from "./ranking";
+export async function savePreferences(p: Profile | null) {
+  const u = await user();
+  if (
+    p !== null &&
+    !valid(
+      p,
+      new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Budapest" }),
+    )
+  )
+    return false;
+  try {
+    const sql = db();
+    const value = p
+      ? JSON.stringify({
+          origin: p.origin,
+          start: p.start,
+          end: p.end,
+          people: p.people,
+          budget: p.budget,
+          rate: p.rate,
+          style: p.style,
+          countries: p.countries,
+        })
+      : null;
+    const rows =
+      await sql`UPDATE travelvia_users SET travel_preferences=${value}::jsonb WHERE id=${u.id} RETURNING id`;
+    return rows.length === 1;
+  } catch {
+    return false;
+  }
+}

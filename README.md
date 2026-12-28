@@ -68,3 +68,9 @@ A 2.4.3-as verzióról frissítve nincs új SQL vagy környezeti változó. A /f
 A Fiók és adatvédelem részben elérhető a személyes JSON-export és az összes munkamenet lezárása. A letöltött fájl személyes adatokat tartalmaz. A végleges törléshez a jelszó és külön jelölőnégyzet szükséges. A törlést csak erre létrehozott tesztfiókon próbáld ki.
 
 Telepítés után ellenőrizd a /fiok oldalt és a saját tesztcímedre küldött levél kézbesítését. Az aktiváló link megnyitása után a Megerősítés gomb véglegesíti az aktiválást.
+
+## 2.5.1 – Neked ajánljuk
+
+A 2.4.4-es verzióról frissítve a mentéshez előbb futtasd le a Neon SQL Editorban a sql/preferences-2.5.1.sql fájlt a TravelVia adatbázison. Az egyetlen új oszlop opcionális, a művelet megismételhető. Nincs új környezeti változó. Teszteléshez futtasd a node tests/ranking.cjs és az npm run build parancsokat.
+
+A /fiok#ajanlatok blokk az 50 úti cél közül kihagyja az indulási várost. A számítás a két határnapot is beleszámolja. A napi EUR-becslés megosztott szállást, étkezést és helyi közlekedést fedez. A 400 Ft/EUR induló érték szerkeszthető tervezési feltételezés. Az ország és a stílus előny, más helyszínek is megjelenhetnek. A wellness, családi és luxuscímkék szerkesztői javaslatok. A keret összevetése először a helyi költségeket használja. Jegyár csak külön lekérésre kerül az összegbe, az elérhető városkódokra. A külső szálláskeresés a megadott létszámot felnőttként kezeli.

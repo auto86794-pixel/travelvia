@@ -14,7 +14,7 @@ export async function GET() {
   const favorites =
     await sql`SELECT slug FROM travelvia_favorites WHERE user_id=${user.id} ORDER BY slug`;
   return Response.json(
-    { email: user.email, trips, favorites },
+    { email: user.email, preferences:user.preferences, trips, favorites },
     {
       headers: {
         ...headers,
