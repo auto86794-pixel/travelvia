@@ -680,3 +680,4 @@ h1,
 }
 .ai-results button{display:block;margin:12px 0;padding:10px 14px;border:1px solid #17694f;border-radius:8px;background:#fff;color:#17694f;cursor:pointer;font-weight:650}.ai-results button[aria-pressed=true]{background:#17694f;color:#fff}
 @media print{body:has(.tv-itinerary) *{visibility:hidden}body:has(.tv-itinerary) .tv-itinerary,body:has(.tv-itinerary) .tv-itinerary *{visibility:visible}body:has(.tv-itinerary) .tv-itinerary{position:absolute;left:0;top:0;width:100%;color:#000;background:#fff}body:has(.tv-itinerary) .tv-plan-controls{display:none}body:has(.tv-itinerary) .ai-day{break-inside:avoid;box-shadow:none}}
+.guide-cost{width:100%;border-collapse:collapse;margin:1.2rem 0;text-align:left}.guide-cost caption{text-align:left;font-weight:600;margin-bottom:.6rem}.guide-cost th,.guide-cost td{padding:.7rem;border-bottom:1px solid #d8d8d8}.guide-cost th{font-weight:700}

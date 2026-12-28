@@ -111,3 +111,6 @@ Az /ai-asszisztens helyi szabályalapú számítást használ, külső AI API n�
 
 ## 2.8.0 – SEO/GEO
 A meglévő www.travelvia.hu canonical host változatlan. Deduplicált nyilvános sitemap, egységes robots, Organization/WebSite JSON-LD, morzsák, belső linkek, llms.txt. Nincs SQL vagy új környezeti változó. Telepítés után ellenőrizd a canonical host átirányítását, a sitemap.xml, robots.txt és llms.txt elérhetőségét, majd küldd be a sitemapet a Search Console-ban. Az llms.txt nem garantál AI-indexelést. A robots nem hozzáférés-védelem.
+
+## 2.8.1 – Útikalauzok
+Az 50 meglévő úti cél egyedi szerkesztői tanácsot, 3/5/7 napos helyi költségbecslést, magyarországi indulási keresőlinkeket és a látható GYIK-kal egyező FAQPage adatot kapott. A sitemap már automatikusan tartalmazza a destinations.json összes elemét; új duplikált útvonal nincs. A költségek a korábbi becslésekből számolódnak, nem élő árak. A közvetlen járatok elérhetősége nincs igazolva. Nincs új SQL, környezeti változó vagy fizetős API. A GYIK strukturált adat nem garantál Google rich result megjelenést.

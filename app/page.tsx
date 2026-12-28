@@ -1,5 +1,5 @@
 "use client";
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import {
   PlaneTakeoff,
   PlaneLanding,
@@ -76,6 +76,12 @@ export default function Home() {
     [trip, S] = useState<Trip | null>(null),
     [open, O] = useState(false),
     [seq, Q] = useState(0);
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search);
+    const origin = q.get("from"), target = q.get("to");
+    if (origin && origins.includes(origin)) F(origin);
+    if (target && target.length <= 100) T(target);
+  }, []);
   const dest = useRef<HTMLInputElement>(null);
   function reset() {
     S(null);
