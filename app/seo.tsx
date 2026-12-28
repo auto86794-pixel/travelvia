@@ -1,0 +1,5 @@
+import type {Metadata} from 'next';
+export const base='https://www.travelvia.hu';
+export function seo(title:string,description:string,path:string,photo='wing'):Metadata{return {title,description,alternates:{canonical:path},openGraph:{type:'website',locale:'hu_HU',siteName:'TravelVia',title,description,url:base+path,images:[{url:base+'/photos/'+photo+'.webp',alt:title}]},twitter:{card:'summary_large_image',title,description,images:[base+'/photos/'+photo+'.webp']}};}
+export function JsonLd({data}:{data:Record<string,unknown>}){return <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(data).replace(/</g,'\\u003c')}}/>;}
+export function Breadcrumb({items}:{items:{name:string,path:string}[]}){const all=[{name:'Kezdőlap',path:'/'},...items];return <><JsonLd data={{'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:all.map((x,i)=>({'@type':'ListItem',position:i+1,name:x.name,item:base+x.path}))}}/><nav aria-label="Morzsanavigáció" className="seo-breadcrumb">{all.map((x,i)=><span key={x.path}>{i>0?' / ':''}{i===all.length-1?<span aria-current="page">{x.name}</span>:<a href={x.path}>{x.name}</a>}</span>)}</nav></>;}

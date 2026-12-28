@@ -42,3 +42,6 @@ Run sql/admin-1.8.sql, set TRAVELVIA_ADMIN_PASSWORD and TRAVELVIA_ADMIN_SECRET a
 
 ## 2.0 Travel Assistant
 Public route /ai-asszisztens. No new SQL. Local recommendations work without API key. Optional OpenAI server-side generation: set TRAVELVIA_AI_API_KEY, TRAVELVIA_AI_MODEL and TRAVELVIA_AI_ENABLED=true only after configuring provider spending controls and external rate limiting; no distributed rate limiter is included. Update privacy notice before enabling external AI. Costs are estimates, not live fares. Origin is informational. Existing 1.9 database remains unchanged.
+
+## 2.2 SEO & GEO
+Egyedi canonical és megosztási metaadatok a főoldalon, gyűjtőoldalakon, ország- és úti cél oldalakon. WebSite, BreadcrumbList, TouristDestination és CollectionPage strukturált adatok, látható GYIK és kapcsolódó útikalauzok. A sitemap meglévő nyilvános URL-jeit megtartja; az admin és API nincs benne. Nincs új SQL vagy API-kulcs. A Search Console-ban a sitemap.xml beküldése és URL-ellenőrzés szükséges. A költségbecslések nem élő árak. A keresési és AI-megjelenés nem garantált.
