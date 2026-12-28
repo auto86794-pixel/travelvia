@@ -121,3 +121,12 @@ export function rank(p: Profile, favorites: string[]) {
         a.low - b.low,
     );
 }
+
+export type OfferFilter = "all" | "possible" | "within";
+export type OfferSort = "recommended" | "cheap" | "headroom";
+export function selectOffers(p: Profile, favorites: string[], filter: OfferFilter, sort: OfferSort) {
+  const rows = rank(p, favorites).filter(x => filter === "all" || (filter === "possible" ? x.low <= p.budget : x.high <= p.budget));
+  if (sort === "cheap") rows.sort((a,b) => a.low-b.low || a.high-b.high || b.score-a.score);
+  if (sort === "headroom") rows.sort((a,b) => a.high-b.high || a.low-b.low || b.score-a.score);
+  return rows;
+}

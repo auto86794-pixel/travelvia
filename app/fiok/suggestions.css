@@ -117,3 +117,9 @@
     appearance: none;
   }
 }
+
+.tv-offer-summary {display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0;}
+.tv-offer-summary > div {background:white;border:1px solid #aac7bc;border-radius:12px;padding:14px;display:grid;gap:4px;}
+.tv-offer-summary strong {font-size:20px;color:#163d34;}
+.tv-offer-controls {grid-template-columns:repeat(auto-fit,minmax(200px,1fr));}
+.tv-budget-tag {align-self:flex-start;border:1px solid #aac7bc;border-radius:8px;padding:4px 8px;font-size:13px;font-weight:700;color:#163d34;}

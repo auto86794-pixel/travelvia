@@ -2,6 +2,9 @@
 import { useState } from "react";
 import {
   rank,
+  selectOffers,
+  type OfferFilter,
+  type OfferSort,
   valid,
   airports,
   styles,
@@ -44,7 +47,7 @@ function Flight({
         signal: AbortSignal.timeout(15000),
       });
       if (!res.ok) throw Error();
-      const f = (await res.json()).fares?.[0];
+      const f = (await res.json()).fares?.filter((x: {unit: number}) => Number.isFinite(x.unit) && x.unit > 0).sort((a: {unit:number}, b: {unit:number}) => a.unit-b.unit)[0];
       if (!f) return set("Erre az időpontra nincs árunk.");
       show({ price: f.unit * p.people, link: f.link });
       set("");
@@ -133,8 +136,11 @@ export default function Suggestions({
       wait(false);
     }
   }
+  const [filter, setFilter] = useState<OfferFilter>("all");
+  const [sort, setSort] = useState<OfferSort>("recommended");
   const ok = valid(p, today),
-    results = ok ? rank(p, favorites) : [];
+    all = ok ? rank(p, favorites) : [],
+    results = ok ? selectOffers(p, favorites, filter, sort) : [];
   return (
     <section id="ajanlatok" className="tv-picks">
       <small>MY TRAVELVIA　 /　 ÚTI ÖTLETEK</small>
@@ -277,6 +283,21 @@ export default function Suggestions({
             megosztott szállást, étkezést és helyi közlekedést tartalmaz. Az
             árfolyam kézzel állítható. A jegyárak tájékoztató jellegűek.
           </p>
+          <div className="tv-offer-summary">
+            <div><small>Teljes keret</small><strong>{money(p.budget)}</strong></div>
+            <div><small>Helyi becslés teljesen belefér</small><strong>{all.filter(x => x.high <= p.budget).length} úti cél</strong></div>
+            <div><small>Alsó helyi becslés belefér</small><strong>{all.filter(x => x.low <= p.budget).length} úti cél</strong></div>
+          </div>
+          <div className="tv-fields tv-offer-controls">
+            <label>Keret szerinti szűrés<select value={filter} onChange={e => {setFilter(e.target.value as OfferFilter); more(3);}}>
+              <option value="all">Minden úti cél</option><option value="possible">Alsó helyi becslés belefér</option><option value="within">Teljes helyi becslés belefér</option>
+            </select></label>
+            <label>Rendezés<select value={sort} onChange={e => {setSort(e.target.value as OfferSort); more(3);}}>
+              <option value="recommended">Személyre szabott</option><option value="cheap">Legalacsonyabb helyi költség</option><option value="headroom">Legtöbb tartalék a jegyre</option>
+            </select></label>
+          </div>
+          <p role="status">{results.length} úti cél · A szűrés a repülőjegy nélküli becslésre vonatkozik.</p>
+          {!results.length && <p>Nincs megfelelő úti cél. Módosítsd a keretet vagy a szűrést.</p>}
           <div className="tv-cards">
             {results.slice(0, count).map(({ d, low, high, reasons }) => (
               <article key={d.slug}>
@@ -291,6 +312,7 @@ export default function Suggestions({
                     <a href={"/uticelok/" + d.slug}>{d.name} →</a>
                   </h3>
                   <p>{reasons.join(" · ") || "További ötlet"}</p>
+                  <span className="tv-budget-tag">{high <= p.budget ? "Helyi keretben" : low <= p.budget ? "Feltételesen belefér" : "Keret felett"}</span>
                   <small>Helyi költség összesen, jegy nélkül</small>
                   <b>
                     {money(low)} – {money(high)}

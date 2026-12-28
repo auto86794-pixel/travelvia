@@ -20,3 +20,11 @@ assert.equal(r[0].low,r[0].d.low*4*2*400)
 assert(r.find(x=>x.d.slug==='dubaj').reasons.includes('Ajánlott hónap'))
 assert.equal(rank(p,['rodosz'])[0].d.slug,'rodosz')
 console.log('OK')
+
+const {selectOffers}=out;
+const within=selectOffers(p,[],"within","cheap");
+assert(within.every(x=>x.high<=p.budget));
+assert(within.every((x,i)=>i===0||within[i-1].low<=x.low));
+assert(selectOffers({...p,budget:1},[],"possible","recommended").length===0);
+assert(selectOffers(p,[],"possible","headroom").every(x=>x.low<=p.budget));
+console.log('2.6.0 filters OK');
