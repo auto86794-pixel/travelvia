@@ -19,9 +19,10 @@ import {
   Menu,
   X,
 } from "lucide-react";
-import {DestinationGrid,SiteFooter} from "./Editorial";
+import {SiteFooter} from "./Editorial";
+import {DestinationHighlights} from "./uticelok/DestinationCards";
 import {hotelLink} from "./partner";
-import Fares, { cities, origins, photos, norm, type Trip } from "./Fares";
+import Fares, { cities, origins, norm, type Trip } from "./Fares";
 const featured = ["ROM", "ATH", "BCN", "IST", "PAR", "LON"];
 const popular = [
   ...featured,
@@ -53,19 +54,12 @@ const popular = [
   "DEB",
 ];
 const codes = [...new Set([...popular, ...Object.keys(cities)])];
-const labels = [
-  "Olaszország",
-  "Görögország",
-  "Spanyolország",
-  "Törökország",
-  "Franciaország",
-  "Egyesült Királyság",
-];
 const modes = ["Repülőjegy", "Szállás", "Útiterv"];
 export default function Home() {
   const [mode, M] = useState(0),
     [from, F] = useState("ALL"),
     [to, T] = useState(""),
+    [prefilledCode, setPrefilledCode] = useState(""),
     [date, D] = useState(""),
     [back, E] = useState(""),
     [round, R] = useState(true),
@@ -80,7 +74,12 @@ export default function Home() {
     const q = new URLSearchParams(window.location.search);
     const origin = q.get("from"), target = q.get("to");
     if (origin && origins.includes(origin)) F(origin);
-    if (target && target.length <= 100) T(target);
+    if (target && target.length <= 100) {
+      const code=norm(target);
+      if (/^[A-Z]{3}$/.test(code) && Object.hasOwn(cities,code)) {
+        T(cities[code]); setPrefilledCode(code);
+      } else T(target);
+    }
   }, []);
   const dest = useRef<HTMLInputElement>(null);
   function reset() {
@@ -95,7 +94,7 @@ export default function Home() {
         .slice(0, 20)
     : popular;
   const chosen = to.trim()
-    ? codes.find((k) => norm(cities[k]) === norm(to)) || norm(to)
+    ? prefilledCode || (Object.hasOwn(cities,norm(to)) ? norm(to) : codes.find((k) => norm(cities[k]) === norm(to)) || norm(to))
     : "";
   const flexible = mode !== 1;
   const ret = mode === 1 || round;
@@ -242,6 +241,7 @@ export default function Home() {
                   value={to}
                   onChange={(e) => {
                     T(e.target.value);
+                    setPrefilledCode("");
                     reset();
                   }}
                 />
@@ -387,38 +387,7 @@ export default function Home() {
             </small>
           </div>
         )}
-        <section className="wrap inspire" id="celok">
-          <div className="kicker">INSPIRÁCIÓ</div>
-          <h2>Merre indulnál?</h2>
-          <div className="grid">
-            {featured.map((c, i) => (
-              <button
-                key={c}
-                className="destination"
-                style={{
-                  backgroundImage:
-                    "linear-gradient(0deg,#032a32dc,transparent 70%),url(/photos/" +
-                    photos[c] +
-                    ".webp)",
-                }}
-                onClick={() => {
-                  T(cities[c]);
-                  reset();
-                  M(0);
-                  document.getElementById("kereso")?.scrollIntoView();
-                  dest.current?.focus({ preventScroll: true });
-                }}
-              >
-                <span>
-                  <small>{labels[i]}</small>
-                  {cities[c]}
-                </span>
-                <ArrowUpRight />
-              </button>
-            ))}
-          </div>
-        </section>
-        <section className="wrap editorial"><div className="kicker">UTAZÁSI MAGAZIN</div><h2>Útikalauzok és inspiráció</h2><DestinationGrid/><a className="editorial-cta" href="/magazin">Utazási magazin →</a></section>
+        <DestinationHighlights />
         <section className="wrap premium" id="premium">
           <div className="kicker">HAMAROSAN</div>
           <h2>TravelVia Premium</h2>Árfigyelés és személyre szabott útitervek.

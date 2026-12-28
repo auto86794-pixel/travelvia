@@ -1,0 +1,33 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {defaultFilters,filterDestinations,cost,relatedDestinations,selectDestinations,featuredSlugs,weekendSlugs,departureIdeas,flightSearchHref} from '../app/uticelok/discovery.ts';
+import {codes} from '../app/fiok/codes.ts';
+const all=JSON.parse(fs.readFileSync(new URL('../app/destinations.json',import.meta.url)));
+const cities=JSON.parse(fs.readFileSync(new URL('../app/cities.json',import.meta.url)));
+const f=(extra={})=>filterDestinations(all,{...defaultFilters,...extra});
+assert.equal(f().length,50);
+assert.equal(new Set(all.map(d=>d.slug)).size,50);
+assert.equal(f({query:'romA'})[0].slug,'roma');
+assert.equal(f({query:'parizs eiffel'})[0].slug,'parizs');
+assert(f({country:'Olaszország'}).every(d=>d.country==='Olaszország'));
+assert(f({style:'city'}).every(d=>['város','kultúra'].includes(d.category)));
+assert(f({style:'tengerpart'}).every(d=>d.category==='tengerpart'));
+assert.deepEqual(cost(all[0],3),{low:195,high:450});
+assert(f({days:3,budget:450}).some(d=>d.slug==='roma'));
+assert(!f({days:5,budget:450}).some(d=>d.slug==='roma'));
+assert(f({days:7,budget:1}).length===0);
+assert(f({query:'xyznotfound'}).length===0);
+const sorted=f({sort:'budget'}); assert(sorted.every((d,i)=>!i||d.high>=sorted[i-1].high));
+assert.deepEqual(f({country:'Olaszország',style:'tengerpart'}),[]);
+const related=relatedDestinations(all,all[0]); assert.equal(related.length,3); assert(related.every(d=>d.slug!=='roma'&&d.country==='Olaszország'));
+for(const slugs of [featuredSlugs,weekendSlugs,...departureIdeas.map(x=>x.slugs)]) assert.equal(selectDestinations(all,slugs).length,slugs.length);
+for(const o of departureIdeas) for(const slug of o.slugs){
+  assert(cities[codes[slug]]);
+  const url=new URL(flightSearchHref(o.code,codes[slug]),'https://example.test');
+  assert.equal(url.searchParams.get('from'),o.code);
+  assert.equal(url.searchParams.get('to'),codes[slug]);
+  assert.equal(url.hash,'#kereso');
+}
+assert.equal(flightSearchHref('ALL','BCN'),'/?from=ALL&to=BCN#kereso');
+for(const d of all) assert(fs.existsSync(new URL('../public/photos/'+d.photo+'.webp',import.meta.url)));
+console.log('TravelVia 2.8.2 discovery tests OK');

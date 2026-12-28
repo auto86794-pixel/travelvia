@@ -114,3 +114,10 @@ A meglévő www.travelvia.hu canonical host változatlan. Deduplicált nyilváno
 
 ## 2.8.1 – Útikalauzok
 Az 50 meglévő úti cél egyedi szerkesztői tanácsot, 3/5/7 napos helyi költségbecslést, magyarországi indulási keresőlinkeket és a látható GYIK-kal egyező FAQPage adatot kapott. A sitemap már automatikusan tartalmazza a destinations.json összes elemét; új duplikált útvonal nincs. A költségek a korábbi becslésekből számolódnak, nem élő árak. A közvetlen járatok elérhetősége nincs igazolva. Nincs új SQL, környezeti változó vagy fizetős API. A GYIK strukturált adat nem garantál Google rich result megjelenést.
+
+## 2.8.2 – Integrált úti cél felfedező
+A már meglévő Úti célok menüpont alatt mind az 50 útikalauz elérhető. A főoldali képes kártyák közvetlenül a kalauzokhoz és az előre kitöltött járatkeresőhöz vezetnek. A régi, ismétlődő inspirációs blokk helyett egységes kártyarendszer, hétvégi válogatás, valamint Debrecen és Budapest indulási ötletei jelennek meg. A magazin továbbra is önálló, a kalauzokhoz kapcsolódó tartalmi oldal.
+
+A katalógusban ország, utazási stílus, ékezetfüggetlen keresés, 3/5/7 napos helyi költségkeret és rendezés választható. A megadott EUR/fő keret a teljes kiválasztott időtartam felső helyi becslésével kerül összevetésre (szállás, étkezés, helyi közlekedés; repülőjegy nélkül). A hétvégi és indulási ötletek szerkesztői válogatások, nem élő menetrendi vagy népszerűségi adatok. Az egyedi városfotóval még nem rendelkező úti céloknál semleges grafikus kártya jelenik meg más város képének használata helyett. A kalauzok három kapcsolódó úti célt mutatnak és közvetlenül a megfelelő IATA-kóddal töltik ki a keresőt, ahol támogatott. A szűréshez nincs új API, SQL, környezeti változó vagy külső szolgáltatás. A sitemap URL-jei változatlanok.
+
+A 2.8.1 után cseréld a projektfájlokat a 2.8.2 csomagra és pushold a megszokott Git/Vercel folyamattal. Teszt: `node tests/discovery.mjs`, `npm run build`. Vercel után ellenőrizd a /, /uticelok, /uticelok/roma, /uticelok/praga, /sitemap.xml oldalakat és a debreceni/budapesti előre kitöltött keresést. A szűrőválasztás nem módosítja a canonical URL-t.

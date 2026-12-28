@@ -1,5 +1,7 @@
-import {seo,Breadcrumb} from '../seo';
+import {seo,Breadcrumb,JsonLd,base} from '../seo';
 import Explorer from '../Explorer';
 import {EditorialNav,SiteFooter} from '../Editorial';
-export const metadata=seo("Úti célok és útikalauzok | TravelVia","Ötven város és úti cél, látnivalók és gyakorlati utazási tippek.","/uticelok");
-export default function Page(){return <><EditorialNav/><main className="wrap editorial"><Breadcrumb items={[{name:"Úti célok",path:"/uticelok"}]}/><div className="kicker">FEDEZD FEL A VILÁGOT</div><h1>Úti célok</h1><p>Válassz úti célt, ismerd meg a látnivalókat és tervezd meg az utazást.</p><a href="/orszagok">Országok böngészése →</a><Explorer/></main><SiteFooter/></>}
+import destinations from '../destinations.json';
+import {WeekendIdeas,DepartureIdeas} from './DestinationCards';
+export const metadata=seo("Úti célok és útikalauzok | TravelVia","Ötven város és úti cél, látnivalók, utazási stílus és költségkeret szerinti szűrés, valamint gyakorlati utazási tippek.","/uticelok");
+export default function Page(){return <><EditorialNav/><main className="wrap editorial tv-discovery-page"><Breadcrumb items={[{name:"Úti célok",path:"/uticelok"}]}/><JsonLd data={{'@context':'https://schema.org','@type':'CollectionPage',name:'TravelVia – Úti célok',url:base+'/uticelok',mainEntity:{'@type':'ItemList',itemListElement:destinations.map((d,i)=>({'@type':'ListItem',position:i+1,name:d.name,url:base+'/uticelok/'+d.slug}))}}}/><div className="tv-discovery-hero"><div><h1>Úti célok</h1><p>{destinations.length} útikalauz, látnivalók, költségbecslések és utazási ötletek egy helyen.</p><a className="editorial-cta" href="#felfedezes">Úti cél keresése ↓</a><a className="tv-discovery-hero-link" href="/orszagok">Országok böngészése ↗</a></div></div><Explorer/><WeekendIdeas/><DepartureIdeas/></main><SiteFooter/></>}
