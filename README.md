@@ -27,3 +27,6 @@ A képek helyi WebP változatok. A hiányzó városfotókat semleges repülőgé
 
 ## 1.4 – új tartalmi modul
 10 úti cél, magazin, 3 tájékoztató oldal, kibővített sitemap. Nincs új SQL. A NEXT_PUBLIC_BOOKING_PARTNER_URL csak jóváhagyott partnerlink lehet; megadása esetén általános céloldalra visz, nem továbbítja a keresési paramétereket. Üresen a normál Booking kereső működik, jutalék nem igazolt. Az üzemeltető és kapcsolat változókat töltsd ki, az adatkezelési szöveget véglegesítsd publikálás előtt. A Drive engedélyezését külön ellenőrizd a partnerfeltételek alapján. Kattintásmérés még nincs.
+
+## 1.5 Destination Explorer
+50 úti cél, 20 ország, kereső és kategóriaszűrő, szezonális ajánlások és szerkesztői napi költségbecslések. Az új célok saját fotó nélkül jelennek meg. A katalógus statikus JSON; a meglévő Neon gyorsítótár változatlan. Affiliate mérés későbbi verzióban. Új SQL vagy környezeti változó nem szükséges.

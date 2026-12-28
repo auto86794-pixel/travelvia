@@ -10,7 +10,11 @@
       "Pantheon"
     ],
     "area": "Trastevere",
-    "tip": "A történelmi központ gyalog is bejárható. A népszerű műemlékekhez érdemes előre időpontot foglalni."
+    "tip": "A történelmi központ gyalog is bejárható. A népszerű műemlékekhez érdemes előre időpontot foglalni.",
+    "category": "kultúra",
+    "season": "május–június, szeptember",
+    "low": 65,
+    "high": 150
   },
   {
     "slug": "athen",
@@ -23,7 +27,11 @@
       "Ókori agora"
     ],
     "area": "Monastiraki",
-    "tip": "A régészeti helyszíneket nyáron reggel érdemes felkeresni."
+    "tip": "A régészeti helyszíneket nyáron reggel érdemes felkeresni.",
+    "category": "kultúra",
+    "season": "május–június, szeptember",
+    "low": 65,
+    "high": 150
   },
   {
     "slug": "barcelona",
@@ -36,7 +44,11 @@
       "Montjuïc"
     ],
     "area": "Eixample",
-    "tip": "A metró jól összeköti a városrészeket. A Gaudí-épületekhez előzetes jegy ajánlott."
+    "tip": "A metró jól összeköti a városrészeket. A Gaudí-épületekhez előzetes jegy ajánlott.",
+    "category": "kultúra",
+    "season": "május–június, szeptember",
+    "low": 65,
+    "high": 150
   },
   {
     "slug": "isztambul",
@@ -49,7 +61,11 @@
       "Boszporusz"
     ],
     "area": "Sultanahmet",
-    "tip": "A kompokkal az európai és az ázsiai oldal is felfedezhető."
+    "tip": "A kompokkal az európai és az ázsiai oldal is felfedezhető.",
+    "category": "kultúra",
+    "season": "május–június, szeptember",
+    "low": 65,
+    "high": 150
   },
   {
     "slug": "parizs",
@@ -62,7 +78,11 @@
       "Montmartre"
     ],
     "area": "Latin negyed",
-    "tip": "A múzeumok nyitvatartását és a jegyfoglalási feltételeket indulás előtt ellenőrizd."
+    "tip": "A múzeumok nyitvatartását és a jegyfoglalási feltételeket indulás előtt ellenőrizd.",
+    "category": "kultúra",
+    "season": "május–június, szeptember",
+    "low": 100,
+    "high": 200
   },
   {
     "slug": "london",
@@ -75,7 +95,11 @@
       "Tower Bridge"
     ],
     "area": "South Bank",
-    "tip": "A tömegközlekedés költségeit és a beutazási feltételeket külön ellenőrizd."
+    "tip": "A tömegközlekedés költségeit és a beutazási feltételeket külön ellenőrizd.",
+    "category": "kultúra",
+    "season": "május–június, szeptember",
+    "low": 100,
+    "high": 200
   },
   {
     "slug": "szantorini",
@@ -88,7 +112,11 @@
       "Akrotiri"
     ],
     "area": "Fira",
-    "tip": "A szigeten a buszmenetrend szezonális; a naplementés helyszínek zsúfoltak lehetnek."
+    "tip": "A szigeten a buszmenetrend szezonális; a naplementés helyszínek zsúfoltak lehetnek.",
+    "category": "tengerpart",
+    "season": "május–június, szeptember",
+    "low": 65,
+    "high": 150
   },
   {
     "slug": "dubaj",
@@ -101,7 +129,11 @@
       "Jumeirah"
     ],
     "area": "Dubai Marina",
-    "tip": "A nyári hőség miatt a szabadtéri programokat a hűvösebb órákra időzítsd."
+    "tip": "A nyári hőség miatt a szabadtéri programokat a hűvösebb órákra időzítsd.",
+    "category": "kultúra",
+    "season": "november–március",
+    "low": 100,
+    "high": 200
   },
   {
     "slug": "velence",
@@ -114,7 +146,11 @@
       "Dózse-palota"
     ],
     "area": "Cannaregio",
-    "tip": "A vízibuszok díjait és az esetleges belépési szabályokat előre ellenőrizd."
+    "tip": "A vízibuszok díjait és az esetleges belépési szabályokat előre ellenőrizd.",
+    "category": "kultúra",
+    "season": "május–június, szeptember",
+    "low": 65,
+    "high": 150
   },
   {
     "slug": "budapest",
@@ -127,6 +163,690 @@
       "Margitsziget"
     ],
     "area": "Belváros",
-    "tip": "A villamos és a metró kényelmesen összeköti a főbb látnivalókat."
+    "tip": "A villamos és a metró kényelmesen összeköti a főbb látnivalókat.",
+    "category": "kultúra",
+    "season": "május–június, szeptember",
+    "low": 65,
+    "high": 150
+  },
+  {
+    "slug": "firenze",
+    "name": "Firenze",
+    "country": "Olaszország",
+    "photo": "wing",
+    "sights": [
+      "Uffizi",
+      "Dóm",
+      "Ponte Vecchio"
+    ],
+    "area": "Santa Maria Novella",
+    "tip": "Firenze felfedezéséhez jó kiindulópont Santa Maria Novella. A(z) Uffizi látogatása előtt ellenőrizd a nyitvatartást és a jegyeket.",
+    "category": "kultúra",
+    "season": "április–június, szeptember–október",
+    "low": 90,
+    "high": 160
+  },
+  {
+    "slug": "milano",
+    "name": "Milánó",
+    "country": "Olaszország",
+    "photo": "wing",
+    "sights": [
+      "Dóm",
+      "Brera",
+      "Sforza-kastély"
+    ],
+    "area": "Brera",
+    "tip": "Milánó felfedezéséhez jó kiindulópont Brera. A(z) Dóm látogatása előtt ellenőrizd a nyitvatartást és a jegyeket.",
+    "category": "város",
+    "season": "április–június",
+    "low": 100,
+    "high": 180
+  },
+  {
+    "slug": "napoly",
+    "name": "Nápoly",
+    "country": "Olaszország",
+    "photo": "wing",
+    "sights": [
+      "Régészeti múzeum",
+      "Spaccanapoli",
+      "Castel dell’Ovo"
+    ],
+    "area": "Chiaia",
+    "tip": "Nápoly felfedezéséhez jó kiindulópont Chiaia. A(z) Régészeti múzeum látogatása előtt ellenőrizd a nyitvatartást és a jegyeket.",
+    "category": "kultúra",
+    "season": "április–június",
+    "low": 70,
+    "high": 130
+  },
+  {
+    "slug": "szaloniki",
+    "name": "Szaloniki",
+    "country": "Görögország",
+    "photo": "wing",
+    "sights": [
+      "Fehér torony",
+      "Rotunda",
+      "Ano Poli"
+    ],
+    "area": "Ladadika",
+    "tip": "Szaloniki felfedezéséhez jó kiindulópont Ladadika. A(z) Fehér torony látogatása előtt ellenőrizd a nyitvatartást és a jegyeket.",
+    "category": "kultúra",
+    "season": "május–június",
+    "low": 65,
+    "high": 120
+  },
+  {
+    "slug": "rodosz",
+    "name": "Rodosz",
+    "country": "Görögország",
+    "photo": "wing",
+    "sights": [
+      "Óváros",
+      "Lindosz",
+      "Mandraki"
+    ],
+    "area": "Rodosz város",
+    "tip": "Rodosz felfedezéséhez jó kiindulópont Rodosz város. A(z) Óváros látogatása előtt ellenőrizd a nyitvatartást és a jegyeket.",
+    "category": "tengerpart",
+    "season": "május–szeptember",
+    "low": 75,
+    "high": 150
+  },
+  {
+    "slug": "madrid",
+    "name": "Madrid",
+    "country": "Spanyolország",
+    "photo": "wing",
+    "sights": [
+      "Prado",
+      "Retiro",
+      "Királyi palota"
+    ],
+    "area": "Sol",
+    "tip": "Madrid felfedezéséhez jó kiindulópont Sol. A(z) Prado látogatása előtt ellenőrizd a nyitvatartást és a jegyeket.",
+    "category": "kultúra",
+    "season": "április–május",
+    "low": 85,
+    "high": 160
+  },
+  {
+    "slug": "valencia",
+    "name": "Valencia",
+    "country": "Spanyolország",
+    "photo": "wing",
+    "sights": [
+      "Művészetek városa",
+      "Központi piac",
+      "Malvarrosa"
+    ],
+    "area": "Ruzafa",
+    "tip": "Valencia felfedezéséhez jó kiindulópont Ruzafa. A(z) Művészetek városa látogatása előtt ellenőrizd a nyitvatartást és a jegyeket.",
+    "category": "tengerpart",
+    "season": "május–június",
+    "low": 75,
+    "high": 140
+  },
+  {
+    "slug": "sevilla",
+    "name": "Sevilla",
+    "country": "Spanyolország",
+    "photo": "wing",
+    "sights": [
+      "Alcázar",
+      "Katedrális",
+      "Plaza de España"
+    ],
+    "area": "Santa Cruz",
+    "tip": "Sevilla felfedezéséhez jó kiindulópont Santa Cruz. A(z) Alcázar látogatása előtt ellenőrizd a nyitvatartást és a jegyeket.",
+    "category": "kultúra",
+    "season": "március–május",
+    "low": 75,
+    "high": 140
+  },
+  {
+    "slug": "nizza",
+    "name": "Nizza",
+    "country": "Franciaország",
+    "photo": "wing",
+    "sights": [
+      "Promenade des Anglais",
+      "Óváros",
+      "Várhegy"
+    ],
+    "area": "Óváros",
+    "tip": "Nizza felfedezéséhez jó kiindulópont Óváros. A(z) Promenade des Anglais látogatása előtt ellenőrizd a nyitvatartást és a jegyeket.",
+    "category": "tengerpart",
+    "season": "május–szeptember",
+    "low": 100,
+    "high": 190
+  },
+  {
+    "slug": "lyon",
+    "name": "Lyon",
+    "country": "Franciaország",
+    "photo": "wing",
+    "sights": [
+      "Vieux Lyon",
+      "Fourvière",
+      "Parc de la Tête d’Or"
+    ],
+    "area": "Presqu’île",
+    "tip": "Lyon felfedezéséhez jó kiindulópont Presqu’île. A(z) Vieux Lyon látogatása előtt ellenőrizd a nyitvatartást és a jegyeket.",
+    "category": "város",
+    "season": "május–június",
+    "low": 85,
+    "high": 160
+  },
+  {
+    "slug": "edinburgh",
+    "name": "Edinburgh",
+    "country": "Egyesült Királyság",
+    "photo": "wing",
+    "sights": [
+      "Vár",
+      "Royal Mile",
+      "Arthur’s Seat"
+    ],
+    "area": "Old Town",
+    "tip": "Edinburgh felfedezéséhez jó kiindulópont Old Town. A(z) Vár látogatása előtt ellenőrizd a nyitvatartást és a jegyeket.",
+    "category": "kultúra",
+    "season": "május–szeptember",
+    "low": 100,
+    "high": 190
+  },
+  {
+    "slug": "antalya",
+    "name": "Antalya",
+    "country": "Törökország",
+    "photo": "wing",
+    "sights": [
+      "Kaleiçi",
+      "Konyaaltı",
+      "Düden-vízesés"
+    ],
+    "area": "Kaleiçi",
+    "tip": "Antalya felfedezéséhez jó kiindulópont Kaleiçi. A(z) Kaleiçi látogatása előtt ellenőrizd a nyitvatartást és a jegyeket.",
+    "category": "tengerpart",
+    "season": "április–június",
+    "low": 55,
+    "high": 120
+  },
+  {
+    "slug": "abu-dzabi",
+    "name": "Abu-Dzabi",
+    "country": "Egyesült Arab Emírségek",
+    "photo": "wing",
+    "sights": [
+      "Sejk Zájed mecset",
+      "Louvre Abu Dhabi",
+      "Corniche"
+    ],
+    "area": "Corniche",
+    "tip": "Abu-Dzabi felfedezéséhez jó kiindulópont Corniche. A(z) Sejk Zájed mecset látogatása előtt ellenőrizd a nyitvatartást és a jegyeket.",
+    "category": "város",
+    "season": "november–március",
+    "low": 100,
+    "high": 200
+  },
+  {
+    "slug": "debrecen",
+    "name": "Debrecen",
+    "country": "Magyarország",
+    "photo": "wing",
+    "sights": [
+      "Nagytemplom",
+      "Nagyerdő",
+      "Déri Múzeum"
+    ],
+    "area": "Belváros",
+    "tip": "Debrecen felfedezéséhez jó kiindulópont Belváros. A(z) Nagytemplom látogatása előtt ellenőrizd a nyitvatartást és a jegyeket.",
+    "category": "város",
+    "season": "május–szeptember",
+    "low": 50,
+    "high": 100
+  },
+  {
+    "slug": "pecs",
+    "name": "Pécs",
+    "country": "Magyarország",
+    "photo": "wing",
+    "sights": [
+      "Székesegyház",
+      "Zsolnay-negyed",
+      "Ókeresztény sírkamrák"
+    ],
+    "area": "Belváros",
+    "tip": "Pécs felfedezéséhez jó kiindulópont Belváros. A(z) Székesegyház látogatása előtt ellenőrizd a nyitvatartást és a jegyeket.",
+    "category": "kultúra",
+    "season": "április–október",
+    "low": 50,
+    "high": 100
+  },
+  {
+    "slug": "becs",
+    "name": "Bécs",
+    "country": "Ausztria",
+    "photo": "wing",
+    "sights": [
+      "Schönbrunn",
+      "Belvedere",
+      "Stephansdom"
+    ],
+    "area": "Leopoldstadt",
+    "tip": "Bécs felfedezéséhez jó kiindulópont Leopoldstadt. A(z) Schönbrunn látogatása előtt ellenőrizd a nyitvatartást és a jegyeket.",
+    "category": "kultúra",
+    "season": "április–június",
+    "low": 95,
+    "high": 180
+  },
+  {
+    "slug": "salzburg",
+    "name": "Salzburg",
+    "country": "Ausztria",
+    "photo": "wing",
+    "sights": [
+      "Hohensalzburg",
+      "Mirabell",
+      "Getreidegasse"
+    ],
+    "area": "Altstadt",
+    "tip": "Salzburg felfedezéséhez jó kiindulópont Altstadt. A(z) Hohensalzburg látogatása előtt ellenőrizd a nyitvatartást és a jegyeket.",
+    "category": "kultúra",
+    "season": "május–szeptember",
+    "low": 100,
+    "high": 180
+  },
+  {
+    "slug": "berlin",
+    "name": "Berlin",
+    "country": "Németország",
+    "photo": "wing",
+    "sights": [
+      "Brandenburgi kapu",
+      "Múzeumsziget",
+      "East Side Gallery"
+    ],
+    "area": "Mitte",
+    "tip": "Berlin felfedezéséhez jó kiindulópont Mitte. A(z) Brandenburgi kapu látogatása előtt ellenőrizd a nyitvatartást és a jegyeket.",
+    "category": "város",
+    "season": "május–szeptember",
+    "low": 85,
+    "high": 160
+  },
+  {
+    "slug": "munchen",
+    "name": "München",
+    "country": "Németország",
+    "photo": "wing",
+    "sights": [
+      "Marienplatz",
+      "Englischer Garten",
+      "Deutsches Museum"
+    ],
+    "area": "Altstadt",
+    "tip": "München felfedezéséhez jó kiindulópont Altstadt. A(z) Marienplatz látogatása előtt ellenőrizd a nyitvatartást és a jegyeket.",
+    "category": "város",
+    "season": "május–szeptember",
+    "low": 100,
+    "high": 180
+  },
+  {
+    "slug": "hamburg",
+    "name": "Hamburg",
+    "country": "Németország",
+    "photo": "wing",
+    "sights": [
+      "Speicherstadt",
+      "Elbphilharmonie",
+      "Alster"
+    ],
+    "area": "HafenCity",
+    "tip": "Hamburg felfedezéséhez jó kiindulópont HafenCity. A(z) Speicherstadt látogatása előtt ellenőrizd a nyitvatartást és a jegyeket.",
+    "category": "város",
+    "season": "május–szeptember",
+    "low": 90,
+    "high": 170
+  },
+  {
+    "slug": "lisszabon",
+    "name": "Lisszabon",
+    "country": "Portugália",
+    "photo": "wing",
+    "sights": [
+      "Belém-torony",
+      "Alfama",
+      "Jeromos-kolostor"
+    ],
+    "area": "Baixa",
+    "tip": "Lisszabon felfedezéséhez jó kiindulópont Baixa. A(z) Belém-torony látogatása előtt ellenőrizd a nyitvatartást és a jegyeket.",
+    "category": "kultúra",
+    "season": "április–június",
+    "low": 75,
+    "high": 145
+  },
+  {
+    "slug": "porto",
+    "name": "Porto",
+    "country": "Portugália",
+    "photo": "wing",
+    "sights": [
+      "Ribeira",
+      "Dom Luís híd",
+      "São Bento pályaudvar"
+    ],
+    "area": "Cedofeita",
+    "tip": "Porto felfedezéséhez jó kiindulópont Cedofeita. A(z) Ribeira látogatása előtt ellenőrizd a nyitvatartást és a jegyeket.",
+    "category": "város",
+    "season": "május–szeptember",
+    "low": 65,
+    "high": 130
+  },
+  {
+    "slug": "praga",
+    "name": "Prága",
+    "country": "Csehország",
+    "photo": "wing",
+    "sights": [
+      "Károly híd",
+      "Vár",
+      "Óvárosi tér"
+    ],
+    "area": "Malá Strana",
+    "tip": "Prága felfedezéséhez jó kiindulópont Malá Strana. A(z) Károly híd látogatása előtt ellenőrizd a nyitvatartást és a jegyeket.",
+    "category": "kultúra",
+    "season": "április–június",
+    "low": 65,
+    "high": 130
+  },
+  {
+    "slug": "brno",
+    "name": "Brno",
+    "country": "Csehország",
+    "photo": "wing",
+    "sights": [
+      "Špilberk",
+      "Villa Tugendhat",
+      "Szabadság tér"
+    ],
+    "area": "Belváros",
+    "tip": "Brno felfedezéséhez jó kiindulópont Belváros. A(z) Špilberk látogatása előtt ellenőrizd a nyitvatartást és a jegyeket.",
+    "category": "város",
+    "season": "május–szeptember",
+    "low": 55,
+    "high": 105
+  },
+  {
+    "slug": "krakko",
+    "name": "Krakkó",
+    "country": "Lengyelország",
+    "photo": "wing",
+    "sights": [
+      "Wawel",
+      "Főtér",
+      "Kazimierz"
+    ],
+    "area": "Kazimierz",
+    "tip": "Krakkó felfedezéséhez jó kiindulópont Kazimierz. A(z) Wawel látogatása előtt ellenőrizd a nyitvatartást és a jegyeket.",
+    "category": "kultúra",
+    "season": "május–szeptember",
+    "low": 55,
+    "high": 110
+  },
+  {
+    "slug": "varso",
+    "name": "Varsó",
+    "country": "Lengyelország",
+    "photo": "wing",
+    "sights": [
+      "Óváros",
+      "Łazienki park",
+      "POLIN múzeum"
+    ],
+    "area": "Śródmieście",
+    "tip": "Varsó felfedezéséhez jó kiindulópont Śródmieście. A(z) Óváros látogatása előtt ellenőrizd a nyitvatartást és a jegyeket.",
+    "category": "város",
+    "season": "május–szeptember",
+    "low": 60,
+    "high": 120
+  },
+  {
+    "slug": "dubrovnik",
+    "name": "Dubrovnik",
+    "country": "Horvátország",
+    "photo": "wing",
+    "sights": [
+      "Városfal",
+      "Stradun",
+      "Lovrijenac"
+    ],
+    "area": "Lapad",
+    "tip": "Dubrovnik felfedezéséhez jó kiindulópont Lapad. A(z) Városfal látogatása előtt ellenőrizd a nyitvatartást és a jegyeket.",
+    "category": "tengerpart",
+    "season": "május–június",
+    "low": 95,
+    "high": 180
+  },
+  {
+    "slug": "split",
+    "name": "Split",
+    "country": "Horvátország",
+    "photo": "wing",
+    "sights": [
+      "Diocletianus-palota",
+      "Riva",
+      "Marjan"
+    ],
+    "area": "Óváros",
+    "tip": "Split felfedezéséhez jó kiindulópont Óváros. A(z) Diocletianus-palota látogatása előtt ellenőrizd a nyitvatartást és a jegyeket.",
+    "category": "tengerpart",
+    "season": "május–szeptember",
+    "low": 75,
+    "high": 150
+  },
+  {
+    "slug": "amszterdam",
+    "name": "Amszterdam",
+    "country": "Hollandia",
+    "photo": "wing",
+    "sights": [
+      "Rijksmuseum",
+      "Vondelpark",
+      "Csatornák"
+    ],
+    "area": "De Pijp",
+    "tip": "Amszterdam felfedezéséhez jó kiindulópont De Pijp. A(z) Rijksmuseum látogatása előtt ellenőrizd a nyitvatartást és a jegyeket.",
+    "category": "kultúra",
+    "season": "április–június",
+    "low": 120,
+    "high": 210
+  },
+  {
+    "slug": "rotterdam",
+    "name": "Rotterdam",
+    "country": "Hollandia",
+    "photo": "wing",
+    "sights": [
+      "Markthal",
+      "Kockaházak",
+      "Erasmus híd"
+    ],
+    "area": "Centrum",
+    "tip": "Rotterdam felfedezéséhez jó kiindulópont Centrum. A(z) Markthal látogatása előtt ellenőrizd a nyitvatartást és a jegyeket.",
+    "category": "város",
+    "season": "május–szeptember",
+    "low": 95,
+    "high": 170
+  },
+  {
+    "slug": "brusszel",
+    "name": "Brüsszel",
+    "country": "Belgium",
+    "photo": "wing",
+    "sights": [
+      "Grand Place",
+      "Atomium",
+      "Királyi múzeumok"
+    ],
+    "area": "Sablon",
+    "tip": "Brüsszel felfedezéséhez jó kiindulópont Sablon. A(z) Grand Place látogatása előtt ellenőrizd a nyitvatartást és a jegyeket.",
+    "category": "város",
+    "season": "május–szeptember",
+    "low": 90,
+    "high": 165
+  },
+  {
+    "slug": "brugge",
+    "name": "Brugge",
+    "country": "Belgium",
+    "photo": "wing",
+    "sights": [
+      "Markt",
+      "Belfort",
+      "Minnewater"
+    ],
+    "area": "Óváros",
+    "tip": "Brugge felfedezéséhez jó kiindulópont Óváros. A(z) Markt látogatása előtt ellenőrizd a nyitvatartást és a jegyeket.",
+    "category": "kultúra",
+    "season": "május–szeptember",
+    "low": 95,
+    "high": 175
+  },
+  {
+    "slug": "zurich",
+    "name": "Zürich",
+    "country": "Svájc",
+    "photo": "wing",
+    "sights": [
+      "Óváros",
+      "Zürichi-tó",
+      "Kunsthaus"
+    ],
+    "area": "Altstadt",
+    "tip": "Zürich felfedezéséhez jó kiindulópont Altstadt. A(z) Óváros látogatása előtt ellenőrizd a nyitvatartást és a jegyeket.",
+    "category": "város",
+    "season": "május–szeptember",
+    "low": 150,
+    "high": 260
+  },
+  {
+    "slug": "luzern",
+    "name": "Luzern",
+    "country": "Svájc",
+    "photo": "wing",
+    "sights": [
+      "Kapellbrücke",
+      "Oroszlán-emlékmű",
+      "Vierwaldstätti-tó"
+    ],
+    "area": "Óváros",
+    "tip": "Luzern felfedezéséhez jó kiindulópont Óváros. A(z) Kapellbrücke látogatása előtt ellenőrizd a nyitvatartást és a jegyeket.",
+    "category": "természet",
+    "season": "május–szeptember",
+    "low": 140,
+    "high": 250
+  },
+  {
+    "slug": "goteborg",
+    "name": "Göteborg",
+    "country": "Svédország",
+    "photo": "wing",
+    "sights": [
+      "Haga",
+      "Slottsskogen",
+      "Göteborgi művészeti múzeum"
+    ],
+    "area": "Haga",
+    "tip": "A Haga negyed és a parkok villamossal is megközelíthetők.",
+    "category": "város",
+    "season": "május–szeptember",
+    "low": 95,
+    "high": 175
+  },
+  {
+    "slug": "stockholm",
+    "name": "Stockholm",
+    "country": "Svédország",
+    "photo": "wing",
+    "sights": [
+      "Gamla Stan",
+      "Vasa múzeum",
+      "Skansen"
+    ],
+    "area": "Södermalm",
+    "tip": "Stockholm felfedezéséhez jó kiindulópont Södermalm. A(z) Gamla Stan látogatása előtt ellenőrizd a nyitvatartást és a jegyeket.",
+    "category": "város",
+    "season": "május–szeptember",
+    "low": 110,
+    "high": 200
+  },
+  {
+    "slug": "oslo",
+    "name": "Oslo",
+    "country": "Norvégia",
+    "photo": "wing",
+    "sights": [
+      "Operaház",
+      "Vigeland park",
+      "Munch múzeum"
+    ],
+    "area": "Sentrum",
+    "tip": "Oslo felfedezéséhez jó kiindulópont Sentrum. A(z) Operaház látogatása előtt ellenőrizd a nyitvatartást és a jegyeket.",
+    "category": "város",
+    "season": "május–szeptember",
+    "low": 130,
+    "high": 230
+  },
+  {
+    "slug": "bergen",
+    "name": "Bergen",
+    "country": "Norvégia",
+    "photo": "wing",
+    "sights": [
+      "Bryggen",
+      "Fløyen",
+      "Halpiac"
+    ],
+    "area": "Sentrum",
+    "tip": "Bergen felfedezéséhez jó kiindulópont Sentrum. A(z) Bryggen látogatása előtt ellenőrizd a nyitvatartást és a jegyeket.",
+    "category": "természet",
+    "season": "május–szeptember",
+    "low": 130,
+    "high": 230
+  },
+  {
+    "slug": "helsinki",
+    "name": "Helsinki",
+    "country": "Finnország",
+    "photo": "wing",
+    "sights": [
+      "Suomenlinna",
+      "Szenátus tér",
+      "Oodi"
+    ],
+    "area": "Kamppi",
+    "tip": "Helsinki felfedezéséhez jó kiindulópont Kamppi. A(z) Suomenlinna látogatása előtt ellenőrizd a nyitvatartást és a jegyeket.",
+    "category": "város",
+    "season": "június–augusztus",
+    "low": 105,
+    "high": 190
+  },
+  {
+    "slug": "turku",
+    "name": "Turku",
+    "country": "Finnország",
+    "photo": "wing",
+    "sights": [
+      "Turku vára",
+      "Aura folyó",
+      "Székesegyház"
+    ],
+    "area": "Belváros",
+    "tip": "Turku felfedezéséhez jó kiindulópont Belváros. A(z) Turku vára látogatása előtt ellenőrizd a nyitvatartást és a jegyeket.",
+    "category": "kultúra",
+    "season": "június–augusztus",
+    "low": 95,
+    "high": 170
   }
 ]
