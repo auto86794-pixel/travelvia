@@ -643,3 +643,92 @@ h1,
       url(/photos/santorini.webp);
   }
 }
+.hotelPrefs,
+.admin form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  gap: 14px;
+  background: #eef5f1;
+  border-radius: 16px;
+  margin-top: 18px;
+  padding: 20px;
+}
+.hotelPrefs label,
+.admin label {
+  display: grid;
+  font-size: 13px;
+  font-weight: 700;
+  gap: 7px;
+  min-width: 0;
+}
+.hotelPrefs input,
+.hotelPrefs select,
+.admin input,
+.admin select {
+  width: 100%;
+  border-radius: 8px;
+  padding: 11px;
+  background: white;
+  border: 1px solid #d5e0dc;
+}
+.hotelPrefs p {
+  grid-column: 1/-1;
+  font-size: 13px;
+  line-height: 1.55;
+}
+.costs {
+  background: #f1f7f4;
+  padding: 12px;
+  border-radius: 10px;
+  margin-top: 12px;
+}
+.costs p {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  font-size: 13px;
+}
+.costs small {
+  margin-top: 8px;
+}
+.costs strong {
+  font-size: 18px;
+}
+.costs .sum {
+  border-top: 1px solid #c9ded6;
+  margin-top: 10px;
+  padding-top: 8px;
+}
+.grid:not(:empty) + .emptyStay {
+  display: none;
+}
+.fallback .grid {
+  margin-bottom: 20px;
+}
+.admin {
+  padding: 50px 0;
+}
+.admin button {
+  font-weight: bold;
+}
+.admin article,
+.admin form {
+  margin: 20px 0;
+  padding: 24px;
+}
+.admin article button {
+  margin-top: 12px;
+}
+.admin .go {
+  align-self: end;
+}
+.admin [role="status"] {
+  position: sticky;
+  bottom: 10px;
+  background: #103c43;
+  color: white;
+  border-radius: 10px;
+  padding: 14px;
+}
+.admin [role="status"]:empty {
+  display: none;
+}

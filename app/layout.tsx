@@ -1,7 +1,7 @@
 import "@fontsource-variable/manrope";
 import "@fontsource-variable/source-serif-4";
 import "@fontsource-variable/source-serif-4/wght-italic.css";
-import Drive from "./Drive";
+import Drive from "./Marketing";
 import "./style.css";
 import type { Metadata } from "next";
 export const metadata: Metadata = {

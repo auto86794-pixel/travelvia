@@ -58,6 +58,16 @@ const labels = [
   "Franciaország",
   "Egyesült Királyság",
 ];
+import { boards, type Stay } from "./stays";
+import { useEffect } from "react";
+const homeTrip: Trip = {
+  from: "ALL",
+  date: "",
+  back: "",
+  to: "",
+  direct: false,
+  round: true,
+};
 const modes = ["Repülőjegy", "Szállás", "Útiterv"];
 export default function Home() {
   const [mode, M] = useState(0),
@@ -73,6 +83,22 @@ export default function Home() {
     [trip, S] = useState<Trip | null>(null),
     [open, O] = useState(false),
     [seq, Q] = useState(0);
+  const [night, N] = useState(""),
+    [extra, Xtra] = useState(""),
+    [stars, Stars] = useState(0),
+    [board, Board] = useState(""),
+    [stays, Stays] = useState<Stay[]>([]),
+    [loaded, Loaded] = useState(false),
+    [issue, Issue] = useState(false);
+  useEffect(() => {
+    fetch("/api/stays")
+      .then(async (res) => {
+        if (!res.ok) throw Error();
+        Stays((await res.json()).stays);
+      })
+      .catch(() => Issue(true))
+      .finally(() => Loaded(true));
+  }, []);
   const dest = useRef<HTMLInputElement>(null);
   function reset() {
     S(null);
@@ -89,7 +115,7 @@ export default function Home() {
     ? codes.find((k) => norm(cities[k]) === norm(to)) || norm(to)
     : "";
   const flexible = mode !== 1;
-  const ret = mode === 1 || round;
+  const ret = mode !== 0 || round;
   const start = from === "ALL" ? "Debrecen, Budapest, Bécs" : cities[from];
   const other =
     mode === 1
@@ -178,17 +204,20 @@ export default function Home() {
             onSubmit={(e) => {
               e.preventDefault();
               reset();
-              if (mode === 0 && chosen && !/^[A-Z]{3}$/.test(chosen)) {
+              if (flexible && chosen && !/^[A-Z]{3}$/.test(chosen)) {
                 err(
                   "Válassz várost a listából vagy írj be egy hárombetűs IATA-kódot.",
                 );
                 return;
               }
-              if (mode === 0 && chosen === from) {
+              if (flexible && chosen === from) {
                 err("Válassz eltérő indulási helyet és úti célt.");
                 return;
               }
-              if (mode === 1 && (!to.trim() || (date && date === back))) {
+              if (
+                mode === 1 &&
+                (!to.trim() || !!date !== !!back || (date && date === back))
+              ) {
                 err("Adj meg egy úti célt, és válassz legalább egy éjszakát.");
                 return;
               }
@@ -309,9 +338,71 @@ export default function Home() {
                 </label>
               )}
             </div>
+            {mode !== 0 && (
+              <div className="hotelPrefs">
+                {mode === 2 && (
+                  <>
+                    <label>
+                      Szálláskeret / éj összesen (Ft)
+                      <input
+                        type="number"
+                        placeholder="Saját becslés"
+                        min={1}
+                        max={10000000}
+                        value={night}
+                        onChange={(e) => N(e.target.value)}
+                      />
+                    </label>
+                    <label>
+                      Egyéb költségek összesen (Ft)
+                      <input
+                        type="number"
+                        min={0}
+                        placeholder="Pl. poggyász, transzfer"
+                        value={extra}
+                        onChange={(e) => Xtra(e.target.value)}
+                      />
+                    </label>
+                  </>
+                )}
+                <label>
+                  Szálláskategória
+                  <select
+                    value={stars}
+                    onChange={(e) => Stars(Number(e.target.value))}
+                  >
+                    <option value="0">Bármely kategória</option>
+                    {[1, 2, 3, 4, 5].map((x) => (
+                      <option key={x} value={x}>
+                        Legalább {x} csillag
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <label>
+                  Ellátás
+                  <select value={board} onChange={(e) => Board(e.target.value)}>
+                    <option value="">Bármilyen ellátás</option>
+                    {boards.map((b) => (
+                      <option key={b}>{b}</option>
+                    ))}
+                  </select>
+                </label>
+                <p>
+                  {mode === 2
+                    ? "Oda-vissza repülőjegy és szállás. A saját becslést csak egyező szállásajánlat hiányában használjuk. "
+                    : ""}
+                  A csillagok és az ellátás a TravelVia rögzített ajánlatait
+                  szűrik. A külső keresőben külön állítsd be őket.
+                </p>
+                {issue && (
+                  <p role="alert">A rögzített szállások most nem érhetők el.</p>
+                )}
+              </div>
+            )}
             <div className="bottom">
               <div className="opts">
-                {flexible && (
+                {mode === 0 && (
                   <select
                     aria-label="Utazás típusa"
                     value={round ? "both" : "one"}
@@ -324,7 +415,7 @@ export default function Home() {
                     <option value="one">Egyirányú</option>
                   </select>
                 )}
-                {mode === 0 && (
+                {flexible && (
                   <label>
                     <input
                       type="checkbox"
@@ -341,18 +432,35 @@ export default function Home() {
               <button className="go">
                 <Search size={19} />
                 {
-                  ["Járatok keresése", "Szállás keresése", "Útiterv készítése"][
-                    mode
-                  ]
+                  [
+                    "Járatok keresése",
+                    "Szállás keresése",
+                    "Utazás kalkulálása",
+                  ][mode]
                 }
               </button>
             </div>
             {error && <p role="alert">{error}</p>}
           </form>
         </section>
-        {trip && mode === 0 && (
+        {!trip && mode === 0 && (
+          <Fares home trip={homeTrip} people={2} budget={Infinity} />
+        )}
+        {trip && flexible && (
           <Fares
             key={seq}
+            plan={
+              mode === 2
+                ? {
+                    night: Math.max(0, +night),
+                    extra: Math.max(0, +extra),
+                    stars,
+                    board,
+                    stays,
+                    loaded,
+                  }
+                : undefined
+            }
             trip={trip}
             people={people}
             budget={Number(budget)}
@@ -360,6 +468,45 @@ export default function Home() {
         )}
         {trip && (
           <div className="wrap fallback">
+            {mode === 1 && loaded && (
+              <>
+                <h2>Szállások · {to}</h2>
+                <div className="grid">
+                  {stays
+                    .filter(
+                      (s) =>
+                        s.city === chosen &&
+                        s.guests === people &&
+                        s.stars >= stars &&
+                        (!board || s.board === board) &&
+                        (!date || s.arrival === date) &&
+                        (!back || s.departure === back),
+                    )
+                    .map((s) => (
+                      <article key={s.id} className="details">
+                        <h3>{s.name}</h3>
+                        <p>
+                          {s.stars} ★ · {s.board}
+                        </p>
+                        <p>
+                          {s.arrival} – {s.departure} · {people} fő
+                        </p>
+                        <a
+                          href={s.url}
+                          target="_blank"
+                          rel="noreferrer sponsored"
+                        >
+                          {s.price.toLocaleString("hu-HU")} Ft összesen ↗
+                        </a>
+                      </article>
+                    ))}
+                </div>
+                <p className="emptyStay">
+                  Nincs egyező rögzített szállás. A külső keresőben további
+                  lehetőségeket találhatsz.
+                </p>
+              </>
+            )}
             {mode === 2 && (
               <>
                 <h2>
@@ -421,7 +568,7 @@ export default function Home() {
         </section>
       </main>
       <footer>
-        © TravelVia · 1.3 · A foglalás a szolgáltató oldalán történik.
+        © TravelVia · 1.4 · A foglalás a szolgáltató oldalán történik.
       </footer>
     </>
   );
