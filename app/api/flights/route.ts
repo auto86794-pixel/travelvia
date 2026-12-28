@@ -66,6 +66,12 @@ export async function GET(request: Request) {
   if (query.get("direct") === "1") params.set("direct", "true");
   const connection = process.env.TRAVELVIA_DATABASE_URL;
   const key = params.toString();
+  if (connection) {
+    try {
+      const stats = neon(connection, {fetchOptions:{signal:AbortSignal.timeout(1500)}});
+      await stats`INSERT INTO travelvia_search_stats(day,requests) VALUES ((now() AT TIME ZONE 'UTC')::date,1) ON CONFLICT(day) DO UPDATE SET requests=travelvia_search_stats.requests+1`;
+    } catch { /* Statistics must not prevent flight searches. */ }
+  }
   function result(
     items: { city: string; start: string; end: string; unit: number }[],
     cache: string,

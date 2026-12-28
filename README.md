@@ -102,3 +102,6 @@ A fiók Neked ajánljuk modulja helyi költség szerinti szűrést, három rende
 
 ## 2.6.1
 My TravelVia → Neked ajánljuk: legfeljebb három cél összehasonlítása, azonos utazási paraméterekkel, külön indítható jegyárkereséssel. A helyi költségek becslések; hiányzó jegyár esetén nincs teljes költségrangsor. Nincs új SQL vagy környezeti változó. Teszt: `node tests/comparison.cjs`.
+
+## 2.6.3
+Run sql/statistics-2.6.3.sql before deployment. Admin statistics: /admin/statistics. Flight API request counts begin with this release; UTC daily buckets.
