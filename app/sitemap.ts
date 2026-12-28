@@ -1,1 +1,3 @@
-export default function sitemap(){return [{url:'https://travelvia.hu/'}]}
+export default function sitemap() {
+  return [{ url: "https://www.travelvia.hu/" }];
+}
