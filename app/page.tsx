@@ -11,6 +11,7 @@ import {
   MoveRight,
   ArrowUpRight,
   Compass,
+  UserRound,
   Plane,
   Hotel,
   Route,
@@ -120,14 +121,12 @@ export default function Home() {
           <nav className={open ? "show" : ""} onClick={() => O(false)}>
             <a href="#kereso">Kereső</a>
             <a href="/uticelok">Úti célok</a><a href="/orszagok">Országok</a>
-            <a href="/magazin">Magazin</a><a href="/utazastervezo">Utazástervező</a><a href="/ai-asszisztens">AI asszisztens</a><a href="/szolgaltatasok">Szolgáltatások</a><a href="/fiok">My TravelVia</a>
+            <a href="/magazin">Magazin</a><a href="/utazastervezo">Utazástervező</a><a href="/ai-asszisztens">AI asszisztens</a><a href="/szolgaltatasok">Szolgáltatások</a>
             <a href="#premium">
               <Crown size={16} /> Premium
             </a>
           </nav>
-          <a className="discover" href="#celok">
-            <Compass size={18} /> Felfedezés
-          </a>
+          <a className="tv-profile-link" href="/fiok"><UserRound size={19} /> My TravelVia</a>
           <button
             className="menu"
             aria-label="Menü"

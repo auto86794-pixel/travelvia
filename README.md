@@ -51,3 +51,6 @@ Egyedi canonical és megosztási metaadatok a főoldalon, gyűjtőoldalakon, ors
 
 ## 2.4 My TravelVia
 Run `sql/accounts-2.4.sql` before deployment. Uses existing TRAVELVIA_DATABASE_URL. `/fiok` supports local accounts, favorites, manual trip plans, checklist and deletion. Email ownership verification and password reset are not implemented; do not promote public registration until these and privacy notice are completed. No automatic planner import. Login rate limits are basic and use Vercel forwarded IP.
+
+## 2.4.1 – My TravelVia Professional
+Kiemelt fiókgomb, mobil navigáció, új fiókfelület. Nincs SQL-módosítás. Az e-mail-megerősítés és jelszó-visszaállítás a következő verzió feladata.
