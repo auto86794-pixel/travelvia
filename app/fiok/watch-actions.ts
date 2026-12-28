@@ -2,7 +2,7 @@
 import { randomUUID } from "node:crypto";
 import { current } from "./auth";
 import { db } from "../admin/db";
-import { GET as fares } from "../api/flights/route";
+import { quote } from "./quote";
 import destinations from "../destinations.json";
 import { codes } from "./codes";
 import { airports, valid, type Profile } from "./ranking";
@@ -20,10 +20,13 @@ export type Watch = {
   history: Point[];
   checked: string | null;
   status: string;
+  alert_mode: number;
+  alert_sent: string | null;
+  alert_result: string | null;
 };
 const amount = (x: number) => Number.isInteger(x) && x > 0 && x <= 1000000000;
 export async function watches(
-  op: "list" | "create" | "check" | "record" | "delete" | "target",
+  op: "list" | "create" | "check" | "record" | "delete" | "target" | "alerts",
   id = "",
   input?: Profile & {
     kind: string;
@@ -71,7 +74,15 @@ export async function watches(
     } else if (op !== "list") {
       if (!/^[a-f0-9-]{36}$/.test(id))
         return { message: "Érvénytelen azonosító." };
-      if (op === "delete")
+      if (op === "alerts" && [0, 1, 2].includes(value)) {
+        const rows =
+          await sql`UPDATE travelvia_watches SET alert_mode=${value},alert_price=CASE WHEN alert_mode=0 THEN (history->0->>'price')::bigint ELSE alert_price END,alert_result=NULL WHERE user_id=${uid} AND id=${id} AND (start_day>=${today} OR ${value}=0) RETURNING id`;
+        message = rows.length
+          ? value
+            ? "Napi e-mailes figyelés bekapcsolva."
+            : "E-mailes figyelés kikapcsolva."
+          : "A módosítás nem sikerült.";
+      } else if (op === "delete")
         await sql`DELETE FROM travelvia_watches WHERE user_id=${uid} AND id=${id}`;
       else if (op === "target" && amount(value))
         await sql`UPDATE travelvia_watches SET target=${value} WHERE id=${id} AND user_id=${uid}`;
@@ -84,51 +95,18 @@ export async function watches(
         const [w] =
           await sql`UPDATE travelvia_watches SET checked_at=now(),status='pending' WHERE user_id=${uid} AND id=${id} AND kind='flight' AND start_day>=${today} AND (checked_at IS NULL OR checked_at<now()-interval '30 minutes' OR (status IN ('error','pending') AND checked_at<now()-interval '1 minute')) RETURNING origin,slug,people,start_day::text AS departure,end_day::text AS arrival`;
         if (w) {
-          let status = "error",
-            points: Point[] = [];
-          try {
-            const query = new URLSearchParams({
-              from: w.origin,
-              to: codes[w.slug],
-              date: w.departure,
-              back: w.arrival,
-              people: String(w.people),
-              round: "1",
-            });
-            const response = await fares(
-              new Request("https://www.travelvia.hu/api/flights?" + query),
-            );
-            if (response.ok) {
-              const f = (await response.json()).fares?.[0];
-              if (!f) status = "empty";
-              else if (
-                f.city === codes[w.slug] &&
-                f.start === w.departure &&
-                f.end === w.arrival &&
-                Number.isFinite(f.unit) &&
-                f.unit > 0
-              ) {
-                status = "ok";
-                points = [
-                  {
-                    at: new Date().toISOString(),
-                    price: Math.round(f.unit * w.people),
-                  },
-                ];
-              }
-            }
-          } catch {}
+          const { status, points } = await quote(w);
           await sql`UPDATE travelvia_watches SET status=${status},history=CASE WHEN ${status}='ok' THEN ${JSON.stringify(points)}::jsonb || (history - 29) ELSE history END WHERE id=${id} AND user_id=${uid}`;
         } else message = "Az ár még friss, vagy az utazás már elmúlt.";
       } else return { message: "Érvénytelen összeg vagy művelet." };
     }
     const rows =
-      await sql`SELECT id,kind,slug,origin,start_day::text AS "start",end_day::text AS "end",people,hotel,target,history,checked_at AS checked,status FROM travelvia_watches WHERE user_id=${uid} ORDER BY created_at DESC`;
+      await sql`SELECT id,kind,slug,origin,start_day::text AS "start",end_day::text AS "end",people,hotel,target,history,checked_at AS checked,status,alert_mode,alert_sent,alert_result FROM travelvia_watches WHERE user_id=${uid} ORDER BY created_at DESC`;
     return { items: rows as Watch[], message };
   } catch {
     return {
       message:
-        "Az árfigyelő adatbázisa nem elérhető. Ellenőrizd a 2.5.2-es SQL telepítését.",
+        "Az árfigyelő adatbázisa nem elérhető. Ellenőrizd a 2.5.3-as SQL telepítését.",
     };
   }
 }

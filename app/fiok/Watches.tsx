@@ -300,6 +300,37 @@ export default function Watches({
                 <p>Az indulási dátum elmúlt.</p>
               ) : (
                 <>
+                  <div className="tv-alerts">
+                    <label>
+                      Napi e-mailes árértesítés
+                      <select
+                        value={w.alert_mode}
+                        disabled={busy}
+                        onChange={(e) =>
+                          run("alerts", w.id, undefined, Number(e.target.value))
+                        }
+                      >
+                        <option value={0}>Kikapcsolva</option>
+                        <option value={1}>Csak célár elérése</option>
+                        <option value={2}>Célár vagy árcsökkenés</option>
+                      </select>
+                    </label>
+                    <small>
+                      {isHotel
+                        ? "Csak az általad rögzített szállásárakat vizsgáljuk."
+                        : "Bekapcsolva naponta ellenőrizzük a retúrjegy árát, belépés nélkül is."}{" "}
+                      A levelet a megerősített fiókcímedre kérheted. Az első
+                      értesítés után csak új, alacsonyabb árról írunk.
+                    </small>
+                    {w.alert_sent && (
+                      <small>
+                        Legutóbbi elfogadott küldés · {date(w.alert_sent)}
+                      </small>
+                    )}
+                    {w.alert_mode > 0 && w.alert_result === "failed" && (
+                      <small>A legutóbbi küldés sikertelen volt.</small>
+                    )}
+                  </div>
                   {w.status === "empty" && (
                     <p>Most nincs találat erre az időszakra.</p>
                   )}

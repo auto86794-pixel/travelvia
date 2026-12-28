@@ -84,3 +84,15 @@ Telepítési sorrend a 2.5.1 után
 3. Bejelentkezve nyisd meg a /fiok#arfigyelo részt. A célár a teljes csoportra vonatkozik. A szállásnál a teljes időszak díját hasonlítsd össze azonos szobatípusra, ellátásra és lemondási feltételekre.
 
 A fiókoldal megnyitása és az új figyelő mentése legfeljebb három esedékes retúrjegyárat kér le. A sikeres és üres keresések 30 percig nem indulnak újra. Hiba után 1 perc múlva lehet próbálkozni. A találat a szolgáltató tájékoztató egységára szorozva az utasok számával. A végleges ár és a helyek elérhetősége a foglalási oldalon ellenőrizhető. A szálláskereső külső link, a szállásárakat kézzel kell rögzíteni. A rendszer figyelőnként az utolsó 30 árat tárolja. A figyelők törlése végleges. A fióktörlés a hozzá tartozó árfigyelőket is eltávolítja. Folyamatos háttérfolyamat és automatikus árértesítő e-mail ebben a verzióban nincs.
+
+## 2.5.3 – Napi árértesítés
+
+1. A 2.5.2-es TravelVia Neon-adatbázisban futtasd le a sql/alerts-2.5.3.sql fájlt. Az öt új mező meglévő figyelőknél is kikapcsolt állapotot ad. Az SQL megismételhető.
+2. Vercel → TravelVia → Settings → Environment Variables → Production. Állítsd be a CRON_SECRET változót érzékeny értékként. A generáláshoz futtasd helyben a következő parancsot, és az eredményét közvetlenül a Vercelbe másold. Ne kerüljön a projektbe vagy üzenetbe.
+
+    node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"
+
+3. A meglévő BREVO_API_KEY, TRAVELVIA_MAIL_FROM, TRAVELVIA_PUBLIC_URL (https://www.travelvia.hu), TRAVELPAYOUTS_API_TOKEN és TRAVELVIA_DATABASE_URL szükséges. A Git-telepítésben szerepeljen a vercel.json. Ellenőrizd a Cron Jobs listában az /api/cron/prices útvonalat (06 UTC, napi egy futás).
+4. A /fiok#arfigyelo oldalon a saját figyelőd kártyáján választhatsz célárat vagy célárat és árcsökkenést. A szállásár továbbra is kézi adat. Az első céláron vagy az alatt lévő árról értesítés érkezhet. A második mód az első levél előtt az előző ellenőrzéshez vagy a bekapcsoláskor ismert árhoz is hasonlít. Az első levél után csak a korábban elküldöttnél alacsonyabb ár válthat ki levelet. Kikapcsolás után a rendszer a korábbi küldési dátumot megőrzi. Az indulás napja után az ellenőrzés megszűnik.
+
+A Vercel naplóban a [daily-prices] szűrő adja az összesítést. Az accepted a Brevo által átvett kérések száma. Az empty üres találat, az unavailable árforráshiba, a failed feldolgozási vagy küldési hiba. A remaining az aznap még fel nem dolgozott figyelők száma. Egy futás legfeljebb 100 figyelőt választ ki, és 32 másodperc után nem indít új ellenőrzést. Nagyobb terhelésnél külön feldolgozási sor szükséges. A napi zárolás miatt hibánál a következő napi futás próbálja újra, ha az ár még megfelel. A tesztparancs Node 24 alatt node tests/alerts.mjs.

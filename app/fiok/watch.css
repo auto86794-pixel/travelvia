@@ -102,3 +102,7 @@
     min-height: 44px;
   }
 }
+.tv-alerts{display:grid;gap:8px;background:#edf5f1;padding:14px;border-radius:12px}
+.tv-alerts label{font-weight:750}
+.tv-alerts small{line-height:1.55;color:#345952}
+.tv-alerts select{min-height:44px}
