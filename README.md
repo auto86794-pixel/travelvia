@@ -48,3 +48,6 @@ Egyedi canonical és megosztási metaadatok a főoldalon, gyűjtőoldalakon, ors
 
 ## 2.3 Partnerközpont
 /admin/partners: kilenc partner, jelentkezési állapot, megjegyzés, jóváhagyott link és aktiválás. A meglévő 1.8 és 1.9 táblák használatosak. A régi környezeti változók alapértelmezésként megmaradnak; admin mentés felülírja őket. Booking.com esetén jóváhagyott link hiányában normál, nem affiliate keresés nyílik. Aktív affiliate link változtatás nélkül kerül átadásra; a cél és dátum nem feltétlenül kerül át. A kattintások átirányítási kérések, nem igazolt egyedi látogatók vagy foglalások. Automatikus jutalék API nincs, az 1.9 kézi elszámolása megmarad. AI aktiválás nem szükséges.
+
+## 2.4 My TravelVia
+Run `sql/accounts-2.4.sql` before deployment. Uses existing TRAVELVIA_DATABASE_URL. `/fiok` supports local accounts, favorites, manual trip plans, checklist and deletion. Email ownership verification and password reset are not implemented; do not promote public registration until these and privacy notice are completed. No automatic planner import. Login rate limits are basic and use Vercel forwarded IP.
