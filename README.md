@@ -54,3 +54,6 @@ Run `sql/accounts-2.4.sql` before deployment. Uses existing TRAVELVIA_DATABASE_U
 
 ## 2.4.1 – My TravelVia Professional
 Kiemelt fiókgomb, mobil navigáció, új fiókfelület. Nincs SQL-módosítás. Az e-mail-megerősítés és jelszó-visszaállítás a következő verzió feladata.
+
+## 2.4.2 – Fiókbiztonság
+A telepítés előtt ellenőrizd a Neon sémát, majd futtasd a `sql/accounts-2.4.2.sql` migrációt. Vercel Production: `BREVO_API_KEY`, `TRAVELVIA_MAIL_FROM` (Brevo-ban hitelesített feladó), `TRAVELVIA_PUBLIC_URL=https://www.travelvia.hu`. A korábbi fiókok adatai megmaradnak, de aktiváló linkkel kell igazolniuk az e-mail-címet; a korábbi munkamenetek nem adnak hozzáférést addig. Tesztelendő: regisztráció, aktiválás, újraküldés, lejárt link, jelszócsere, régi jelszó és munkamenet elutasítása. A migrációt és az éles küldést ez a csomag nem futtatja automatikusan.
