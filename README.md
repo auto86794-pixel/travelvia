@@ -39,3 +39,6 @@ Run `sql/marketplace-1.7.sql` in the existing Neon database for daily aggregate 
 
 ## 1.8 Admin Center
 Run sql/admin-1.8.sql, set TRAVELVIA_ADMIN_PASSWORD and TRAVELVIA_ADMIN_SECRET as server-only secrets, redeploy, then visit /admin. Existing partner environment settings remain fallback until an admin override is saved. Destination editing affects detail pages and their SEO descriptions, not static explorer/planner data. Articles appear on /magazin. CSV exports click counts, not revenue. Use a unique high-entropy password; login rate limiting is not included in this release.
+
+## 2.0 Travel Assistant
+Public route /ai-asszisztens. No new SQL. Local recommendations work without API key. Optional OpenAI server-side generation: set TRAVELVIA_AI_API_KEY, TRAVELVIA_AI_MODEL and TRAVELVIA_AI_ENABLED=true only after configuring provider spending controls and external rate limiting; no distributed rate limiter is included. Update privacy notice before enabling external AI. Costs are estimates, not live fares. Origin is informational. Existing 1.9 database remains unchanged.

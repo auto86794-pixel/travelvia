@@ -120,7 +120,7 @@ export default function Home() {
           <nav className={open ? "show" : ""} onClick={() => O(false)}>
             <a href="#kereso">Kereső</a>
             <a href="/uticelok">Úti célok</a><a href="/orszagok">Országok</a>
-            <a href="/magazin">Magazin</a><a href="/utazastervezo">Utazástervező</a><a href="/szolgaltatasok">Szolgáltatások</a>
+            <a href="/magazin">Magazin</a><a href="/utazastervezo">Utazástervező</a><a href="/ai-asszisztens">AI asszisztens</a><a href="/szolgaltatasok">Szolgáltatások</a>
             <a href="#premium">
               <Crown size={16} /> Premium
             </a>
