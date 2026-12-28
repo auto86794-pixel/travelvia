@@ -105,3 +105,6 @@ My TravelVia → Neked ajánljuk: legfeljebb három cél összehasonlítása, az
 
 ## 2.6.3
 Run sql/statistics-2.6.3.sql before deployment. Admin statistics: /admin/statistics. Flight API request counts begin with this release; UTC daily buckets.
+
+## 2.7.0 – Ingyenes utazási asszisztens
+Az /ai-asszisztens helyi szabályalapú számítást használ, külső AI API nélkül. Mindhárom ajánlat napi terve kiválasztható. A meglévő API útvonal is kizárólag helyi ajánlást ad. Nincs új SQL vagy környezeti változó. Az árak becslések, nem élő ajánlatok; a természetes nyelvű keresés későbbi fejlesztés.

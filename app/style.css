@@ -678,3 +678,4 @@ h1,
 .tv-account-grid input:not([type=checkbox]),.tv-account-grid select{min-height:46px}
 .tv-account-grid label:has(input[type=checkbox]){min-height:44px;align-items:center}
 }
+.ai-results button{display:block;margin:12px 0;padding:10px 14px;border:1px solid #17694f;border-radius:8px;background:#fff;color:#17694f;cursor:pointer;font-weight:650}.ai-results button[aria-pressed=true]{background:#17694f;color:#fff}
