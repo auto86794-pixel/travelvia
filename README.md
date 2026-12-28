@@ -74,3 +74,13 @@ Telepítés után ellenőrizd a /fiok oldalt és a saját tesztcímedre küldöt
 A 2.4.4-es verzióról frissítve a mentéshez előbb futtasd le a Neon SQL Editorban a sql/preferences-2.5.1.sql fájlt a TravelVia adatbázison. Az egyetlen új oszlop opcionális, a művelet megismételhető. Nincs új környezeti változó. Teszteléshez futtasd a node tests/ranking.cjs és az npm run build parancsokat.
 
 A /fiok#ajanlatok blokk az 50 úti cél közül kihagyja az indulási várost. A számítás a két határnapot is beleszámolja. A napi EUR-becslés megosztott szállást, étkezést és helyi közlekedést fedez. A 400 Ft/EUR induló érték szerkeszthető tervezési feltételezés. Az ország és a stílus előny, más helyszínek is megjelenhetnek. A wellness, családi és luxuscímkék szerkesztői javaslatok. A keret összevetése először a helyi költségeket használja. Jegyár csak külön lekérésre kerül az összegbe, az elérhető városkódokra. A külső szálláskeresés a megadott létszámot felnőttként kezeli.
+
+## 2.5.2 – Árfigyelő
+
+Telepítési sorrend a 2.5.1 után
+
+1. A TravelVia Neon-adatbázisán futtasd le a sql/watch-2.5.2.sql fájlt. Az új travelvia_watches tábla az adatletöltéshez is szükséges. A fájl újból futtatható.
+2. Telepítsd a projektet a megszokott Git és Vercel folyamattal. Új környezeti változó nincs. A repülőjegyárhoz a meglévő TRAVELPAYOUTS_API_TOKEN szükséges.
+3. Bejelentkezve nyisd meg a /fiok#arfigyelo részt. A célár a teljes csoportra vonatkozik. A szállásnál a teljes időszak díját hasonlítsd össze azonos szobatípusra, ellátásra és lemondási feltételekre.
+
+A fiókoldal megnyitása és az új figyelő mentése legfeljebb három esedékes retúrjegyárat kér le. A sikeres és üres keresések 30 percig nem indulnak újra. Hiba után 1 perc múlva lehet próbálkozni. A találat a szolgáltató tájékoztató egységára szorozva az utasok számával. A végleges ár és a helyek elérhetősége a foglalási oldalon ellenőrizhető. A szálláskereső külső link, a szállásárakat kézzel kell rögzíteni. A rendszer figyelőnként az utolsó 30 árat tárolja. A figyelők törlése végleges. A fióktörlés a hozzá tartozó árfigyelőket is eltávolítja. Folyamatos háttérfolyamat és automatikus árértesítő e-mail ebben a verzióban nincs.

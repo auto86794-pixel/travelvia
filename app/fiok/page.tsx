@@ -1,3 +1,4 @@
+import Watches from "./Watches";
 import Suggestions from "./Suggestions";
 import Email from "./Email";
 import SessionGuard from "./SessionGuard";
@@ -218,6 +219,7 @@ export default async function Account({
                 <p>Még nincs közelgő utazásod. Hozd létre az első tervedet!</p>
               )}
               <nav aria-label="Gyors műveletek">
+                <a href="#arfigyelo">Árfigyelő</a>
                 <a href="#ajanlatok">Neked ajánljuk</a>
                 <a href="#uj-utazas">+ Új utazás</a>
                 <a href="#mentett-utazasok">Mentett utazások</a>
@@ -230,6 +232,7 @@ export default async function Account({
             saved={u.preferences}
             favorites={favorites.map((f) => f.slug)}
           />
+          <Watches today={today} saved={u.preferences} />
           <div className="tv-account-grid">
             <form id="uj-utazas" action={trip}>
               <h2>Új utazás</h2>

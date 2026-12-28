@@ -13,8 +13,16 @@ export async function GET() {
     await sql`SELECT destination,departure::text as departure,budget,notes,checklist FROM travelvia_trips WHERE user_id=${user.id} ORDER BY departure`;
   const favorites =
     await sql`SELECT slug FROM travelvia_favorites WHERE user_id=${user.id} ORDER BY slug`;
+  const watches =
+    await sql`SELECT kind,slug,origin,start_day::text,end_day::text,people,hotel,target,history,checked_at,status FROM travelvia_watches WHERE user_id=${user.id}`;
   return Response.json(
-    { email: user.email, preferences:user.preferences, trips, favorites },
+    {
+      email: user.email,
+      preferences: user.preferences,
+      trips,
+      favorites,
+      watches,
+    },
     {
       headers: {
         ...headers,

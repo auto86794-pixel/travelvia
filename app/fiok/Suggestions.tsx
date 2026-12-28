@@ -13,55 +13,7 @@ import { hotelLink } from "../partner";
 import { savePreferences, favorite } from "./actions";
 import "./suggestions.css";
 const money = (n: number) => n.toLocaleString("hu-HU") + " Ft";
-const codes: Record<string, string> = {
-  roma: "ROM",
-  athen: "ATH",
-  barcelona: "BCN",
-  isztambul: "IST",
-  parizs: "PAR",
-  london: "LON",
-  szantorini: "JTR",
-  dubaj: "DXB",
-  velence: "VCE",
-  budapest: "BUD",
-  firenze: "FLR",
-  milano: "MIL",
-  napoly: "NAP",
-  szaloniki: "SKG",
-  rodosz: "RHO",
-  madrid: "MAD",
-  valencia: "VLC",
-  sevilla: "SVQ",
-  nizza: "NCE",
-  lyon: "LYS",
-  edinburgh: "EDI",
-  antalya: "AYT",
-  "abu-dzabi": "AUH",
-  debrecen: "DEB",
-  becs: "VIE",
-  salzburg: "SZG",
-  berlin: "BER",
-  munchen: "MUC",
-  hamburg: "HAM",
-  lisszabon: "LIS",
-  porto: "OPO",
-  praga: "PRG",
-  brno: "BRQ",
-  krakko: "KRK",
-  varso: "WAW",
-  dubrovnik: "DBV",
-  split: "SPU",
-  amszterdam: "AMS",
-  rotterdam: "RTM",
-  brusszel: "BRU",
-  zurich: "ZRH",
-  goteborg: "GOT",
-  stockholm: "STO",
-  oslo: "OSL",
-  bergen: "BGO",
-  helsinki: "HEL",
-  turku: "TKU",
-};
+import { codes } from "./codes";
 function Flight({
   p,
   slug,
@@ -365,6 +317,18 @@ export default function Suggestions({
                     rel="noopener sponsored"
                   >
                     Szállások keresése ↗
+                  </a>
+                  <a
+                    href="#arfigyelo"
+                    onClick={() =>
+                      window.dispatchEvent(
+                        new CustomEvent("travel-choice", {
+                          detail: { ...p, slug: d.slug },
+                        }),
+                      )
+                    }
+                  >
+                    Árfigyelő beállítása ↓
                   </a>
                   <form action={favorite}>
                     <input type="hidden" name="slug" value={d.slug} />
