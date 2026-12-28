@@ -1,0 +1,2 @@
+import {services} from './marketplace';
+export function activePartner(id:string){const partner=services.flatMap(s=>s.partners).find(p=>p.id===id);if(!partner)return null;const key='TRAVELVIA_PARTNER_'+id.toUpperCase();if(process.env[key+'_ENABLED']!=='true')return null;try{const url=new URL(process.env[key+'_URL']||'');if(url.protocol!=='https:'||url.username||url.password)return null;return {...partner,url:url.toString()};}catch{return null;}}

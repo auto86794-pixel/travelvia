@@ -33,3 +33,6 @@ A képek helyi WebP változatok. A hiányzó városfotókat semleges repülőgé
 
 ## 1.6 – Travel Planner
 Új útvonal: `/utazastervezo`. 50 úti cél, 1–30 éjszaka, szerkeszthető napi programok, költségbecslés, helyi mentés és böngészős PDF-nyomtatás. A repülőjegy árát a felhasználó adja meg; a keresőre külön link vezet. Nem kell új SQL vagy környezeti változó. A Booking.com jóváhagyás továbbra is szükséges a jutalékhoz.
+
+## 1.7 Marketplace
+Run `sql/marketplace-1.7.sql` in the existing Neon database for daily aggregate click counts. No personal identifiers are stored in this table. Counts are approximate, not unique visitors or conversions. If the database is unavailable the redirect still works. Activate only approved partners: set `TRAVELVIA_PARTNER_<ID>_URL` to the approved HTTPS link and `TRAVELVIA_PARTNER_<ID>_ENABLED=true`, then redeploy. See `.env.example`. No partner is enabled by default. Destination context is displayed locally, not appended to partner URLs. Confirm each program permits redirect-based tracking before enabling. No dashboard yet; query `SELECT * FROM public.travelvia_partner_clicks ORDER BY day DESC;` in Neon. Finalize legal notices and retention policy before activation.

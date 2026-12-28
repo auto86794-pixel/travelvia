@@ -1,0 +1,7 @@
+export const services = [
+ {slug:'autoberles',name:'Autóbérlés',intro:'Fedezd fel a környéket saját tempódban.',tips:['Ellenőrizd az önrészt és a kauciót.','Nézd meg a kilométerkorlátot és az üzemanyag-szabályt.','Ellenőrizd a jogosítvány és bankkártya követelményeit.'],partners:[{id:'discovercars',name:'DiscoverCars'},{id:'economybookings',name:'EconomyBookings'}]},
+ {slug:'transzfer',name:'Reptéri transzfer',intro:'Tervezd meg az érkezést a repülőtértől a szállásig.',tips:['Add meg a pontos érkezési időt.','Ellenőrizd a várakozási és lemondási feltételeket.','Egyeztesd a csomagok és gyermekülések számát.'],partners:[{id:'kiwitaxi',name:'KiwiTaxi'},{id:'welcomepickups',name:'Welcome Pickups'}]},
+ {slug:'programok',name:'Programok és belépők',intro:'Találj helyi élményeket, vezetett túrákat és belépőket.',tips:['Ellenőrizd a nyitvatartást és a találkozási pontot.','Nézd meg a túra nyelvét és időtartamát.','Olvasd el a lemondási feltételeket.'],partners:[{id:'getyourguide',name:'GetYourGuide'},{id:'viator',name:'Viator'}]},
+ {slug:'esim',name:'Mobilinternet – eSIM',intro:'Készülj fel a külföldi mobilinternet használatára.',tips:['Ellenőrizd a készülék eSIM-kompatibilitását.','Hasonlítsd össze az adatkeretet és az érvényességet.','Nézd meg, mikor indul az aktiválás és van-e hotspot.'],partners:[{id:'airalo',name:'Airalo'},{id:'yesim',name:'Yesim'}]}
+];
+export function marketplaceLink(slug:string,city?:string){return '/szolgaltatasok/'+slug+(city?'?cel='+encodeURIComponent(city):'');}
