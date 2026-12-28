@@ -57,3 +57,6 @@ Kiemelt fiókgomb, mobil navigáció, új fiókfelület. Nincs SQL-módosítás.
 
 ## 2.4.2 – Fiókbiztonság
 A telepítés előtt ellenőrizd a Neon sémát, majd futtasd a `sql/accounts-2.4.2.sql` migrációt. Vercel Production: `BREVO_API_KEY`, `TRAVELVIA_MAIL_FROM` (Brevo-ban hitelesített feladó), `TRAVELVIA_PUBLIC_URL=https://www.travelvia.hu`. A korábbi fiókok adatai megmaradnak, de aktiváló linkkel kell igazolniuk az e-mail-címet; a korábbi munkamenetek nem adnak hozzáférést addig. Tesztelendő: regisztráció, aktiválás, újraküldés, lejárt link, jelszócsere, régi jelszó és munkamenet elutasítása. A migrációt és az éles küldést ez a csomag nem futtatja automatikusan.
+
+## 2.4.2.1 Hotfix
+Safe account-mail diagnostics in Vercel runtime logs: search `[account-mail]`. No email addresses, tokens, API keys or raw provider responses are logged. No SQL migration. Retry activation after deployment.
