@@ -1,4 +1,7 @@
+import { neon } from "@neondatabase/serverless";
 type Fare = {
+  transfers?: number;
+  return_transfers?: number;
   origin: string;
   destination: string;
   departure_at: string;
@@ -60,6 +63,37 @@ export async function GET(request: Request) {
   if (destination) params.set("destination", destination);
   if (date) params.set("departure_at", date);
   if (back) params.set("return_at", back);
+  if (query.get("direct") === "1") params.set("direct", "true");
+  const connection = process.env.TRAVELVIA_DATABASE_URL;
+  const key = params.toString();
+  function result(
+    items: { city: string; start: string; end: string; unit: number }[],
+    cache: string,
+  ) {
+    const fares = items
+      .filter((f) => valid(f.start) && valid(f.end))
+      .map((f) => {
+        const route = origin + dm(f.start) + f.city + dm(f.end) + people;
+        return {
+          ...f,
+          link: "https://www.aviasales.com/search/" + route + "?marker=831316",
+        };
+      });
+    return Response.json(
+      { fares, cache },
+      { headers: { "Cache-Control": "no-store" } },
+    );
+  }
+  const timed = () => ({ fetchOptions: { signal: AbortSignal.timeout(3000) } });
+  if (connection)
+    try {
+      const db = neon(connection, timed());
+      const [record] =
+        await db`select fares from travelvia_cache where query_key=${key} and saved_at>now()-interval '30 minutes'`;
+      if (record) return result(record.fares, "hit");
+    } catch {
+      console.warn("TravelVia cache read failed");
+    }
   try {
     const res = await fetch(
       "https://api.travelpayouts.com/aviasales/v3/prices_for_dates?" + params,
@@ -67,7 +101,7 @@ export async function GET(request: Request) {
         headers: { "X-Access-Token": token },
         redirect: "error",
         signal: AbortSignal.timeout(8500),
-        next: { revalidate: 1800 },
+        cache: "no-store",
       },
     );
     if ([401, 403].includes(res.status))
@@ -101,18 +135,30 @@ export async function GET(request: Request) {
           "A forintár most nem ellenőrizhető. Nézd meg az árat a külső keresőben.",
           502,
         );
-      const route = origin + dm(start) + f.destination + dm(end) + people;
-      const target = new URL("https://www.aviasales.com/search/" + route);
-      target.searchParams.set("marker", "831316");
+      const count = (x?: number) =>
+        typeof x === "number" && Number.isInteger(x) && x >= 0 ? x : null;
       fares.push({
         city: f.destination,
         start,
         end,
         unit: f.price,
-        link: target.href,
+        out: count(f.transfers),
+        inbound: end ? count(f.return_transfers) : 0,
       });
     }
-    return Response.json({ fares: fares.sort((a, b) => a.unit - b.unit) });
+    fares.sort((a, b) => a.unit - b.unit);
+    if (connection)
+      try {
+        const db = neon(connection, timed());
+        await db.transaction([
+          db`delete from travelvia_cache where saved_at<now()-interval '30 minutes'`,
+          db`insert into travelvia_cache(query_key,fares) values(${key},${JSON.stringify(fares)}::jsonb) on conflict(query_key) do update set fares=excluded.fares,saved_at=now()`,
+        ]);
+        return result(fares, "saved");
+      } catch {
+        console.warn("TravelVia cache write failed");
+      }
+    return result(fares, connection ? "unavailable" : "off");
   } catch {
     return reply("Az árak most nem kérhetők le. Próbáld meg később.", 502);
   }

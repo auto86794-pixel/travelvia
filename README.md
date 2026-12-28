@@ -1,14 +1,26 @@
-# TravelVia 1.2
+# TravelVia 1.3
 
-Node 22.18+ vagy 24. A helyi indításhoz npm ci, majd npm run dev. Ellenőrzéshez npm run build és node tests/check.mjs. A teszt mintaválaszokkal fut.
-A ZIP tartalmát a projekt gyökerébe másold. A meglévő .git és .env.local maradjon meg.
+A teljes csomag a projekt gyökerébe kerül. A .git, .env.local és a meglévő Vercel változók megmaradnak.
+Node 22.18+ vagy 24. Helyben npm ci, npm run dev. Ellenőrzés npm run build és node tests/check.mjs.
+A teszthez nincs szükség éles kulcsra.
 
-## Vercel
-A két meglévő Drive változó maradjon. A Production környezetben add hozzá Sensitive változóként a TRAVELPAYOUTS_API_TOKEN értékét. Csak frissen generált tokent használj. A kód nem igényel publikus API-kulcsot. A beállítás után új telepítés kell.
-A Drive hozzájárulás alapján töltődik be. A külső sütik törlése és az adatvédelmi tájékoztató külön ellenőrzést igényel.
+## Éles környezet
+A TravelVia Vercel projektben a korábbi TRAVELPAYOUTS_API_TOKEN és a két NEXT_PUBLIC_TRAVELPAYOUTS_DRIVE változó mellett a TRAVELVIA_DATABASE_URL a Neon szerveroldali kapcsolata. Titkos változók nem kerülhetnek a kliensbe. A frankfurti TravelVia adatbázisban a sql/schema.sql szerinti tábla már létezik. Másik adatbázisnál a séma egyszer futtatandó.
 
-## Ellenőrzés
-Budapest, üres úti cél, rugalmas dátum, 1 felnőtt, magas keret. Próbáld ki az egyirányú és az oda-vissza lehetőséget is.
-Az Aviasales legfeljebb 250 gyorsítótárazott tételéből legfeljebb 12 látszik, csak igazolt HUF esetén. A szűrés a létszámmal szorzott becsült árat használja. Az üres találati lista nem bizonyítja, hogy nincs járat.
-A keresési link a partnerazonosítót marker paraméterként tartalmazza. A kattintás jóváírását külön ellenőrizd a Travelpayouts Reports felületén. A Drive átírhat külső linkeket. A szállás és az útiterv külső keresőt használ.
-Az API dokumentációja https://support.travelpayouts.com/hc/en-us/articles/203956163-Aviasales-Data-API
+A három reptérhez külön kérés készül, repterenként legfeljebb 250 korábbi jegyárral. A lista a kapott mintát szűri. A közvetlen járatok jelölőnégyzetével az API-tól is kérhetők közvetlen utak. A kártyák a jegyek indulási dátumai közötti különbségből számolnak, az éjszakák nem foglalt szálláséjszakák. A létszám és a keret szerinti szűrés helyben történik. A partneri jóváírást a Travelpayouts Reports menüben ellenőrizd. Az árak korábbi keresésekből származnak. A szállás és az útiterv külső keresőt használ.
+A Neon táblába az útvonal, a megadott dátumok és a lekért ajánlatok kerülnek. Nincs felhasználói azonosító. A 30 percnél régebbi eredmények kimaradnak az olvasásból és a következő sikeres mentés törli őket. A válasz cache mezője saved, hit, off vagy unavailable. A működés ellenőrzéséhez indíts kétszer azonos keresést 30 percen belül. A második válaszban hit várható. A keresés adatbázishiba esetén is működhet az Aviasales szolgáltatással.
+A Drive marketinghozzájárulás után indul. A visszavonás nem törli a külső sütiket.
+A városlista forrása https://api.travelpayouts.com/data/hu/cities.json magyar névkiegészítésekkel. Ritkább helyek nemzetközi néven, hiányzó nevek kóddal jelennek meg.
+A képek helyi WebP változatok. A hiányzó városfotókat semleges repülőgépszárny helyettesíti.
+
+## Képforrások
+- santorini https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff
+- rome https://images.unsplash.com/photo-1552832230-c0197dd311b5
+- italy https://images.unsplash.com/photo-1523906834658-6e24ef2386f9
+- istanbul https://images.unsplash.com/photo-1524231757912-21f4fe3a7200
+- london https://images.unsplash.com/photo-1513635269975-59663e0ac1ad
+- paris https://images.unsplash.com/photo-1502602898657-3e91760cbb34
+- barcelona https://images.unsplash.com/photo-1583422409516-2895a77efded
+- wing https://images.unsplash.com/photo-1436491865332-7a61a109cc05
+- athens https://images.unsplash.com/photo-1555993539-1732b0258235
+- dubai https://images.unsplash.com/photo-1512453979798-5ea266f8880c

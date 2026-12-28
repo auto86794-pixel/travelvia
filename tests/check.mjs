@@ -1,3 +1,4 @@
+delete process.env.TRAVELVIA_DATABASE_URL;
 import { GET } from "../app/api/flights/route.ts";
 import assert from "node:assert/strict";
 const call = (q = "from=BUD&people=2&round=1") =>
@@ -9,6 +10,8 @@ process.env.TRAVELPAYOUTS_API_TOKEN = "test-only";
 const date = (n) =>
   new Date(Date.now() + n * 86400000).toISOString().slice(0, 10);
 const ticket = {
+  transfers: 0,
+  return_transfers: 1,
   origin: "BUD",
   destination: "ROM",
   price: 34000,
@@ -34,6 +37,8 @@ assert.deepEqual(
   result.fares.map((x) => x.unit),
   [20000, 34000],
 );
+assert.equal(result.fares[0].out, 0);
+assert.equal(result.fares[0].inbound, 1);
 assert(!JSON.stringify(result).includes("test-only"));
 assert(result.fares[0].link.endsWith("2?marker=831316"));
 global.fetch = async () =>

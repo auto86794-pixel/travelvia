@@ -1,246 +1,427 @@
 "use client";
-import Fares, { cities } from "./Fares";
-import { useState } from "react";
+import { useState, useRef } from "react";
+import {
+  PlaneTakeoff,
+  PlaneLanding,
+  CalendarDays,
+  Users,
+  Wallet,
+  Search,
+  MapPin,
+  MoveRight,
+  ArrowUpRight,
+  Compass,
+  Plane,
+  Hotel,
+  Route,
+  Crown,
+  Menu,
+  X,
+} from "lucide-react";
+import Fares, { cities, origins, photos, norm, type Trip } from "./Fares";
+const featured = ["ROM", "ATH", "BCN", "IST", "PAR", "LON"];
+const popular = [
+  ...featured,
+  "SOF",
+  "KRK",
+  "BLQ",
+  "JTR",
+  "VCE",
+  "MIL",
+  "BER",
+  "DXB",
+  "PMI",
+  "AGP",
+  "LCA",
+  "HRG",
+  "NAP",
+  "CFU",
+  "AMS",
+  "LIS",
+  "TFS",
+  "MAD",
+  "DUB",
+  "CPH",
+  "WAW",
+  "PRG",
+  "BRU",
+  "BUD",
+  "VIE",
+  "DEB",
+];
+const codes = [...new Set([...popular, ...Object.keys(cities)])];
+const labels = [
+  "Olaszország",
+  "Görögország",
+  "Spanyolország",
+  "Törökország",
+  "Franciaország",
+  "Egyesült Királyság",
+];
+const modes = ["Repülőjegy", "Szállás", "Útiterv"];
 export default function Home() {
-  const [from, F] = useState("DEB");
-  const [to, T] = useState("");
-  const [date, D] = useState("");
-  const [budget, B] = useState("150000");
-  const [people, P] = useState("2");
-  const [mode, M] = useState("flight");
-  const [searched, S] = useState(false);
-  const [round, R] = useState(true);
-  const [back, E] = useState("");
+  const [mode, M] = useState(0),
+    [from, F] = useState("ALL"),
+    [to, T] = useState(""),
+    [date, D] = useState(""),
+    [back, E] = useState(""),
+    [round, R] = useState(true),
+    [direct, A] = useState(false),
+    [people, P] = useState(2),
+    [budget, B] = useState("150000"),
+    [error, err] = useState(""),
+    [trip, S] = useState<Trip | null>(null),
+    [open, O] = useState(false),
+    [seq, Q] = useState(0);
+  const dest = useRef<HTMLInputElement>(null);
+  function reset() {
+    S(null);
+    err("");
+  }
+  const options = to.trim()
+    ? codes
+        .filter(
+          (k) => norm(cities[k]).startsWith(norm(to)) || k.startsWith(norm(to)),
+        )
+        .slice(0, 20)
+    : popular;
+  const chosen = to.trim()
+    ? codes.find((k) => norm(cities[k]) === norm(to)) || norm(to)
+    : "";
+  const flexible = mode !== 1;
+  const ret = mode === 1 || round;
+  const start = from === "ALL" ? "Debrecen, Budapest, Bécs" : cities[from];
+  const other =
+    mode === 1
+      ? "https://www.booking.com/searchresults.hu.html?" +
+        new URLSearchParams({
+          ss: to,
+          group_adults: String(people),
+          ...(date && back ? { checkin: date, checkout: back } : {}),
+        })
+      : "https://www.google.com/travel/flights?" +
+        new URLSearchParams({
+          q:
+            "Flights from " +
+            start +
+            " to " +
+            (to || "anywhere") +
+            " " +
+            date +
+            (ret && back ? " return " + back : ""),
+        });
   return (
     <>
       <header>
-        <a className="logo" href="/">
-          ✈ Travel<span>Via</span>
-        </a>
-        <nav>
-          <a href="#kereso">Kereső</a>
-          <a href="#celok">Úti célok</a>
-          <a href="#premium">Premium</a>
-        </nav>
+        <div className="wrap top">
+          <a className="brand" href="/">
+            <span>
+              <Plane />
+            </span>
+            Travel<b>Via</b>
+          </a>
+          <nav className={open ? "show" : ""} onClick={() => O(false)}>
+            <a href="#kereso">Kereső</a>
+            <a href="#celok">Úti célok</a>
+            <a href="#premium">
+              <Crown size={16} /> Premium
+            </a>
+          </nav>
+          <a className="discover" href="#celok">
+            <Compass size={18} /> Felfedezés
+          </a>
+          <button
+            className="menu"
+            aria-label="Menü"
+            aria-expanded={open}
+            onClick={() => O(!open)}
+          >
+            {open ? <X /> : <Menu />}
+          </button>
+        </div>
       </header>
       <main>
-        <section className="hero">
-          <div className="eyebrow">FEDEZD FEL A VILÁGOT</div>
-          <h1>
-            A világ közelebb van,
-            <br /> mint gondolnád.
-          </h1>
-          <p>Utazz okosabban. Élj át többet.</p>
-          <a className="cta" href="#kereso">
-            Tervezd meg az utazásod →
-          </a>
-        </section>
-        <section id="kereso" className="search">
+        <div className="hero">
+          <div className="wrap intro">
+            <div className="kicker">
+              TRAVELVIA &nbsp; / &nbsp; UTAZÁSTERVEZŐ
+            </div>
+            <h1>
+              A világ közelebb van,
+              <br />
+              <em>mint gondolnád.</em>
+            </h1>
+            <p>Utazz okosabban. Élj át többet.</p>
+            <span className="caption">
+              <MapPin size={16} />
+              Szantorini, Görögország
+            </span>
+          </div>
+        </div>
+        <section className="wrap panel" id="kereso">
           <div className="tabs">
-            {[
-              ["flight", "Repülőjegy"],
-              ["hotel", "Szállás"],
-              ["plan", "Útiterv"],
-            ].map(([k, v]) => (
+            {[Plane, Hotel, Route].map((Icon, i) => (
               <button
-                key={k}
-                className={mode === k ? "active" : ""}
+                key={i}
+                aria-pressed={mode === i}
                 onClick={() => {
-                  M(k);
-                  S(false);
+                  M(i);
+                  reset();
                 }}
               >
-                {v}
+                <Icon />
+                {modes[i]}
               </button>
             ))}
           </div>
           <form
-            onChange={() => S(false)}
             onSubmit={(e) => {
               e.preventDefault();
-              S(true);
+              reset();
+              if (mode === 0 && chosen && !/^[A-Z]{3}$/.test(chosen)) {
+                err(
+                  "Válassz várost a listából vagy írj be egy hárombetűs IATA-kódot.",
+                );
+                return;
+              }
+              if (mode === 0 && chosen === from) {
+                err("Válassz eltérő indulási helyet és úti célt.");
+                return;
+              }
+              if (mode === 1 && (!to.trim() || (date && date === back))) {
+                err("Adj meg egy úti célt, és válassz legalább egy éjszakát.");
+                return;
+              }
+              S({
+                from,
+                to: chosen,
+                date,
+                back: ret ? back : "",
+                round: ret,
+                direct,
+              });
+              Q(seq + 1);
             }}
           >
-            <label>
-              Indulás
-              <select value={from} onChange={(e) => F(e.target.value)}>
-                <option value="DEB">Debrecen</option>
-                <option value="BUD">Budapest</option>
-                <option value="VIE">Bécs</option>
-              </select>
-            </label>
-            <label>
-              Úti cél
-              <input
-                value={to}
-                onChange={(e) => T(e.target.value)}
-                placeholder="Bárhová"
-                list="cities"
-              />
-              <datalist id="cities">
-                {Object.entries(cities).map(([k, v]) => (
-                  <option key={k} value={v}>
-                    {k}
-                  </option>
-                ))}
-              </datalist>
-            </label>
-            <label>
-              Indulás dátuma
-              <input
-                type="date"
-                value={date}
-                onChange={(e) => D(e.target.value)}
-              />
-            </label>
-            {mode === "flight" && (
-              <>
+            <div className="fields">
+              {flexible && (
                 <label>
-                  Utazás típusa
+                  <span>
+                    <PlaneTakeoff />
+                    Indulás
+                  </span>
                   <select
+                    value={from}
+                    onChange={(e) => {
+                      F(e.target.value);
+                      reset();
+                    }}
+                  >
+                    <option value="ALL">Mindhárom reptér</option>
+                    {origins.map((k) => (
+                      <option key={k} value={k}>
+                        {cities[k]}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              )}
+              <label>
+                <span>
+                  <PlaneLanding />
+                  Úti cél
+                </span>
+                <input
+                  ref={dest}
+                  list="cities"
+                  placeholder="Bárhová"
+                  value={to}
+                  onChange={(e) => {
+                    T(e.target.value);
+                    reset();
+                  }}
+                />
+                <datalist id="cities">
+                  {options.map((k) => (
+                    <option key={k} value={cities[k]}>
+                      {k}
+                    </option>
+                  ))}
+                </datalist>
+              </label>
+              <label>
+                <span>
+                  <CalendarDays />
+                  {flexible ? "Indulás dátuma" : "Érkezés"}
+                </span>
+                <input
+                  type="date"
+                  value={date}
+                  onChange={(e) => {
+                    D(e.target.value);
+                    reset();
+                  }}
+                />
+              </label>
+              {ret && (
+                <label>
+                  <span>
+                    <CalendarDays />
+                    {flexible ? "Visszaút" : "Távozás"}
+                  </span>
+                  <input
+                    type="date"
+                    min={date}
+                    value={back}
+                    onChange={(e) => {
+                      E(e.target.value);
+                      reset();
+                    }}
+                  />
+                </label>
+              )}
+              <label>
+                <span>
+                  <Users />
+                  Felnőttek
+                </span>
+                <select value={people} onChange={(e) => P(+e.target.value)}>
+                  {[1, 2, 3, 4, 5, 6].map((n) => (
+                    <option key={n} value={n}>
+                      {n} fő
+                    </option>
+                  ))}
+                </select>
+              </label>
+              {flexible && (
+                <label>
+                  <span>
+                    <Wallet />
+                    Keret összesen (Ft)
+                  </span>
+                  <input
+                    required
+                    type="number"
+                    min={1}
+                    value={budget}
+                    onChange={(e) => B(e.target.value)}
+                  />
+                </label>
+              )}
+            </div>
+            <div className="bottom">
+              <div className="opts">
+                {flexible && (
+                  <select
+                    aria-label="Utazás típusa"
                     value={round ? "both" : "one"}
                     onChange={(e) => {
                       R(e.target.value === "both");
-                      E("");
+                      reset();
                     }}
                   >
                     <option value="both">Oda-vissza</option>
                     <option value="one">Egyirányú</option>
                   </select>
-                </label>
-                {round && (
+                )}
+                {mode === 0 && (
                   <label>
-                    Visszaút dátuma
                     <input
-                      type="date"
-                      min={date}
-                      value={back}
-                      onChange={(e) => E(e.target.value)}
+                      type="checkbox"
+                      checked={direct}
+                      onChange={(e) => {
+                        A(e.target.checked);
+                        reset();
+                      }}
                     />
+                    Csak közvetlen járatok
                   </label>
                 )}
+              </div>
+              <button className="go">
+                <Search size={19} />
+                {
+                  ["Járatok keresése", "Szállás keresése", "Útiterv készítése"][
+                    mode
+                  ]
+                }
+              </button>
+            </div>
+            {error && <p role="alert">{error}</p>}
+          </form>
+        </section>
+        {trip && mode === 0 && (
+          <Fares
+            key={seq}
+            trip={trip}
+            people={people}
+            budget={Number(budget)}
+          />
+        )}
+        {trip && (
+          <div className="wrap fallback">
+            {mode === 2 && (
+              <>
+                <h2>
+                  {start} → {to || "Bárhová"}
+                </h2>
+                <p>
+                  {date || "Rugalmas időpont"}{" "}
+                  {round && back ? " – " + back : ""} · {people} fő ·{" "}
+                  {Number(budget).toLocaleString("hu-HU")} Ft keret
+                </p>
               </>
             )}
-            <label>
-              Felnőttek
-              <select value={people} onChange={(e) => P(e.target.value)}>
-                {[1, 2, 3, 4, 5, 6].map((n) => (
-                  <option key={n}>{n}</option>
-                ))}
-              </select>
-            </label>
-            <label>
-              Keret (Ft, összesen)
-              <input
-                type="number"
-                min="1"
-                required
-                value={budget}
-                onChange={(e) => B(e.target.value)}
-              />
-            </label>
-            <button className="cta" type="submit">
-              Lehetőségek keresése
-            </button>
-          </form>
-          {searched && (
-            <div className="result">
-              <h3>Utazási terv</h3>
-              <p>
-                {from} → {to || "Bárhová"} · {date || "Rugalmas időpont"} ·{" "}
-                {people} fő · {Number(budget).toLocaleString("hu-HU")} Ft
-              </p>
-              {mode === "flight" ? (
-                <Fares {...{ from, to, date, back, round, people, budget }} />
-              ) : (
-                <p>A külső keresőben ellenőrizd a részleteket.</p>
-              )}
-              <p>
-                A külső keresőben külön ellenőrizd a dátumokat, a létszámot és a
-                költségkeretet.
-              </p>
-              <a
-                className="cta"
-                target="_blank"
-                rel="noreferrer"
-                href={
-                  mode === "hotel"
-                    ? "https://www.booking.com/searchresults.hu.html?ss=" +
-                      encodeURIComponent(to)
-                    : "https://www.google.com/travel/flights?q=" +
-                      encodeURIComponent(
-                        "Flights from " +
-                          from +
-                          " to " +
-                          (to || "anywhere") +
-                          " " +
-                          date +
-                          (mode === "flight" && back ? " return " + back : ""),
-                      )
-                }
-              >
-                {" "}
-                {mode === "hotel"
-                  ? "Szállások keresése"
-                  : "Repülőjegyek keresése"}{" "}
-                ↗
-              </a>
-            </div>
-          )}
-        </section>
-        <section id="celok" className="section">
-          <small>INSPIRÁCIÓ</small>
+            <a href={other} rel="noreferrer" target="_blank">
+              {mode === 1
+                ? "Szállások a Booking.com oldalán"
+                : "Keresés a Google Flights oldalán"}{" "}
+              <ArrowUpRight size={17} />
+            </a>
+            <small>
+              Ellenőrizd a dátumokat, a létszámot és az árat a külső keresőben.
+            </small>
+          </div>
+        )}
+        <section className="wrap inspire" id="celok">
+          <div className="kicker">INSPIRÁCIÓ</div>
           <h2>Merre indulnál?</h2>
-          <div className="cards">
-            {[
-              ["🇬🇷", "Görögország", "Tengerpart és szigetek"],
-              ["🇮🇹", "Olaszország", "Kultúra és gasztronómia"],
-              ["🇪🇸", "Spanyolország", "Napfény és városi élmények"],
-            ].map(([icon, name, desc]) => (
+          <div className="grid">
+            {featured.map((c, i) => (
               <button
+                key={c}
                 className="destination"
-                key={name}
+                style={{
+                  backgroundImage:
+                    "linear-gradient(0deg,#032a32dc,transparent 70%),url(/photos/" +
+                    photos[c] +
+                    ".webp)",
+                }}
                 onClick={() => {
-                  T(
-                    (
-                      {
-                        Olaszország: "Róma",
-                        Görögország: "Athén",
-                        Spanyolország: "Barcelona",
-                      } as Record<string, string>
-                    )[name],
-                  );
-                  M("flight");
-                  S(false);
-                  document
-                    .getElementById("kereso")
-                    ?.scrollIntoView({ behavior: "smooth" });
+                  T(cities[c]);
+                  reset();
+                  M(0);
+                  document.getElementById("kereso")?.scrollIntoView();
+                  dest.current?.focus({ preventScroll: true });
                 }}
               >
-                <span>{icon}</span>
-                <h3>{name}</h3>
-                <p>{desc}</p>
-                {name === "Olaszország"
-                  ? "Róma"
-                  : name === "Görögország"
-                    ? "Athén"
-                    : "Barcelona"}{" "}
-                →
+                <span>
+                  <small>{labels[i]}</small>
+                  {cities[c]}
+                </span>
+                <ArrowUpRight />
               </button>
             ))}
           </div>
         </section>
-        <section id="premium" className="premium">
-          <small>HAMAROSAN</small>
-          <h2>TravelVia Premium</h2>
-          <p>
-            Árfigyelés, személyre szabott ajánlatok és intelligens útitervek.
-            Fejlesztés alatt.
-          </p>
+        <section className="wrap premium" id="premium">
+          <div className="kicker">HAMAROSAN</div>
+          <h2>TravelVia Premium</h2>Árfigyelés és személyre szabott útitervek.
+          Fejlesztés alatt.
         </section>
       </main>
       <footer>
-        © TravelVia · 1.2 · A foglalás külső szolgáltatóknál történik.
+        © TravelVia · 1.3 · A foglalás a szolgáltató oldalán történik.
       </footer>
     </>
   );
