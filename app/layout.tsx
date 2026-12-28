@@ -6,14 +6,15 @@ import "./style.css";
 import type { Metadata } from "next";
 import {seo,JsonLd,base} from "./seo";
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.travelvia.hu"),
-  ...seo("TravelVia – Repülőjegykereső és utazástervező", "Fedezz fel 50 úti célt, hasonlíts össze repülőjegyeket és tervezz utazást Debrecenből, Budapestről vagy Bécsből.", "/"),
+  metadataBase: new URL(base),
+  ...seo("TravelVia – Repülőjegykereső és utazástervező", "Ingyenes repülőjegykereső és utazástervező: útikalauzok, költségbecslés és utazási asszisztens Debrecenből, Budapestről vagy Bécsből.", "/"),
 };
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="hu">
       <body>
-        <JsonLd data={{"@context":"https://schema.org","@type":"WebSite",name:"TravelVia",url:base,inLanguage:"hu"}}/>
+        <JsonLd data={{"@context":"https://schema.org","@type":"WebSite",name:"TravelVia",url:base,inLanguage:"hu",publisher:{"@id":base+"/#organization"}}}/>
+        <JsonLd data={{"@context":"https://schema.org","@type":"Organization","@id":base+"/#organization",name:"TravelVia",url:base}}/>
         {children}
         <Drive />
       </body>

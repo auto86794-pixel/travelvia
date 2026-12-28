@@ -1,4 +1,9 @@
+import type {MetadataRoute} from 'next';
 import {services} from './marketplace';
 import {countries,countrySlug} from './countries';
 import destinations from './destinations.json';
-export default function sitemap(){return ['','/uticelok','/magazin','/utazastervezo','/ai-asszisztens','/orszagok','/szolgaltatasok',...services.map(s=>'/szolgaltatasok/'+s.slug),...countries.map(c=>'/orszagok/'+countrySlug(c)),...destinations.map(d=>'/uticelok/'+d.slug),...['rolunk','partner','adatkezeles'].map(s=>'/tajekoztato/'+s)].map(path=>({url:'https://www.travelvia.hu'+(path||'/')}));}
+import {base} from './seo';
+export default function sitemap():MetadataRoute.Sitemap {
+ const paths=['/','/uticelok','/magazin','/utazastervezo','/ai-asszisztens','/orszagok','/szolgaltatasok',...services.map(s=>'/szolgaltatasok/'+s.slug),...countries.map(c=>'/orszagok/'+countrySlug(c)),...destinations.map(d=>'/uticelok/'+d.slug),...['rolunk','partner','adatkezeles'].map(s=>'/tajekoztato/'+s)];
+ return [...new Set(paths)].map(path=>({url:base+path}));
+}

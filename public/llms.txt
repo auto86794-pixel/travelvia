@@ -1,0 +1,18 @@
+# TravelVia
+
+> Magyar nyelvű, ingyenesen használható utazástervező és információs oldal. Nem utazási iroda; a foglalás külső szolgáltatónál történik. Az árak és programköltségek tájékoztató jellegűek.
+
+## Nyilvános szolgáltatások
+- [Repülőjegykereső](https://www.travelvia.hu/): indulási lehetőségek Debrecenből, Budapestről és Bécsből.
+- [Utazási asszisztens](https://www.travelvia.hu/ai-asszisztens): magyar nyelvű szabályalapú ajánlások, útiterv és költségoptimalizálás.
+- [Utazástervező](https://www.travelvia.hu/utazastervezo): költségbecslés és programtervezés.
+- [Úti célok](https://www.travelvia.hu/uticelok): városi útikalauzok.
+- [Országok](https://www.travelvia.hu/orszagok): országonkénti útikalauzok.
+- [Magazin](https://www.travelvia.hu/magazin): gyakorlati utazási tanácsok.
+- [Szolgáltatások](https://www.travelvia.hu/szolgaltatasok): külső foglalási lehetőségek.
+
+## Tájékoztatás
+- [Rólunk](https://www.travelvia.hu/tajekoztato/rolunk)
+- [Partneri tájékoztató](https://www.travelvia.hu/tajekoztato/partner)
+- [Adatkezelés](https://www.travelvia.hu/tajekoztato/adatkezeles)
+- [Oldaltérkép](https://www.travelvia.hu/sitemap.xml)

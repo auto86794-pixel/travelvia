@@ -108,3 +108,6 @@ Run sql/statistics-2.6.3.sql before deployment. Admin statistics: /admin/statist
 
 ## 2.7.0 – Ingyenes utazási asszisztens
 Az /ai-asszisztens helyi szabályalapú számítást használ, külső AI API nélkül. Mindhárom ajánlat napi terve kiválasztható. A meglévő API útvonal is kizárólag helyi ajánlást ad. Nincs új SQL vagy környezeti változó. Az árak becslések, nem élő ajánlatok; a természetes nyelvű keresés későbbi fejlesztés.
+
+## 2.8.0 – SEO/GEO
+A meglévő www.travelvia.hu canonical host változatlan. Deduplicált nyilvános sitemap, egységes robots, Organization/WebSite JSON-LD, morzsák, belső linkek, llms.txt. Nincs SQL vagy új környezeti változó. Telepítés után ellenőrizd a canonical host átirányítását, a sitemap.xml, robots.txt és llms.txt elérhetőségét, majd küldd be a sitemapet a Search Console-ban. Az llms.txt nem garantál AI-indexelést. A robots nem hozzáférés-védelem.
