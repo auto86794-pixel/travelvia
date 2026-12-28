@@ -744,3 +744,67 @@ h1,
 @media(max-width:900px){.tv-guide-grid,.tv-weekend-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tv-filter-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.article .tv-guide-grid-compact{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.tv-discovery-heading{flex-direction:column;align-items:flex-start;gap:10px}.tv-guide-grid,.tv-guide-grid-compact,.article .tv-guide-grid-compact,.tv-weekend-grid,.tv-departure-grid,.tv-filter-grid{grid-template-columns:1fr}.tv-discovery-filters,.tv-departure-card{padding:16px}.tv-guide-image{aspect-ratio:1.8}.tv-discovery-hero-link{margin-left:0;display:block}.tv-home-discovery{margin-top:40px}.tv-discovery-section{margin:32px 0}}
 @media(prefers-reduced-motion:reduce){.tv-guide-image img{transition:none}.tv-guide-image:hover img{transform:none}}
+
+/* TravelVia 2.8.3 – thematic and seasonal collections */
+.tv-theme-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:15px;margin-top:18px}
+.tv-theme-card{display:flex;flex-direction:column;overflow:hidden;border:1px solid #dce5df;background:white;border-radius:17px;min-width:0;box-shadow:0 6px 20px #103c4309}
+.tv-theme-photo{aspect-ratio:1.55;overflow:hidden;background:#dce7df}
+.tv-theme-photo img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .23s ease}
+.tv-theme-card:hover .tv-theme-photo img{transform:scale(1.035)}
+.tv-theme-card-body{padding:14px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;flex:1}
+.tv-theme-card h3{margin:0;font-size:clamp(18px,1.7vw,23px);line-height:1.15;overflow-wrap:anywhere}
+.tv-theme-card-body>span{display:flex;align-items:center;justify-content:space-between;gap:6px;color:#007466;font-size:13px;font-weight:750}
+.tv-season-heading{font-size:clamp(24px,2.4vw,32px);line-height:1.2;margin:32px 0 15px}
+.tv-season-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin:14px 0}
+.tv-season-card{min-height:84px;display:flex;align-items:center;gap:12px;padding:14px;background:#fff;border:1px solid #dce5df;border-radius:15px;min-width:0}
+.tv-season-icon{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;width:44px;height:44px;border-radius:12px;background:#e6eee6;color:#285d46}
+.tv-season-1{background:#fff0d6;color:#946015}.tv-season-2{background:#f5e8db;color:#925a31}.tv-season-3{background:#e8f0f3;color:#345a6c}
+.tv-season-copy{display:grid;gap:3px;flex:1;min-width:0}
+.tv-season-copy strong{font-size:17px;line-height:1.2}.tv-season-copy small{color:#526960;margin:0;font-size:12px;line-height:1.4}.tv-season-card>svg{color:#007968}
+.tv-theme-quick{margin:22px 0;padding:16px;border:1px solid #dce5df;border-radius:16px;background:#fff}
+.tv-theme-quick>strong{display:block;font-size:15px;margin-bottom:10px}
+.tv-theme-chips{display:flex;align-items:center;flex-wrap:wrap;gap:9px}
+.tv-theme-chips a{display:inline-flex;align-items:center;gap:6px;color:#0b464b;background:#eaf1ec;border:1px solid #dbe8df;padding:9px 13px;border-radius:24px;font-weight:750;font-size:13px;min-height:42px}
+.tv-theme-chips .tv-theme-all-link{background:#0b464b;color:white;border-color:#0b464b}
+.tv-theme-page h1{font-size:clamp(36px,5.2vw,68px);line-height:1.1;margin:0 0 18px;max-width:760px;text-shadow:none}
+.tv-theme-hero{position:relative;margin:22px 0 30px;padding:clamp(25px,5vw,64px);border-radius:24px;background-position:center;background-size:cover;background-color:#103c43;color:white;overflow:hidden}
+.tv-theme-hero>div{max-width:760px;position:relative;z-index:1}
+.tv-theme-hero p{max-width:660px;color:#f1f5f2;line-height:1.7}
+.tv-theme-hero-actions{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;margin-top:20px}
+.tv-theme-hero-actions .tv-guide-main-link{background:#fff;color:#103c43}
+.tv-theme-hero-link{font-weight:750;text-decoration:underline;text-underline-offset:4px;padding-block:10px;display:inline-block}
+.tv-theme-photo-label{position:absolute;bottom:10px;right:13px;background:#103c43d9;color:white;font-size:10px;padding:3px 8px;border-radius:12px}
+.tv-theme-estimate{display:flex;align-items:center;gap:12px;background:#eaf1ec;border:1px solid #d4e4da;border-radius:14px;padding:15px}
+.tv-theme-estimate strong{white-space:nowrap;color:#006e60;font-size:17px}.tv-theme-estimate span{font-size:13px;color:#526960;line-height:1.6}
+.tv-guide-season{display:flex;gap:6px;align-items:flex-start;color:#526960;font-size:13px;line-height:1.5;margin:8px 0 0!important}
+.tv-guide-season svg{margin-top:3px}
+.tv-guide-links .tv-guide-secondary-link{gap:4px}
+.tv-theme-page .tv-discovery-note a{text-decoration:underline;text-underline-offset:3px}
+.tv-theme-advice,.tv-theme-planning{border-radius:20px;background:#fff;border:1px solid #dce5df;padding:clamp(19px,3vw,34px);margin:35px 0}
+.tv-theme-advice h2,.tv-theme-planning h2{margin:0 0 14px;line-height:1.2;font-size:clamp(26px,3vw,39px)}
+.tv-theme-advice ul{list-style:none;padding:0;display:grid;gap:14px;margin:0 0 22px}
+.tv-theme-advice li{display:flex;gap:10px;align-items:flex-start}
+.tv-theme-advice li svg{color:#007466;margin-top:4px}
+.tv-theme-planning{display:flex;gap:20px;align-items:center;justify-content:space-between}
+.tv-theme-planning>div:last-child{display:flex;flex-wrap:wrap;gap:12px;flex-shrink:0}
+@media(min-width:1351px){.top nav{gap:12px}.top nav a{font-size:13px}}
+@media(max-width:1350px){.top .menu{display:block}.top nav{display:none}.top nav.show{position:absolute;top:100%;left:0;right:0;display:grid;background:white;padding:20px;gap:16px}.top .tv-profile-link{margin-left:auto}}
+@media(max-width:950px){.tv-theme-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.tv-season-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tv-theme-planning{align-items:flex-start;flex-direction:column}}
+@media(max-width:600px){.tv-theme-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.tv-theme-card-body{padding:11px;gap:8px}.tv-theme-card h3{font-size:18px}.tv-theme-card-body>span{font-size:12px}.tv-season-grid{grid-template-columns:1fr;gap:10px}.tv-season-card{min-height:70px;padding:12px}.tv-theme-hero{padding-bottom:42px}.tv-theme-estimate{align-items:flex-start;flex-direction:column;gap:4px}.tv-theme-hero h1{font-size:clamp(32px,8vw,42px)}.tv-theme-hero-actions{align-items:flex-start}.tv-theme-planning>div:last-child{flex-shrink:1}.tv-theme-chips a{max-width:100%;white-space:normal}}
+@media(max-width:350px){.tv-theme-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.tv-theme-photo img{transition:none}.tv-theme-card:hover .tv-theme-photo img{transform:none}}
+/* Keep the breadcrumb readable even when the main navigation collapses. */
+.seo-breadcrumb{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-weight:600}
+.seo-breadcrumb>span{display:inline-flex;align-items:center;gap:4px;min-width:0}
+.seo-breadcrumb a{display:inline;white-space:normal}
+@media(min-width:351px) and (max-width:600px){
+  .tv-theme-grid .tv-theme-card:last-child:nth-child(odd){grid-column:1/-1;display:grid;grid-template-columns:46% minmax(0,1fr)}
+  .tv-theme-grid .tv-theme-card:last-child:nth-child(odd) .tv-theme-photo{height:100%;min-height:110px;aspect-ratio:auto}
+  .tv-theme-grid .tv-theme-card:last-child:nth-child(odd) .tv-theme-card-body{padding:16px}
+}
+@media(max-width:680px){
+  .editorial-nav{padding-block:14px;gap:10px 13px;font-size:13px}
+  .editorial-nav .tv-profile-link{font-size:12px;padding:8px 11px}
+  .tv-theme-page{padding-top:22px}
+  .tv-theme-hero{margin-top:16px}
+}

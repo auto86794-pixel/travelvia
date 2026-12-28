@@ -7,6 +7,7 @@
 - [Utazási asszisztens](https://www.travelvia.hu/ai-asszisztens): magyar nyelvű szabályalapú ajánlások, útiterv és költségoptimalizálás.
 - [Utazástervező](https://www.travelvia.hu/utazastervezo): költségbecslés és programtervezés.
 - [Úti célok](https://www.travelvia.hu/uticelok): városi útikalauzok.
+- [Utazási ötletek](https://www.travelvia.hu/utazasi-otletek): ötféle utazási stílus és négy évszak útikalauz-válogatásai.
 - [Országok](https://www.travelvia.hu/orszagok): országonkénti útikalauzok.
 - [Magazin](https://www.travelvia.hu/magazin): gyakorlati utazási tanácsok.
 - [Szolgáltatások](https://www.travelvia.hu/szolgaltatasok): külső foglalási lehetőségek.
