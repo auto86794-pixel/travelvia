@@ -201,3 +201,6 @@ Az /admin/partners felületen állapotszűrés, jelentkezési dátum, partnerfi�
 
 ## 3.2.1 RC1
 Telepítés előtt futtasd a `sql/clicks-3.2.1.sql` migrációt. A régi napi összesítések megmaradnak. A részletes statisztika csak az új verzió kattintásait tartalmazza. Az azonos űrlaptoken ismételt beküldése 24 órán belül nem számít új kattintásnak; ez nem egyedi látogatómérés. IP-cím és böngészőazonosító nincs tárolva. A Drive nincs integrálva. Admin: /admin/partners/clicks.
+
+## 3.2.2 RC1 – Szálláskeresés
+Új /szallas oldal, meglévő szálláslinkek ide vezetnek. Booking és Trip.com jóváhagyott partnerlinkjei a meglévő POST kattintáskövetést használják. A partnerlink változatlan, ezért a keresési adatokat a partneroldalon ismét meg kell adni. Külön nem jutalékos Booking keresés előkitöltéssel. Nincs új SQL. A Drive komponens nincs betöltve a layoutból. Éles ellenőrzés szükséges.

@@ -1,6 +1,6 @@
 import {content} from './admin/db';
 import {services} from './marketplace';
-export const partnerList=[{id:'booking',name:'Booking.com'},...services.flatMap(s=>s.partners)];
+export const partnerList=[{id:'booking',name:'Booking.com'},{id:'tripcom',name:'Trip.com'},...services.flatMap(s=>s.partners)];
 export async function partnerSettings(id:string){
  const saved=await content('partner',id);const key='TRAVELVIA_PARTNER_'+id.toUpperCase();
  const url=saved?.url??(id==='booking'?process.env.NEXT_PUBLIC_BOOKING_PARTNER_URL:process.env[key+'_URL'])??'';

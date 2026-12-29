@@ -1,7 +1,6 @@
 import "@fontsource-variable/manrope";
 import "@fontsource-variable/source-serif-4";
 import "@fontsource-variable/source-serif-4/wght-italic.css";
-import Drive from "./Drive";
 import "./style.css";
 import type { Metadata } from "next";
 import {seo,JsonLd,base} from "./seo";
@@ -16,7 +15,6 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <JsonLd data={{"@context":"https://schema.org","@type":"WebSite",name:"TravelVia",url:base,inLanguage:"hu",publisher:{"@id":base+"/#organization"}}}/>
         <JsonLd data={{"@context":"https://schema.org","@type":"Organization","@id":base+"/#organization",name:"TravelVia",url:base}}/>
         {children}
-        <Drive />
       </body>
     </html>
   );
