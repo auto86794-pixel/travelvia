@@ -1,9 +1,11 @@
 "use client";
 import { useEffect, useState } from "react";
 import Script from "next/script";
+import {usePathname} from "next/navigation";
 const enabled = process.env.NEXT_PUBLIC_TRAVELPAYOUTS_DRIVE_ENABLED === "true";
 const url = process.env.NEXT_PUBLIC_TRAVELPAYOUTS_DRIVE_URL;
 export default function Drive() {
+  const pathname=usePathname();
   const [choice, setChoice] = useState<string | null>(null);
   const [ready, setReady] = useState(false);
   const [open, setOpen] = useState(false);
@@ -22,7 +24,7 @@ export default function Drive() {
     setOpen(false);
     if (revoke) window.location.reload();
   }
-  if (!enabled || !url || !ready) return null;
+  if (!enabled || !url || !ready || pathname==='/fiok' || pathname?.startsWith('/fiok/')) return null;
   return (
     <>
       {choice === "yes" && (
