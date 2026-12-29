@@ -132,7 +132,7 @@ export default function Home() {
           </a>
           <nav className={open ? "show" : ""} onClick={() => O(false)}>
             <a href="#kereso">Kereső</a>
-            <a href="/uticelok">Úti célok</a><a href="/utazasajanlo">Ajánló</a><a href="/utazasi-otletek">Utazási ötletek</a><a href="/orszagok">Országok</a>
+            <a href="/uticelok">Úti célok</a><a href="/indulasi-helyek">Indulási helyek</a><a href="/utazasajanlo">Ajánló</a><a href="/utazasi-otletek">Utazási ötletek</a><a href="/orszagok">Országok</a>
             <a href="/magazin">Magazin</a><a href="/utazastervezo">Utazástervező</a><a href="/ai-asszisztens">AI asszisztens</a><a href="/szolgaltatasok">Szolgáltatások</a>
             <a href="#premium">
               <Crown size={16} /> Premium
