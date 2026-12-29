@@ -21,6 +21,8 @@ import {
 } from "lucide-react";
 import {SiteFooter} from "./Editorial";
 import {DestinationHighlights} from "./uticelok/DestinationCards";
+import AdvisorBanner from "./utazasajanlo/AdvisorBanner";
+import {budapestToday,readFlightPrefill} from "./utazasajanlo/prefill";
 import {hotelLink} from "./partner";
 import Fares, { cities, origins, norm, type Trip } from "./Fares";
 const featured = ["ROM", "ATH", "BCN", "IST", "PAR", "LON"];
@@ -74,6 +76,11 @@ export default function Home() {
     const q = new URLSearchParams(window.location.search);
     const origin = q.get("from"), target = q.get("to");
     if (origin && origins.includes(origin)) F(origin);
+    const preset=readFlightPrefill(q,budapestToday());
+    if(preset.date) D(preset.date);
+    if(preset.back){E(preset.back);R(true);}
+    if(preset.people!==undefined) P(preset.people);
+    if(preset.budget!==undefined) B(String(preset.budget));
     if (target && target.length <= 100) {
       const code=norm(target);
       if (/^[A-Z]{3}$/.test(code) && Object.hasOwn(cities,code)) {
@@ -125,7 +132,7 @@ export default function Home() {
           </a>
           <nav className={open ? "show" : ""} onClick={() => O(false)}>
             <a href="#kereso">Kereső</a>
-            <a href="/uticelok">Úti célok</a><a href="/utazasi-otletek">Utazási ötletek</a><a href="/orszagok">Országok</a>
+            <a href="/uticelok">Úti célok</a><a href="/utazasajanlo">Ajánló</a><a href="/utazasi-otletek">Utazási ötletek</a><a href="/orszagok">Országok</a>
             <a href="/magazin">Magazin</a><a href="/utazastervezo">Utazástervező</a><a href="/ai-asszisztens">AI asszisztens</a><a href="/szolgaltatasok">Szolgáltatások</a>
             <a href="#premium">
               <Crown size={16} /> Premium
@@ -387,6 +394,7 @@ export default function Home() {
             </small>
           </div>
         )}
+        <div className="wrap"><AdvisorBanner /></div>
         <DestinationHighlights />
         <section className="wrap premium" id="premium">
           <div className="kicker">HAMAROSAN</div>

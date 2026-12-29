@@ -14,6 +14,6 @@ export default function Page(){
     </section>
     <section id="stilusok" className="tv-discovery-section"><div className="tv-discovery-heading"><div><h2>Milyen utazásra vágysz?</h2><p>Öt tematikus válogatás helyi költségbecsléssel és városi útikalauzokkal.</p></div></div><StyleCards/></section>
     <section id="evszakok" className="tv-discovery-section"><div className="tv-discovery-heading"><div><h2>Utazás évszak szerint</h2><p>A kalauzok ajánlott időszakaiból összeállított úti célok.</p></div></div><SeasonCards/></section>
-    <section className="tv-theme-planning"><div><h2>Tervezd meg a saját utazásod</h2><p>Szűrj ország és költségkeret alapján, vagy készíts személyre szabott útitervet.</p></div><div><a className="tv-guide-main-link" href="/uticelok#felfedezes">Úti cél keresése</a><a className="tv-guide-secondary-link" href="/utazastervezo">Utazástervező ↗</a></div></section>
+    <section className="tv-theme-planning"><div><h2>Tervezd meg a saját utazásod</h2><p>Szűrj ország és költségkeret alapján, vagy készíts személyre szabott útitervet.</p></div><div><a className="tv-guide-main-link" href="/utazasajanlo">Személyre szabott ajánló</a><a className="tv-guide-secondary-link" href="/uticelok#felfedezes">Úti cél keresése</a><a className="tv-guide-secondary-link" href="/utazastervezo">Utazástervező ↗</a></div></section>
   </main><SiteFooter/></>;
 }

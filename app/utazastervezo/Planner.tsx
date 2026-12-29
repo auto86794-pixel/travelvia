@@ -3,6 +3,7 @@ import {services,marketplaceLink} from '../marketplace';
 import {useEffect,useState} from 'react';
 import destinations from '../destinations.json';
 import {hotelLink} from '../partner';
+import {budapestToday,readPlannerPrefill} from '../utazasajanlo/prefill';
 const tasks=['Úti okmányok és belépési feltételek','Szállás és repülőjegy','Utasbiztosítás','Helyi közlekedés','Programjegyek','Csomagolás'];
 type Plan={slug:string;start:string;end:string;people:number;level:string;rate:number;flight:number;notes:Record<string,string>;checked:string[]};
 const initial:Plan={slug:'roma',start:'',end:'',people:2,level:'normal',rate:400,flight:0,notes:{},checked:[]};
@@ -10,7 +11,7 @@ const key='travelvia-plan-v1';
 const money=(n:number)=>Math.round(n).toLocaleString('hu-HU')+' Ft';
 export default function Planner(){
  const [p,setP]=useState<Plan>(initial),[message,setMessage]=useState('');
- useEffect(()=>{try{const raw=localStorage.getItem(key);if(raw){const v=JSON.parse(raw);if(v&&destinations.some(d=>d.slug===v.slug)&&typeof v.notes==='object'&&v.notes&&Array.isArray(v.checked))setP({...initial,...v});}const slug=new URLSearchParams(location.search).get('cel');if(destinations.some(d=>d.slug===slug))setP(old=>({...old,slug:slug!,notes:{}}));}catch{}},[]);
+ useEffect(()=>{try{const raw=localStorage.getItem(key);if(raw){const v=JSON.parse(raw);if(v&&destinations.some(d=>d.slug===v.slug)&&typeof v.notes==='object'&&v.notes&&Array.isArray(v.checked))setP({...initial,...v});}}catch{}const q=new URLSearchParams(location.search);const slug=q.get('cel');if(destinations.some(d=>d.slug===slug)){const preset=readPlannerPrefill(q,budapestToday());setP(old=>({...old,slug:slug!,notes:{},...(preset?{...preset,checked:[],flight:0,level:'normal'}:{})}));}},[]);
  function update<K extends keyof Plan>(k:K,v:Plan[K]){setP(old=>({...old,[k]:v}));setMessage('');}
  const d=destinations.find(x=>x.slug===p.slug)||destinations[0];
  const nights=Math.round((Date.parse(p.end)-Date.parse(p.start))/86400000);

@@ -5,6 +5,7 @@ import {EditorialNav,SiteFooter} from '../../Editorial';
 import destinations from '../../destinations.json';
 import {DestinationCardGrid} from '../../uticelok/DestinationCards';
 import {themeBase,themeHref,themeDestinations,themes} from '../themes';
+import {themeAdvisorHref} from '../../utazasajanlo/recommend';
 
 type Props={params:Promise<{slug:string}>};
 export const dynamicParams=false;
@@ -31,7 +32,7 @@ export default async function Page({params}:Props){
       <DestinationCardGrid items={items} days={theme.days} showHotel showSeason/>
       <p className="tv-discovery-note">A szálláskereső külső szolgáltatóhoz vezet, a link aktív partnerprogram esetén jutalékot eredményezhet. <a href="/tajekoztato/partner">Partneri tájékoztató.</a></p>
     </section>
-    <section className="tv-theme-advice"><h2>Három szempont a tervezéshez</h2><ul>{theme.tips.map(t=><li key={t}><Check size={19} aria-hidden="true"/><span>{t}</span></li>)}</ul><a href="/utazastervezo" className="tv-guide-main-link">Utazás megtervezése <ArrowUpRight size={17} aria-hidden="true"/></a></section>
+    <section className="tv-theme-advice"><h2>Három szempont a tervezéshez</h2><ul>{theme.tips.map(t=><li key={t}><Check size={19} aria-hidden="true"/><span>{t}</span></li>)}</ul><div className="tv-advisor-theme-actions"><a href={themeAdvisorHref(theme.slug)} className="tv-guide-main-link">Személyre szabott ajánló <ArrowUpRight size={17} aria-hidden="true"/></a><a href="/utazastervezo" className="tv-guide-secondary-link">Utazás megtervezése ↗</a></div></section>
     <section className="tv-discovery-section"><h2>További utazási ötletek</h2><div className="tv-theme-chips">{related.map(t=><a key={t.slug} href={themeHref(t)}>{t.shortTitle}<ArrowUpRight size={15}/></a>)}<a className="tv-theme-all-link" href={themeBase}>Minden válogatás <ArrowUpRight size={15}/></a></div></section>
   </main><SiteFooter/></>;
 }
