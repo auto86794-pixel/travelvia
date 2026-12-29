@@ -170,6 +170,7 @@ export default async function Account({
               <button>Kijelentkezés</button>
             </form>
           </section>
+          <section className="tv-journey-account-link"><div><h2>Mentett utazásaim</h2><p>Felhőbe mentett csomagtervek, összehasonlítások, költségek és utazási állapotok.</p></div><a className="tv-guide-main-link" href="/fiok/utazasaim">Utazási központ megnyitása ↗</a></section>
           <section className="tv-dashboard" aria-label="Utazói áttekintés">
             <h2>Utazói áttekintés</h2>
             <div className="tv-dashboard-stats">

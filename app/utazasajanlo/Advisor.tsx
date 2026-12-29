@@ -11,6 +11,11 @@ import Comparison,{ComparisonToolbar} from './Comparison';
 import {comparedRows,idleFare,toggleComparison,type FareState} from './compare';
 import {useFareQuotes} from './useFareQuotes';
 import type {RefObject} from 'react';
+import CloudSave,{type CloudRef} from '../fiok/CloudSave';
+import FavoriteButton from '../fiok/FavoriteButton';
+import {loadJourney} from '../fiok/journey-actions';
+import {draftFromComparison,journeyMessage} from '../fiok/journey-model';
+import {validateAdvisor} from './recommend';
 
 function FlightQuote({p,row,state,search}:{p:AdvisorProfile;row:AdvisorRow;state:FareState;search:()=>void}){
   const {quote,status}=state;
@@ -55,6 +60,7 @@ function ResultCard({p,row,state,search,selected,disabled,onSelect}:{p:AdvisorPr
       </div>
       <button type="button" className="tv-compare-select" aria-label={d.name+' összehasonlítása'} aria-pressed={selected} disabled={disabled} onClick={onSelect}>{selected?<Check size={18} aria-hidden="true"/>:<GitCompareArrows size={18} aria-hidden="true"/>}{selected?'Kiválasztva':disabled?'3 úti cél kiválasztva':'Összehasonlítom'}</button>
       <FlightQuote p={p} row={row} state={state} search={search}/>
+      <FavoriteButton key={d.slug} slug={d.slug}/>
       <div className="tv-advisor-card-actions">
         <a className="tv-guide-main-link" href={'/uticelok/'+d.slug}>Útikalauz <ArrowUpRight size={16}/></a>
         <a className="tv-guide-secondary-link" href={hotelLink(d.name,p.people,p.start,p.end)} target="_blank" rel="sponsored noopener noreferrer">Szálláskeresés <ArrowUpRight size={14}/></a>
@@ -68,12 +74,14 @@ function ResultCard({p,row,state,search,selected,disabled,onSelect}:{p:AdvisorPr
 export default function Advisor(){
   const [today,setToday]=useState('');
   const [draft,setDraft]=useState<Draft>(initialDraft);
-  const [result,setResult]=useState<{p:AdvisorProfile;rows:AdvisorRow[];id:number}|null>(null);
-  const [error,setError]=useState('');
+  const [result,setResult]=useState<{p:AdvisorProfile;rows:AdvisorRow[];id:number;selected?:string[];cloud?:CloudRef}|null>(null);
+  const [error,setError]=useState(''),[loading,setLoading]=useState(false),[cloudMessage,setCloudMessage]=useState('');
   const count=useRef(0),resultHeading=useRef<HTMLHeadingElement>(null);
   useEffect(()=>{
     const date=budapestToday();setToday(date);
-    const preference=new URLSearchParams(window.location.search).get('style');
+    const q=new URLSearchParams(window.location.search);const id=q.get('saved');
+    if(id){let cancelled=false;setLoading(true);void loadJourney(id).then(r=>{if(cancelled)return;if(r.ok===true&&r.record.kind==='comparison'){const {profile,slugs}=r.record.payload;setDraft(draftFromComparison(profile));if(validateAdvisor(profile,date)){setResult({p:profile,rows:recommendPublic(profile),id:++count.current,selected:slugs,cloud:{id:r.record.id,revision:r.record.revision}});setCloudMessage('Mentett összehasonlítás betöltve. A jegyárakat kérésre frissítheted.');}else setCloudMessage('A mentett összehasonlítás dátumai már nem kereshetők. Módosítsd a dátumokat, majd készíts új összehasonlítást.');}else{setCloudMessage(r.ok===true?'A mentett elem nem összehasonlítás.':journeyMessage(r.reason));setDraft(defaultDraft(date));}}).catch(()=>{if(!cancelled){setCloudMessage('A mentett összehasonlítás nem tölthető be.');setDraft(defaultDraft(date));}}).finally(()=>{if(!cancelled)setLoading(false);});return ()=>{cancelled=true;};}
+    const preference=q.get('style');
     setDraft(old=>({...defaultDraft(date),...old,start:old.start||addDays(date,30),end:old.end||addDays(date,34),style:preference&&publicStyles.includes(preference)?preference:old.style}));
   },[]);
   useEffect(()=>{if(result){resultHeading.current?.focus({preventScroll:true});resultHeading.current?.scrollIntoView({block:'start',behavior:'smooth'});}},[result]);
@@ -88,7 +96,9 @@ export default function Advisor(){
     setResult({p,rows:recommendPublic(p),id:++count.current});
   }
   const maxDate=today?addDays(today,365):undefined;
+  if(loading)return <p role="status">Mentett összehasonlítás betöltése…</p>;
   return <>
+    {cloudMessage&&<p className="tv-package-import" role="status">{cloudMessage} <a href="/fiok/utazasaim">Mentett utazásaim ↗</a></p>}
     <form className="tv-advisor-form" id="ajanlo-form" onSubmit={submit}>
       <div className="tv-advisor-form-title"><Compass size={25} aria-hidden="true"/><h2>Az utazási feltételeid</h2></div>
       <div className="tv-advisor-fields">
@@ -105,14 +115,14 @@ export default function Advisor(){
       <div className="tv-advisor-form-bottom"><button className="tv-advisor-submit" type="submit" disabled={!today}><Search size={20}/> Úti célok ajánlása</button><button className="tv-advisor-reset" type="button" onClick={()=>{const now=budapestToday();setToday(now);setDraft(defaultDraft(now));setResult(null);setError('');}}>Alapbeállítások visszaállítása</button></div>
       {error&&<p role="alert" className="tv-advisor-error">{error}</p>}
     </form>
-    {result?<AdvisorResults key={result.id} p={result.p} allRows={result.rows} heading={resultHeading}/>:<section className="tv-advisor-ready"><Compass size={24}/><div><h3>Készen állsz a keresésre?</h3><p>Add meg a feltételeidet. Az ajánló kiszámolja a teljes csoportra vonatkozó helyi költségsávot, és megmutatja a megfelelő úti célokat.</p></div></section>}
+    {result?<AdvisorResults key={result.id} p={result.p} allRows={result.rows} heading={resultHeading} initialSelected={result.selected} cloud={result.cloud}/>:<section className="tv-advisor-ready"><Compass size={24}/><div><h3>Készen állsz a keresésre?</h3><p>Add meg a feltételeidet. Az ajánló kiszámolja a teljes csoportra vonatkozó helyi költségsávot, és megmutatja a megfelelő úti célokat.</p></div></section>}
   </>;
 }
 
 
-function AdvisorResults({p,allRows,heading}:{p:AdvisorProfile;allRows:AdvisorRow[];heading:RefObject<HTMLHeadingElement|null>}){
+function AdvisorResults({p,allRows,heading,initialSelected,cloud}:{p:AdvisorProfile;allRows:AdvisorRow[];heading:RefObject<HTMLHeadingElement|null>;initialSelected?:string[];cloud?:CloudRef}){
   const [filter,setFilter]=useState<BudgetFilter>('all'),[sort,setSort]=useState<AdvisorSort>('recommended'),[styleOnly,setStyleOnly]=useState(false),[limit,setLimit]=useState(6);
-  const [selected,setSelected]=useState<string[]>([]),[open,setOpen]=useState(false);
+  const [selected,setSelected]=useState<string[]>(initialSelected??[]),[open,setOpen]=useState(!!initialSelected?.length);
   const comparisonHeading=useRef<HTMLHeadingElement>(null);
   const {fares,search}=useFareQuotes(p);
   const items=comparedRows(p,allRows,selected,fares);
@@ -140,6 +150,7 @@ function AdvisorResults({p,allRows,heading}:{p:AdvisorProfile;allRows:AdvisorRow
       </div>
       <p className="tv-advisor-result-count" role="status">{rows.length} találat · {Math.min(limit,rows.length)} megjelenítve</p>
       <ComparisonToolbar items={items} open={show} onOpen={toggleOpen} onRemove={toggle} onClear={()=>{setSelected([]);setOpen(false);}}/>
+      <div hidden={items.length<2}><CloudSave kind="comparison" payload={{profile:p,slugs:selected}} initial={cloud} disabled={items.length<2}/></div>
       {show&&<Comparison p={p} items={items} search={slug=>void search(slug)} heading={comparisonHeading} onRemove={toggle} onClose={closeComparison}/>}
       {rows.length?<div className="tv-advisor-card-grid">{rows.slice(0,limit).map(row=><ResultCard key={row.d.slug} p={p} row={row} state={fares[row.d.slug]??idleFare} search={()=>void search(row.d.slug)} selected={selected.includes(row.d.slug)} disabled={selected.length>=3&&!selected.includes(row.d.slug)} onSelect={()=>toggle(row.d.slug)}/>)}</div>:<div className="tv-empty-guides"><h3>Nincs találat a kiválasztott szűrőkkel.</h3><p>A felső és alsó költségbecslés eltérhet. Próbálj más szűrést, keretet vagy időtartamot.</p><button className="tv-guide-main-link" onClick={()=>{setFilter('all');setStyleOnly(false);setLimit(6);}}>Minden úti cél megjelenítése</button></div>}
       {rows.length>limit&&<div className="tv-advisor-more"><button type="button" className="tv-guide-main-link" onClick={()=>setLimit(n=>n+6)}>További úti célok ({rows.length-limit}) ↓</button></div>}
