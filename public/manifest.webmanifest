@@ -1,0 +1,1 @@
+{"id":"/","name":"TravelVia – Utazási asszisztens","short_name":"TravelVia","lang":"hu","start_url":"/mobil","scope":"/","display":"standalone","background_color":"#F8F5ED","theme_color":"#064E3B","icons":[{"src":"/pwa/icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},{"src":"/pwa/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]}

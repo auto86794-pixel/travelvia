@@ -1,0 +1,3 @@
+import type {Metadata} from 'next';
+export const metadata:Metadata={title:'TravelVia mobilalkalmazás',robots:{index:false,follow:true}};
+export default function Mobile(){return <main className="pwa-home"><section className="pwa-hero"><img src="/pwa/icon-192.png" alt="TravelVia" width={64} height={64}/><h1>TravelVia</h1><p>A következő utazásod itt kezdődik.</p></section><section className="pwa-links">{[['/','Repülőjegyek'],['/szallas','Szállások'],['/autoberles','Autóbérlés'],['/programok','Programok'],['/utazastervezo','Utazástervező'],['/uticelok','Úti célok']].map(([href,label])=><a key={href} href={href}>{label} <span aria-hidden="true">›</span></a>)}</section></main>}
