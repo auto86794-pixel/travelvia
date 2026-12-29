@@ -165,3 +165,6 @@ A személyes naptár elérhető a My TravelVia oldalról, az utazási központb�
 
 ## 2.9.0 – Foglaláskövető
 Telepítés előtt futtasd a `sql/bookings-2.9.0.sql` migrációt a meglévő Neon adatbázison. A Foglalásaim oldal a mentett utazási tervekhez kapcsolódik. Az összegek HUF-ban rögzíthetők, külön a tényleges kiadásoktól. A naptárban megjelennek a rögzített határidők. A partneroldalakon történik a tényleges foglalás és fizetés. A foglalási adatok a fiókexportban is szerepelnek. Teljes build és éles adatbázis-teszt szükséges.
+
+## 2.9.1 – Dokumentumtár
+Futtasd előbb a sql/bookings-2.9.0.sql (ha még nem futott), majd a sql/documents-2.9.1.sql fájlt. A dokumentumok Neon bytea mezőben tárolódnak, felhasználói munkamenettel védve. PDF/JPG/PNG, 2 MiB/fájl, 20 fájl/fiók (alkalmazásszintű korlát). A foglalás törlése a dokumentumait is törli. Ne tölts fel útlevelet vagy bankkártyaadatokat. Telepítés után két külön fiókkal ellenőrizd a hozzáférést, feltöltést, megtekintést, letöltést és törlést. A fájlszignatúra ellenőrzése nem vírusvizsgálat.

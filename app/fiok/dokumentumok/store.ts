@@ -1,0 +1,3 @@
+import {db} from '../../admin/db';
+export async function listDocuments(user:string){return await db()`SELECT d.id,d.booking_id,d.name,d.mime,octet_length(d.data) AS size,d.created_at::text AS created FROM travelvia_documents d JOIN travelvia_bookings b ON b.id=d.booking_id AND b.user_id=d.user_id WHERE d.user_id=${user} ORDER BY d.created_at DESC`;}
+export function detectMime(b:Buffer){if(b.subarray(0,5).toString()==='%PDF-')return 'application/pdf';if(b.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10])))return 'image/png';if(b[0]===255&&b[1]===216&&b[2]===255)return 'image/jpeg';return null;}

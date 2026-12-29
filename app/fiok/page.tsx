@@ -58,7 +58,7 @@ export default async function Account({
   );
   const total = upcoming.length * keys.length;
   return (
-    <main className="wrap tv-account"><p><a className="tv-guide-main-link" href="/fiok/foglalasok">Foglalásaim ↗</a></p>
+    <main className="wrap tv-account"><p><a className="tv-guide-main-link" href="/fiok/foglalasok">Foglalásaim ↗</a> · <a href="/fiok/dokumentumok">Dokumentumtár ↗</a></p>
       <div className="tv-account-top">
         <a href="/">← TravelVia főoldal</a>
         <a href="/uticelok">Úti célok felfedezése →</a>
