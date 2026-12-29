@@ -204,3 +204,6 @@ Telepítés előtt futtasd a `sql/clicks-3.2.1.sql` migrációt. A régi napi ö
 
 ## 3.2.2 RC1 – Szálláskeresés
 Új /szallas oldal, meglévő szálláslinkek ide vezetnek. Booking és Trip.com jóváhagyott partnerlinkjei a meglévő POST kattintáskövetést használják. A partnerlink változatlan, ezért a keresési adatokat a partneroldalon ismét meg kell adni. Külön nem jutalékos Booking keresés előkitöltéssel. Nincs új SQL. A Drive komponens nincs betöltve a layoutból. Éles ellenőrzés szükséges.
+
+## 3.2.3 RC1
+Autóbérlés és programok: /autoberles, /programok. Meglévő jóváhagyott partnerlinkek és kattintáskövetés. Új SQL nincs. A keresési adatokat a partneroldalon ismét meg kell adni.

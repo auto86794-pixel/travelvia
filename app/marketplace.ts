@@ -4,4 +4,4 @@ export const services = [
  {slug:'programok',name:'Programok és belépők',intro:'Találj helyi élményeket, vezetett túrákat és belépőket.',tips:['Ellenőrizd a nyitvatartást és a találkozási pontot.','Nézd meg a túra nyelvét és időtartamát.','Olvasd el a lemondási feltételeket.'],partners:[{id:'getyourguide',name:'GetYourGuide'},{id:'viator',name:'Viator'}]},
  {slug:'esim',name:'Mobilinternet – eSIM',intro:'Készülj fel a külföldi mobilinternet használatára.',tips:['Ellenőrizd a készülék eSIM-kompatibilitását.','Hasonlítsd össze az adatkeretet és az érvényességet.','Nézd meg, mikor indul az aktiválás és van-e hotspot.'],partners:[{id:'airalo',name:'Airalo'},{id:'yesim',name:'Yesim'}]}
 ];
-export function marketplaceLink(slug:string,city?:string){return '/szolgaltatasok/'+slug+(city?'?cel='+encodeURIComponent(city):'');}
+export function marketplaceLink(slug:string,city?:string){return (['autoberles','programok'].includes(slug)?'/'+slug:'/szolgaltatasok/'+slug)+(city?'?cel='+encodeURIComponent(city):'');}

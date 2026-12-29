@@ -1,0 +1,15 @@
+import {EditorialNav,SiteFooter} from './Editorial';
+import {Breadcrumb} from './seo';
+import {activePartner} from './marketplace-server';
+import {services} from './marketplace';
+import destinations from './destinations.json';
+import {serviceQuery} from './service-search';
+export type SearchProps={searchParams:Promise<Record<string,string|string[]|undefined>>};
+export async function ServiceSearch({searchParams,car}:{searchParams:SearchProps['searchParams'],car:boolean}){
+ const p=await searchParams;const get=(k:string)=>typeof p[k]==='string'?p[k] as string:'';
+ const slug=car?'autoberles':'programok';const path='/'+slug;const service=services.find(s=>s.slug===slug)!;
+ const initial=get('destination')||get('cel');const city=destinations.find(d=>d.slug===initial||d.name===initial);const destination=city?.name||initial;
+ const start=get('start'),end=get('end'),today=new Date().toISOString().slice(0,10);const q=serviceQuery(destination,start,end,today,car);
+ const partners=q?(await Promise.all(service.partners.map(x=>activePartner(x.id)))).filter(x=>x!==null):[];
+ return <><EditorialNav/><main className="wrap editorial article"><Breadcrumb items={[{name:service.name,path}]}/><h1>{service.name}</h1><p>{service.intro} Az aktuális árakat és elérhetőséget a szolgáltató oldalán ellenőrizheted.</p><form className="planner-card tv-hotel-form" action={path} method="get"><label>{car?'Átvételi hely':'Úti cél'}<input name="destination" list="service-cities" required maxLength={150} defaultValue={destination}/></label><datalist id="service-cities">{destinations.map(d=><option key={d.slug} value={d.name}/>)}</datalist><label>{car?'Átvétel':'Program dátuma'}<input type="date" name="start" min={today} defaultValue={start}/></label><label>{car?'Leadás':'Utolsó nap (opcionális)'}<input type="date" name="end" min={today} defaultValue={end}/></label><button className="editorial-cta">Lehetőségek keresése</button></form>{destination&&!q&&<p role="alert">Ellenőrizd a helyszínt és a dátumokat.</p>}{q&&<section className="planner-card"><h2>{q.destination}</h2>{q.start&&<p>{q.start}{q.end?' – '+q.end:''}</p>}{city&&<p><a href={'/uticelok/'+city.slug}>Útikalauz</a> · <a href={'/utazastervezo?cel='+city.slug}>Utazástervező</a></p>}<h3>Partneri lehetőségek</h3>{partners.length?partners.map(partner=><form key={partner.id} action={'/api/partner/'+partner.id} method="post"><input type="hidden" name="destination" value={city?.slug||''}/><input type="hidden" name="source" value={slug}/><input type="hidden" name="token" value={crypto.randomUUID()}/><button className="editorial-cta">{partner.name} – partneroldal ↗</button><p><small>Partnerlink, jutalékot kaphatunk. A helyszínt és dátumokat a partneroldalon ismét meg kell adni.</small></p></form>):<p>Jelenleg nincs aktivált partnerajánlat ebben a kategóriában.</p>}</section>}<h2>Foglalás előtt</h2><ul>{service.tips.map(t=><li key={t}>{t}</li>)}</ul><p><a href="/tajekoztato/partner">Partneri tájékoztató</a></p></main><SiteFooter/></>;
+}
