@@ -5,6 +5,7 @@ import {destination} from '../../utazastervezo/model';
 import {dateLabel} from '../../utazasajanlo/display';
 import {nextActiveJourney,type PlanRecord} from '../journey-assistant';
 import {calendarAgenda,calendarEvents,calendarKinds,calendarLabels,eventsForScope,eventsOnDate,filterCalendar,monthCells,shiftMonth,validCalendarDate,type CalendarEvent,type CalendarKind,type CalendarScope} from '../calendar-model';
+import {types,type Booking} from '../foglalasok/model';
 import {buildIcs} from '../calendar-ics';
 
 const week=['H','K','Sze','Cs','P','Szo','V'];
@@ -19,11 +20,11 @@ function AgendaItem({event}:{event:CalendarEvent}){
  return <article className={'tv-calendar-agenda-item tv-cal-'+event.kind}><span className="tv-calendar-agenda-icon"><KindIcon kind={event.kind}/></span><div><div className="tv-calendar-agenda-meta"><span>{calendarLabels[event.kind]}</span>{event.overdue&&<span className="tv-calendar-overdue">Javasolt időpont elmúlt</span>}{event.completed&&<span>Befejezett út</span>}</div><h3>{event.title}</h3>{event.kind==='trip'&&<p>{range(event)}</p>}{event.kind==='program'?<details><summary>Program részletei</summary><p>{event.description}</p></details>:<p>{event.description}</p>}<a href={'/fiok/utazasaim/'+event.journeyId} className="tv-guide-secondary-link">Utazási asszisztens <ArrowUpRight size={13}/></a></div></article>;
 }
 
-export default function JourneyCalendar({records,today,initial,missing}:{records:PlanRecord[];today:string;initial:string;missing:boolean}){
+export default function JourneyCalendar({bookings=[],records,today,initial,missing}:{bookings?:Booking[];records:PlanRecord[];today:string;initial:string;missing:boolean}){
  const [tripId,setTripId]=useState(initial),[month,setMonth]=useState(()=>initialMonth(records,initial,today)),[selected,setSelected]=useState<string|null>(null);
  const [kinds,setKinds]=useState<CalendarKind[]>([...calendarKinds]),[scope,setScope]=useState<CalendarScope>(initial==='all'?'upcoming':'all');
  const [alarms,setAlarms]=useState(true),[notes,setNotes]=useState(true),[message,setMessage]=useState(''),[limit,setLimit]=useState(35);
- const allEvents=useMemo(()=>calendarEvents(records,today),[records,today]);
+ const allEvents=useMemo(()=>[...calendarEvents(records,today),...bookings.filter(b=>b.status!=='cancelled'&&records.some(r=>r.id===b.journeyId)).flatMap(b=>[[b.status==='paid'?'':b.payment,'Fizetési határidő'],[b.cancel,'Lemondási határidő']].filter(([date])=>date&&validCalendarDate(date)).map(([date,label],i):CalendarEvent=>({uid:'travelvia-booking-'+b.id+'-'+label+'@travelvia.invalid',journeyId:b.journeyId,kind:'task',title:types[b.kind]+' – '+label,description:'Saját rögzítésű foglalási határidő: '+b.provider,start:date,end:date,location:'',revision:1,overdue:date<today,alarmEligible:date>today,completed:false})))].sort((a,b)=>a.start.localeCompare(b.start)),[records,today,bookings]);
  const events=useMemo(()=>filterCalendar(allEvents,tripId,kinds),[allEvents,tripId,kinds]);
  const relevant=useMemo(()=>filterCalendar(allEvents,tripId,[...calendarKinds]),[allEvents,tripId]);
  const agenda=useMemo(()=>calendarAgenda(events,month,selected),[events,month,selected]);
