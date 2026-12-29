@@ -1055,3 +1055,6 @@ h1,
 @media(max-width:380px){.tv-calendar-hero-actions>a{flex-basis:100%}.tv-calendar-kind-filters label{min-height:38px}.tv-calendar-kind-filters label .tv-calendar-dot{display:none}.tv-calendar-kind-filters label{padding:6px}.tv-calendar-day{min-height:51px}.tv-calendar-day-number{font-size:11px}.tv-calendar-day-number small{font-size:8px}.tv-calendar-hero-actions button{width:100%}}
 
 .tv-booking-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:16px 0}.tv-booking-form label{display:grid;gap:5px}.tv-booking-form input,.tv-booking-form select{width:100%;padding:10px;border:1px solid #cbd5d1;border-radius:8px;background:white;color:#172b24}.tv-booking-form button{align-self:end}
+
+/* RC2: prevent narrow-screen form overflow */
+.tv-booking-form{grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr))}.tv-booking-form label,.tv-booking-form input,.tv-booking-form select,.tv-journey-card{min-width:0;max-width:100%;box-sizing:border-box}.tv-journey-card{overflow-wrap:anywhere}
