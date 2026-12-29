@@ -180,3 +180,9 @@ Biztonsági HTTP fejlécek, érzékeny adatokat nem tartalmazó hibajelzések a 
 
 ### 3.0.0 RC3
 Service page canonical/social metadata and breadcrumbs; private route metadata and admin marketing-script exclusion; keyboard focus and reduced motion. All ten CJS test scripts pass (two legacy scripts now default to their TypeScript source). Full build requires installing dependencies; no new SQL. RC2 ownership migration still required if not applied. Live SEO, accessibility and performance remain unverified.
+
+
+## 3.0.0 RC4
+- Strict calendar-date validation for reminder rules.
+- Isolated MIME detection and regression tests for booking, reminder, checklist and document rules.
+- 14 test suites passed locally (11 CJS, 3 MJS); flights API suite blocked by missing dependencies/module resolution. Full build and live end-to-end testing pending. No new SQL.

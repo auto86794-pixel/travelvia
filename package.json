@@ -1,11 +1,12 @@
 {
   "name": "travelvia",
-  "version": "3.0.0-rc.3",
+  "version": "3.0.0-rc.4",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "test:rc4": "node tests/integration-rc4.cjs"
   },
   "dependencies": {
     "@fontsource-variable/manrope": "^6.0.0",

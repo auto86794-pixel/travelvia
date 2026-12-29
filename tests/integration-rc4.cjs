@@ -1,0 +1,18 @@
+const assert=require('node:assert/strict');const fs=require('node:fs');const ts=require('typescript');
+require.extensions['.ts']=(m,f)=>m._compile(ts.transpileModule(fs.readFileSync(f,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,esModuleInterop:true}}).outputText,f);
+const {parseBooking}=require('../app/fiok/foglalasok/model.ts');
+const {reminders}=require('../app/fiok/emlekeztetok/rules.ts');
+const {automatic,progress}=require('../app/fiok/ellenorzolista/model.ts');
+const {detectMime}=require('../app/fiok/dokumentumok/mime.ts');
+const form=(over={})=>{const f=new FormData();for(const [k,v] of Object.entries({kind:'flight',status:'confirmed',provider:'Test',amount:'0',payment:'2027-01-08',cancel:'2027-01-04',url:'https://example.org',...over}))f.set(k,v);return f;};
+const p=parseBooking(form());assert.equal(p.amount,0);assert.equal(parseBooking(form({amount:''})).amount,null);
+for(const over of [{amount:'-1'},{amount:'1.2'},{kind:'constructor'},{status:'invalid'},{payment:'2027-02-30'},{url:'javascript:alert(1)'},{provider:''}])assert.equal(parseBooking(form(over)),null);
+const journey={id:'j',status:'booked',payload:{start:'2027-01-08'}};
+const b={id:'b',payload:p,has_document:false};const events=reminders('2027-01-01',journey,[b]);assert(events.some(e=>e.key==='b:payment'));assert(events.some(e=>e.key==='b:cancel'));assert(events.some(e=>e.key==='j:trip'));
+assert(!reminders('2027-01-01',journey,[{...b,payload:{...p,status:'paid'}}]).some(e=>e.key==='b:payment'));
+assert(!reminders('2027-01-01',journey,[{...b,payload:{...p,status:'cancelled'}}]).some(e=>e.key.startsWith('b:')));
+assert.deepEqual(reminders('2027-01-01',{...journey,status:'completed'},[b]),[]);
+assert(!reminders('2027-02-27',{...journey,payload:{start:'2027-02-30'}},[]).length);
+assert.equal(progress(automatic([{...p,id:'b'}],['b'])),50);assert.equal(progress([]),0);assert.equal(automatic([{...p,id:'b'}],null)[3].done,false);
+assert.equal(detectMime(Buffer.from('%PDF-1.7')),'application/pdf');assert.equal(detectMime(Buffer.from([137,80,78,71,13,10,26,10])),'image/png');assert.equal(detectMime(Buffer.from([255,216,255])),'image/jpeg');assert.equal(detectMime(Buffer.from('<html>')),null);
+console.log('RC4 booking / reminder / checklist / MIME integration rules OK');

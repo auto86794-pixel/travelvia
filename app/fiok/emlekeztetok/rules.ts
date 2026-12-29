@@ -1,8 +1,9 @@
+import {isISODate} from '../../utazasajanlo/prefill';
 export type Reminder={key:string;day:string;lead:number;label:string};
 export function reminders(today:string,journey:{id:string;payload:any;status:string},bookings:{id:string;payload:any;has_document:boolean}[]):Reminder[]{
  const result:Reminder[]=[];
  const add=(key:string,day:unknown,leads:number[],label:string)=>{
-  if(typeof day!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(day))return;
+  if(typeof day!=='string'||!isISODate(day)||!isISODate(today))return;
   const n=(Date.parse(day)-Date.parse(today))/86400000;
   if(leads.includes(n))result.push({key,day,lead:n,label});
  };
