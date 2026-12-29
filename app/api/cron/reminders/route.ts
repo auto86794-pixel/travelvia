@@ -14,6 +14,8 @@ export async function GET(req:Request){
  for(const r of rows){
   if(Date.now()>stop||stats.accepted+stats.failed>=40){stats.limited=true;break;}
   const events=reminders(today,{id:String(r.id),payload:r.payload,status:String(r.status)},r.bookings);
+  const tasks=await sql`SELECT id,due::text AS day FROM travelvia_checklist WHERE user_id=${r.user_id} AND journey_id=${r.id} AND NOT done AND due BETWEEN ${today}::date AND ${today}::date+1`.catch(()=>[]);
+  for(const t of tasks){const day=String(t.day),lead=(Date.parse(day)-Date.parse(today))/86400000;events.push({key:'checklist:'+t.id,day,lead,label:'Utazási ellenőrzőlista – esedékes teendő'});}
   if(!events.length)continue;
   const claimed=[] as typeof events;
   for(const e of events){const ins=await sql`INSERT INTO travelvia_reminder_log(user_id,event_key,due_day,lead,label,status) SELECT id,${e.key},${e.day}::date,${e.lead},${e.label},'pending' FROM travelvia_users WHERE id=${r.user_id} AND reminder_enabled AND email_verified_at IS NOT NULL ON CONFLICT DO NOTHING RETURNING event_key`;if(ins.length)claimed.push(e);else stats.skipped++;}
