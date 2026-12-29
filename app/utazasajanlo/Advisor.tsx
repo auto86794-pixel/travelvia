@@ -1,39 +1,20 @@
 'use client';
 import {useEffect,useRef,useState} from 'react';
-import {ArrowUpRight,CalendarDays,Compass,MapPin,PlaneTakeoff,Search,Wallet} from 'lucide-react';
+import {ArrowUpRight,CalendarDays,Check,Compass,GitCompareArrows,MapPin,PlaneTakeoff,Search,Wallet} from 'lucide-react';
 import {hotelLink} from '../partner';
 import {comparisonCost} from '../fiok/comparison';
 import {addDays,budapestToday} from './prefill';
-import {airports,days,publicStyles,initialDraft,defaultDraft,parseDraft,recommendPublic,selectRecommendations,flightParameters,flightSearchUrl,plannerUrl,pickFare,budgetStatus,type Draft,type AdvisorProfile,type AdvisorRow,type BudgetFilter,type AdvisorSort,type BudgetStatus,type FareQuote} from './recommend';
+import {airports,days,publicStyles,initialDraft,defaultDraft,parseDraft,recommendPublic,selectRecommendations,flightParameters,flightSearchUrl,plannerUrl,budgetStatus,type Draft,type AdvisorProfile,type AdvisorRow,type BudgetFilter,type AdvisorSort} from './recommend';
 
-const money=(n:number)=>Math.round(n).toLocaleString('hu-HU')+' Ft';
-const range=(low:number,high:number)=>money(low)+' – '+money(high);
-const statusText=(status:BudgetStatus)=>status==='within'?'A felső becslés is beleférhet':status==='possible'?'Csak az alsó becslés férhet bele':'A becsült minimum is keret felett';
-const dateLabel=(date:string)=>new Intl.DateTimeFormat('hu-HU',{year:'numeric',month:'short',day:'numeric',timeZone:'UTC'}).format(new Date(date+'T00:00:00Z'));
+import {money,range,statusText,dateLabel} from './display';
+import Comparison,{ComparisonToolbar} from './Comparison';
+import {comparedRows,idleFare,toggleComparison,type FareState} from './compare';
+import {useFareQuotes} from './useFareQuotes';
+import type {RefObject} from 'react';
 
-function FlightQuote({p,row}:{p:AdvisorProfile;row:AdvisorRow}){
-  const params=flightParameters(p,row.d.slug);
-  const [quote,setQuote]=useState<FareQuote|null>(null);
-  const [status,setStatus]=useState<'idle'|'busy'|'empty'|'error'|'ok'>('idle');
-  const controller=useRef<AbortController|null>(null);
-  useEffect(()=>()=>{const c=controller.current;controller.current=null;c?.abort();},[]);
-  if(!params)return <p className="tv-advisor-small">Ehhez az úti célhoz ebben az ajánlóban nincs városi repülőjegyár-lekérés. Az útikalauz és az utazástervező használható.</p>;
-  async function search(){
-    if(!params||status==='busy')return;
-    controller.current?.abort();
-    const c=new AbortController();
-    controller.current=c;
-    setQuote(null);setStatus('busy');
-    const timer=setTimeout(()=>c.abort(),15000);
-    try{
-      const response=await fetch('/api/flights?'+params.toString(),{signal:c.signal,cache:'no-store'});
-      if(!response.ok)throw Error();
-      const f=pickFare(await response.json(),p,row.d.slug);
-      if(controller.current!==c)return;
-      setQuote(f);setStatus(f?'ok':'empty');
-    }catch{if(controller.current===c)setStatus('error');}
-    finally{clearTimeout(timer);}
-  }
+function FlightQuote({p,row,state,search}:{p:AdvisorProfile;row:AdvisorRow;state:FareState;search:()=>void}){
+  const {quote,status}=state;
+  if(!flightParameters(p,row.d.slug))return <p className="tv-advisor-small">Ehhez az úti célhoz ebben az ajánlóban nincs városi repülőjegyár-lekérés. Az útikalauz és az utazástervező használható.</p>;
   const combined=quote?comparisonCost(row.low,row.high,quote.price,p.budget):null;
   return <div className="tv-advisor-flight">
     {quote&&combined?<div role="status" className="tv-advisor-quote">
@@ -49,10 +30,10 @@ function FlightQuote({p,row}:{p:AdvisorProfile;row:AdvisorRow}){
   </div>;
 }
 
-function ResultCard({p,row}:{p:AdvisorProfile;row:AdvisorRow}){
+function ResultCard({p,row,state,search,selected,disabled,onSelect}:{p:AdvisorProfile;row:AdvisorRow;state:FareState;search:()=>void;selected:boolean;disabled:boolean;onSelect:()=>void}){
   const d=row.d,flightUrl=flightSearchUrl(p,row),duration=days(p);
   const remaining=row.planned.remaining;
-  return <article className="tv-advisor-card" data-slug={d.slug} data-status={row.status}>
+  return <article className="tv-advisor-card" data-slug={d.slug} data-status={row.status} data-selected={selected}>
     <a className="tv-advisor-card-photo" href={'/uticelok/'+d.slug} aria-label={d.name+' útikalauza'}>
       {d.photo==='wing'?<div className="tv-guide-placeholder"><MapPin size={34} aria-hidden="true"/><span>{d.country}</span></div>:<img src={'/photos/'+d.photo+'.webp'} loading="lazy" decoding="async" alt={d.photo==='italy'?'Olaszországi utazási illusztráció':d.name+' – utazási illusztráció'} width={640} height={360}/>}
       <span className="tv-guide-category">{d.category}</span>
@@ -72,7 +53,8 @@ function ResultCard({p,row}:{p:AdvisorProfile;row:AdvisorRow}){
         <span className={'tv-advisor-badge tv-advisor-'+row.status}>{statusText(row.status)}</span>
         <small>{remaining>=0?'A felső becslés után marad: ':'A felső becslés túllépése: '} <b>{money(Math.abs(remaining))}</b>{p.reserve===null?' (utazás nélkül)':' (tartalékkal)'}</small>
       </div>
-      <FlightQuote p={p} row={row}/>
+      <button type="button" className="tv-compare-select" aria-label={d.name+' összehasonlítása'} aria-pressed={selected} disabled={disabled} onClick={onSelect}>{selected?<Check size={18} aria-hidden="true"/>:<GitCompareArrows size={18} aria-hidden="true"/>}{selected?'Kiválasztva':disabled?'3 úti cél kiválasztva':'Összehasonlítom'}</button>
+      <FlightQuote p={p} row={row} state={state} search={search}/>
       <div className="tv-advisor-card-actions">
         <a className="tv-guide-main-link" href={'/uticelok/'+d.slug}>Útikalauz <ArrowUpRight size={16}/></a>
         <a className="tv-guide-secondary-link" href={hotelLink(d.name,p.people,p.start,p.end)} target="_blank" rel="sponsored noopener noreferrer">Szálláskeresés <ArrowUpRight size={14}/></a>
@@ -88,7 +70,6 @@ export default function Advisor(){
   const [draft,setDraft]=useState<Draft>(initialDraft);
   const [result,setResult]=useState<{p:AdvisorProfile;rows:AdvisorRow[];id:number}|null>(null);
   const [error,setError]=useState('');
-  const [filter,setFilter]=useState<BudgetFilter>('all'),[sort,setSort]=useState<AdvisorSort>('recommended'),[styleOnly,setStyleOnly]=useState(false),[limit,setLimit]=useState(6);
   const count=useRef(0),resultHeading=useRef<HTMLHeadingElement>(null);
   useEffect(()=>{
     const date=budapestToday();setToday(date);
@@ -104,11 +85,9 @@ export default function Advisor(){
     const now=budapestToday();setToday(now);
     const p=parseDraft(draft,now);
     if(!p){setResult(null);setError('Ellenőrizd a dátumokat (2–30 nap, legfeljebb egy évre előre), az 1–6 fős létszámot, a keretet és az utazási tartalékot.');return;}
-    setFilter('all');setSort('recommended');setStyleOnly(false);setLimit(6);
     setResult({p,rows:recommendPublic(p),id:++count.current});
   }
   const maxDate=today?addDays(today,365):undefined;
-  const rows=result?selectRecommendations(result.rows,filter,sort,styleOnly):[];
   return <>
     <form className="tv-advisor-form" id="ajanlo-form" onSubmit={submit}>
       <div className="tv-advisor-form-title"><Compass size={25} aria-hidden="true"/><h2>Az utazási feltételeid</h2></div>
@@ -126,23 +105,44 @@ export default function Advisor(){
       <div className="tv-advisor-form-bottom"><button className="tv-advisor-submit" type="submit" disabled={!today}><Search size={20}/> Úti célok ajánlása</button><button className="tv-advisor-reset" type="button" onClick={()=>{const now=budapestToday();setToday(now);setDraft(defaultDraft(now));setResult(null);setError('');}}>Alapbeállítások visszaállítása</button></div>
       {error&&<p role="alert" className="tv-advisor-error">{error}</p>}
     </form>
-    {result?<section className="tv-advisor-results" aria-labelledby="advisor-result-title">
-      <div className="tv-advisor-results-heading"><div><h2 id="advisor-result-title" ref={resultHeading} tabIndex={-1}>Neked ajánljuk</h2><p>{airports[result.p.origin]} · {dateLabel(result.p.start)} – {dateLabel(result.p.end)} · {days(result.p)} nap / {days(result.p)-1} éj · {result.p.people} fő · {result.p.style}</p></div><div className="tv-advisor-total"><small>Teljes csoportkeret</small><strong>{money(result.p.budget)}</strong></div></div>
-      <p className="tv-advisor-small">{result.p.reserve===null?'Az alábbi keretmutatók kizárólag a helyi költségbecslésre vonatkoznak; a repülőjegy vagy egyéb oda-vissza utazás ára még nincs benne.':'A keretmutatók a helyi becsléshez hozzáadott '+money(result.p.reserve)+' utazási tartalékkal számolnak. Ez nem igazolt jegyár.'} Az ajánlási sorrend a keret, a választott stílus és az ajánlott utazási időszak alapján készül. Az indulási hely kizárja saját városát, és a járatkeresést tölti ki; nem igazol elérhető járatot.</p>
+    {result?<AdvisorResults key={result.id} p={result.p} allRows={result.rows} heading={resultHeading}/>:<section className="tv-advisor-ready"><Compass size={24}/><div><h3>Készen állsz a keresésre?</h3><p>Add meg a feltételeidet. Az ajánló kiszámolja a teljes csoportra vonatkozó helyi költségsávot, és megmutatja a megfelelő úti célokat.</p></div></section>}
+  </>;
+}
+
+
+function AdvisorResults({p,allRows,heading}:{p:AdvisorProfile;allRows:AdvisorRow[];heading:RefObject<HTMLHeadingElement|null>}){
+  const [filter,setFilter]=useState<BudgetFilter>('all'),[sort,setSort]=useState<AdvisorSort>('recommended'),[styleOnly,setStyleOnly]=useState(false),[limit,setLimit]=useState(6);
+  const [selected,setSelected]=useState<string[]>([]),[open,setOpen]=useState(false);
+  const comparisonHeading=useRef<HTMLHeadingElement>(null);
+  const {fares,search}=useFareQuotes(p);
+  const items=comparedRows(p,allRows,selected,fares);
+  const show=open&&items.length>=2;
+  const rows=selectRecommendations(allRows,filter,sort,styleOnly);
+  function toggle(slug:string){
+    const next=toggleComparison(selected,slug);setSelected(next);
+    if(next.length<2)setOpen(false);
+  }
+  function toggleOpen(){if(items.length>=2)setOpen(!show);}
+  function closeComparison(){setOpen(false);requestAnimationFrame(()=>{const button=document.getElementById('tv-compare-toggle');button?.focus({preventScroll:true});button?.scrollIntoView({block:'center',behavior:'smooth'});});}
+  useEffect(()=>{if(show){comparisonHeading.current?.focus({preventScroll:true});comparisonHeading.current?.scrollIntoView({block:'start',behavior:'smooth'});}},[show]);
+  return <section className="tv-advisor-results" aria-labelledby="advisor-result-title">
+      <div className="tv-advisor-results-heading"><div><h2 id="advisor-result-title" ref={heading} tabIndex={-1}>Neked ajánljuk</h2><p>{airports[p.origin]} · {dateLabel(p.start)} – {dateLabel(p.end)} · {days(p)} nap / {days(p)-1} éj · {p.people} fő · {p.style}</p></div><div className="tv-advisor-total"><small>Teljes csoportkeret</small><strong>{money(p.budget)}</strong></div></div>
+      <p className="tv-advisor-small">{p.reserve===null?'Az alábbi keretmutatók kizárólag a helyi költségbecslésre vonatkoznak; a repülőjegy vagy egyéb oda-vissza utazás ára még nincs benne.':'A keretmutatók a helyi becsléshez hozzáadott '+money(p.reserve)+' utazási tartalékkal számolnak. Ez nem igazolt jegyár.'} Az ajánlási sorrend a keret, a választott stílus és az ajánlott utazási időszak alapján készül. Az indulási hely kizárja saját városát, és a járatkeresést tölti ki; nem igazol elérhető járatot.</p>
       <div className="tv-advisor-summary" aria-label="Keret szerinti összesítés">
-        <div><small>Felső becslés is beleférhet</small><strong>{result.rows.filter(x=>x.status==='within').length}</strong></div>
-        <div><small>Csak alsó becslés férhet bele</small><strong>{result.rows.filter(x=>x.status==='possible').length}</strong></div>
-        <div><small>Becsült minimum keret felett</small><strong>{result.rows.filter(x=>x.status==='over').length}</strong></div>
+        <div><small>Felső becslés is beleférhet</small><strong>{allRows.filter(x=>x.status==='within').length}</strong></div>
+        <div><small>Csak alsó becslés férhet bele</small><strong>{allRows.filter(x=>x.status==='possible').length}</strong></div>
+        <div><small>Becsült minimum keret felett</small><strong>{allRows.filter(x=>x.status==='over').length}</strong></div>
       </div>
       <div className="tv-advisor-filters">
         <label>Szűrés keret szerint<select aria-label="Szűrés keret szerint" value={filter} onChange={e=>{setFilter(e.target.value as BudgetFilter);setLimit(6);}}><option value="all">Minden úti cél</option><option value="possible">Legalább az alsó becslés beleférhet</option><option value="within">A felső becslés is beleférhet</option></select></label>
         <label>Rendezés<select aria-label="Rendezés" value={sort} onChange={e=>{setSort(e.target.value as AdvisorSort);setLimit(6);}}><option value="recommended">Ajánlott sorrend</option><option value="cheap">Legalacsonyabb becslés</option><option value="headroom">Legnagyobb fennmaradó keret</option></select></label>
-        <label className="tv-advisor-checkbox"><input type="checkbox" checked={styleOnly} disabled={result.p.style==='Bármilyen'} onChange={e=>{setStyleOnly(e.target.checked);setLimit(6);}}/> Csak a kiválasztott stílus</label>
+        <label className="tv-advisor-checkbox"><input type="checkbox" checked={styleOnly} disabled={p.style==='Bármilyen'} onChange={e=>{setStyleOnly(e.target.checked);setLimit(6);}}/> Csak a kiválasztott stílus</label>
       </div>
       <p className="tv-advisor-result-count" role="status">{rows.length} találat · {Math.min(limit,rows.length)} megjelenítve</p>
-      {rows.length?<div className="tv-advisor-card-grid">{rows.slice(0,limit).map(row=><ResultCard key={result.id+'-'+row.d.slug} p={result.p} row={row}/>)}</div>:<div className="tv-empty-guides"><h3>Nincs találat a kiválasztott szűrőkkel.</h3><p>A felső és alsó költségbecslés eltérhet. Próbálj más szűrést, keretet vagy időtartamot.</p><button className="tv-guide-main-link" onClick={()=>{setFilter('all');setStyleOnly(false);setLimit(6);}}>Minden úti cél megjelenítése</button></div>}
+      <ComparisonToolbar items={items} open={show} onOpen={toggleOpen} onRemove={toggle} onClear={()=>{setSelected([]);setOpen(false);}}/>
+      {show&&<Comparison p={p} items={items} search={slug=>void search(slug)} heading={comparisonHeading} onRemove={toggle} onClose={closeComparison}/>}
+      {rows.length?<div className="tv-advisor-card-grid">{rows.slice(0,limit).map(row=><ResultCard key={row.d.slug} p={p} row={row} state={fares[row.d.slug]??idleFare} search={()=>void search(row.d.slug)} selected={selected.includes(row.d.slug)} disabled={selected.length>=3&&!selected.includes(row.d.slug)} onSelect={()=>toggle(row.d.slug)}/>)}</div>:<div className="tv-empty-guides"><h3>Nincs találat a kiválasztott szűrőkkel.</h3><p>A felső és alsó költségbecslés eltérhet. Próbálj más szűrést, keretet vagy időtartamot.</p><button className="tv-guide-main-link" onClick={()=>{setFilter('all');setStyleOnly(false);setLimit(6);}}>Minden úti cél megjelenítése</button></div>}
       {rows.length>limit&&<div className="tv-advisor-more"><button type="button" className="tv-guide-main-link" onClick={()=>setLimit(n=>n+6)}>További úti célok ({rows.length-limit}) ↓</button></div>}
-      <p className="tv-advisor-small">A költségek tájékoztató jellegűek, nem garantált ajánlatok. A partneri jegyárakat a külön lekérés mutatja, és nem módosítja az alap rangsort. A szálláskereső a megadott utazókat felnőttként kezeli; a végleges árakat, a gyermekárakat, a poggyászt és a szabad helyeket ellenőrizd a foglalási oldalon. <a href="/tajekoztato/partner">Partneri tájékoztató.</a></p>
-    </section>:<section className="tv-advisor-ready"><Compass size={24}/><div><h3>Készen állsz a keresésre?</h3><p>Add meg a feltételeidet. Az ajánló kiszámolja a teljes csoportra vonatkozó helyi költségsávot, és megmutatja a megfelelő úti célokat.</p></div></section>}
-  </>;
+      <p className="tv-advisor-small">A költségek tájékoztató jellegűek, nem garantált ajánlatok. A partneri jegyárakat a külön lekérés mutatja, és nem módosítja az alap rangsort. Az összehasonlítás a kiválasztott úti célokra szolgál, azonos utazási feltételekkel. A szálláskereső a megadott utazókat felnőttként kezeli; a végleges árakat, a gyermekárakat, a poggyászt és a szabad helyeket ellenőrizd a foglalási oldalon. <a href="/tajekoztato/partner">Partneri tájékoztató.</a></p>
+    </section>;
 }

@@ -878,3 +878,43 @@ h1,
 @media(min-width:1351px){.top nav{gap:8px}.top nav a{font-size:12.5px}}
 @media(max-width:980px){.tv-advisor-fields{grid-template-columns:repeat(2,minmax(0,1fr))}.tv-advisor-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tv-advisor-filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:680px){.tv-advisor-page{padding-top:22px}.tv-advisor-hero{margin-top:16px}.tv-advisor-banner{align-items:flex-start;flex-wrap:wrap;padding:16px;gap:12px}.tv-advisor-banner>div:nth-child(2){flex-basis:70%}.tv-advisor-banner>a{flex-shrink:1;max-width:100%}.tv-advisor-card-grid,.tv-advisor-filters{grid-template-columns:1fr}.tv-advisor-summary{grid-template-columns:1fr;gap:8px}.tv-advisor-summary>div{flex-direction:row;align-items:center;padding:12px}.tv-advisor-summary strong{font-size:25px}.tv-advisor-results-heading{flex-direction:column;align-items:flex-start}.tv-advisor-total{width:100%;min-width:0}.tv-advisor-card-body{padding:16px}.tv-advisor-fields label,.tv-advisor-filters label{font-size:13px}.tv-advisor-price>strong{font-size:21px}.tv-advisor-submit{width:100%}.tv-advisor-fields{grid-template-columns:1fr}.tv-theme-planning>div:last-child{justify-content:flex-start}}
+
+/* TravelVia 2.8.5 – integrated destination comparison */
+.tv-compare-toolbar{display:grid;gap:10px;padding:14px 16px;margin:12px 0 18px;border:1px solid #cbded2;background:#edf4ee;border-radius:16px;box-shadow:0 6px 20px #103c4310}
+.tv-compare-toolbar-active{position:sticky;top:8px;z-index:5}
+.tv-compare-toolbar-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.tv-compare-toolbar-label{display:flex;align-items:center;gap:10px;min-width:0;color:#0b464b}
+.tv-compare-toolbar-label>svg{flex-shrink:0;color:#007466}
+.tv-compare-toolbar-label>div{display:grid;gap:2px;min-width:0}
+.tv-compare-toolbar-label strong{font-size:15px;line-height:1.35}.tv-compare-toolbar-label small{font-size:12px;color:#526960;line-height:1.4;margin:0}
+.tv-compare-open{font-size:13px;line-height:1.3;text-align:center;flex-shrink:0}.tv-compare-open:disabled{opacity:.55;cursor:not-allowed}
+.tv-compare-selection{display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-width:0}
+.tv-compare-chip{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:5px 11px;background:#fff;color:#0b464b;border:1px solid #c8dcd0;border-radius:22px;font-size:13px;font-weight:700;line-height:1.3;white-space:nowrap;max-width:100%}.tv-compare-chip svg{flex-shrink:0}.tv-compare-chip:hover{background:#dcece3}
+.tv-compare-selection .tv-advisor-reset{margin-left:5px;flex-shrink:0}
+.tv-compare-select{display:flex;align-items:center;justify-content:center;gap:8px;min-height:45px;padding:9px 10px;margin:0 0 11px;border:1px solid #007466;border-radius:12px;color:#006e60;font-size:13px;line-height:1.3;font-weight:750;background:#fff}
+.tv-compare-select[aria-pressed=true]{background:#e2efe6;border-color:#007466;color:#0b464b}.tv-compare-select:disabled{opacity:.55;cursor:not-allowed;border-color:#b8c8c2;color:#526960}.tv-compare-select:not(:disabled):hover{background:#e2efe6}
+.tv-advisor-card[data-selected=true]{border-color:#007466;box-shadow:0 0 0 1px #007466,0 6px 22px #103c4309}
+.tv-compare-panel{margin:0 0 24px;padding:clamp(14px,2.4vw,25px);background:#fff;border:1px solid #cbded2;border-radius:19px;min-width:0;box-shadow:0 8px 26px #103c4310}
+.tv-compare-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:12px}.tv-compare-heading h3{font-size:clamp(25px,3vw,34px);line-height:1.15;margin:0;color:#103c43;scroll-margin-top:16px}.tv-compare-heading p{font-size:13px;line-height:1.5;color:#526960;margin:6px 0 0}
+.tv-compare-batch{font-size:13px;line-height:1.3;text-align:center;flex-shrink:0;min-height:44px;padding:10px 15px}.tv-compare-batch svg{flex-shrink:0}
+.tv-compare-note{font-size:13px;line-height:1.55;padding:12px 14px;border-radius:12px;background:#eef5ef;color:#39594c;margin:12px 0 15px}
+.tv-compare-scroll{overflow-x:auto;max-width:100%;border:1px solid #dce5df;border-radius:13px;scrollbar-color:#9bbcaf #f0f5ef;scrollbar-width:thin}
+.tv-compare-scroll:focus-visible,.tv-compare-panel button:focus-visible,.tv-compare-toolbar button:focus-visible,.tv-compare-select:focus-visible{outline:2px solid #007c6b;outline-offset:3px}
+.tv-compare-table{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;color:#103c43;min-width:625px;font-size:13px;line-height:1.5}.tv-compare-table[data-count="3"]{min-width:865px}
+.tv-compare-table th,.tv-compare-table td{padding:13px 15px;vertical-align:top;text-align:left;border-bottom:1px solid #e3ebe5;overflow-wrap:anywhere;white-space:normal}
+.tv-compare-table th:first-child{width:162px;position:sticky;left:0;z-index:1;background:#f4f7f3;border-right:1px solid #dce5df;font-size:13px;font-weight:750}
+.tv-compare-table thead th{background:#e6f0e9;color:#0b464b;padding:15px}.tv-compare-table thead th:first-child{background:#e6f0e9;z-index:2;vertical-align:middle}
+.tv-compare-table td:not(:last-child),.tv-compare-table thead th:not(:last-child){border-right:1px solid #e3ebe5}.tv-compare-table tbody tr:last-child>*{border-bottom:0}
+.tv-compare-table td strong{font-size:15px;line-height:1.4;display:block;font-variant-numeric:tabular-nums}.tv-compare-table small{display:block;color:#526960;font-weight:500;line-height:1.45;font-size:12px;margin:5px 0 0}
+.tv-compare-destination{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}.tv-compare-destination>div{min-width:0}.tv-compare-destination small{margin:0 0 3px}.tv-compare-destination a{font-size:clamp(19px,2vw,24px);font-weight:750;line-height:1.15;display:block}.tv-compare-destination a:hover{text-decoration:underline}
+.tv-compare-remove{display:grid;place-items:center;flex-shrink:0;align-items:center;width:34px;height:34px;border-radius:50%;border:1px solid #b8c8c2;background:#fff;color:#0b464b}.tv-compare-remove:hover{background:#dcece3}
+.tv-compare-tag{display:inline-flex;align-items:flex-start;gap:5px;border-radius:9px;margin-top:8px;padding:6px 8px;background:#e2efe6;color:#285d46;font-weight:750;font-size:11px;line-height:1.4}.tv-compare-tag svg{flex-shrink:0;margin-top:1px}.tv-compare-tag[data-winner=total]{background:#0b464b;color:white}
+.tv-compare-muted{color:#526960;font-size:13px;line-height:1.5}.tv-compare-link{display:inline-flex;align-items:center;gap:3px;flex-wrap:wrap;font-size:12px;color:#006e60;font-weight:700;text-decoration:underline;text-underline-offset:3px;margin-top:6px}
+.tv-compare-total-row td{background:#eef5ef}.tv-compare-table td .tv-compare-total-value{font-size:16px;color:#007466}.tv-compare-season-meter{display:block;border-radius:9px;background:#e7eeea;height:7px;margin:9px 0 2px;overflow:hidden}.tv-compare-season-meter>span{display:block;background:#007466;height:100%;border-radius:9px}
+.tv-compare-actions{display:grid;justify-items:start;gap:9px}.tv-compare-actions>a{font-size:13px;font-weight:700;color:#0b464b;text-decoration:underline;text-underline-offset:3px}.tv-compare-actions .tv-guide-main-link{color:#fff;text-decoration:none;padding:9px 12px;min-height:36px}
+.tv-compare-mobile-hint{display:none}.tv-compare-sr{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;clip-path:inset(50%);border:0}
+@media(max-width:980px){.tv-compare-mobile-hint{display:block;color:#526960;font-size:12px!important;margin:0 0 8px!important}.tv-compare-table th:first-child{width:135px}}
+@media(max-width:680px){.tv-compare-toolbar{padding:10px 12px;gap:7px;margin-bottom:14px}.tv-compare-toolbar-top{align-items:stretch;flex-direction:column;gap:8px}.tv-compare-open{width:100%;min-height:40px;padding:8px 10px}.tv-compare-selection{flex-wrap:nowrap;overflow-x:auto;padding-block:2px;scrollbar-width:thin}.tv-compare-chip{flex-shrink:0;font-size:12px;min-height:33px}.tv-compare-selection .tv-advisor-reset{font-size:12px;min-height:33px}.tv-compare-heading{flex-direction:column;align-items:stretch;gap:10px}.tv-compare-batch{width:100%}.tv-compare-panel{padding:12px}.tv-compare-note{padding:10px 11px}.tv-compare-table{min-width:520px}.tv-compare-table[data-count="3"]{min-width:730px}.tv-compare-table th:first-child{width:105px;font-size:12px}.tv-compare-table th,.tv-compare-table td{padding:10px 11px}.tv-compare-table td strong{font-size:14px}.tv-compare-destination a{font-size:19px}.tv-compare-destination{gap:4px}.tv-compare-remove{width:31px;height:31px}.tv-compare-select{margin-bottom:10px}}
+@media(prefers-reduced-motion:reduce){.tv-compare-toolbar{scroll-behavior:auto}}
+
+.tv-compare-back{font-size:13px;margin-top:3px}

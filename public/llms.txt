@@ -4,7 +4,7 @@
 
 ## Nyilvános szolgáltatások
 - [Repülőjegykereső](https://www.travelvia.hu/): indulási lehetőségek Debrecenből, Budapestről és Bécsből.
-- [Utazásajánló](https://www.travelvia.hu/utazasajanlo): nyilvános, regisztráció nélküli úti cél rangsor dátum, utazási stílus és költségkeret alapján.
+- [Utazásajánló](https://www.travelvia.hu/utazasajanlo): nyilvános, regisztráció nélküli úti cél rangsor dátum, utazási stílus és költségkeret alapján, legfeljebb három cél összehasonlításával.
 - [Utazási asszisztens](https://www.travelvia.hu/ai-asszisztens): magyar nyelvű szabályalapú ajánlások, útiterv és költségoptimalizálás.
 - [Utazástervező](https://www.travelvia.hu/utazastervezo): költségbecslés és programtervezés.
 - [Úti célok](https://www.travelvia.hu/uticelok): városi útikalauzok.
