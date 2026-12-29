@@ -198,3 +198,6 @@ Personal advisor: preferred country, weighted planning fit, opt-in browser profi
 
 ## 3.2.0 RC1 – Partnerközpont
 Az /admin/partners felületen állapotszűrés, jelentkezési dátum, partnerfiók-azonosító, kategória és 30 napos kattintási adatok. A meglévő JSONB tárolás miatt új SQL nem szükséges. A partneri jóváhagyás manuális; nincs automatikus jelentkezés vagy konverziószinkron. Teszt: node tests/partner-center.cjs. Élesítés után admin mentés és visszatöltés ellenőrzése szükséges.
+
+## 3.2.1 RC1
+Telepítés előtt futtasd a `sql/clicks-3.2.1.sql` migrációt. A régi napi összesítések megmaradnak. A részletes statisztika csak az új verzió kattintásait tartalmazza. Az azonos űrlaptoken ismételt beküldése 24 órán belül nem számít új kattintásnak; ez nem egyedi látogatómérés. IP-cím és böngészőazonosító nincs tárolva. A Drive nincs integrálva. Admin: /admin/partners/clicks.
