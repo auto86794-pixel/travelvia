@@ -14,7 +14,7 @@ export async function GET(req:Request){
  for(const r of rows){
   if(Date.now()>stop||stats.accepted+stats.failed>=40){stats.limited=true;break;}
   const events=reminders(today,{id:String(r.id),payload:r.payload,status:String(r.status)},r.bookings);
-  const tasks=await sql`SELECT id,due::text AS day FROM travelvia_checklist WHERE user_id=${r.user_id} AND journey_id=${r.id} AND NOT done AND due BETWEEN ${today}::date AND ${today}::date+1`.catch(()=>[]);
+  const tasks=await sql`SELECT id,due::text AS day FROM travelvia_checklist WHERE user_id=${r.user_id} AND journey_id=${r.id} AND NOT done AND due BETWEEN ${today}::date AND ${today}::date+1`.catch(()=>{console.error("[travel-reminders] checklist query failed");return [];});
   for(const t of tasks){const day=String(t.day),lead=(Date.parse(day)-Date.parse(today))/86400000;events.push({key:'checklist:'+t.id,day,lead,label:'Utazási ellenőrzőlista – esedékes teendő'});}
   if(!events.length)continue;
   const claimed=[] as typeof events;
@@ -22,7 +22,7 @@ export async function GET(req:Request){
   if(!claimed.length)continue;
   const link=new URL('/fiok/utazasaim/'+r.id,base).href,settings=new URL('/fiok/emlekeztetok',base).href;
   const lines=claimed.map(e=>`${e.label}: ${e.day} (${e.lead} nap múlva)`);
-  let ok=false;try{const res=await fetch('https://api.brevo.com/v3/smtp/email',{method:'POST',cache:'no-store',redirect:'error',signal:AbortSignal.timeout(7000),headers:{'api-key':key,'Content-Type':'application/json'},body:JSON.stringify({sender:{name:'TravelVia',email:sender},to:[{email:r.email}],subject:'TravelVia – Utazási emlékeztető',textContent:lines.join('\n')+'\nUtazási asszisztens: '+link+'\nÉrtesítések beállítása: '+settings,htmlContent:'<div style="font-family:Arial;max-width:560px;margin:auto"><h1 style="color:#087d62">TravelVia</h1><h2>Utazási emlékeztető</h2><ul>'+lines.map(l=>'<li>'+l+'</li>').join('')+'</ul><p><a href="'+link+'">Utazási asszisztens</a></p><p><a href="'+settings+'">Értesítések beállítása</a></p></div>'})});ok=res.ok;}catch{}
+  let ok=false;try{const res=await fetch('https://api.brevo.com/v3/smtp/email',{method:'POST',cache:'no-store',redirect:'error',signal:AbortSignal.timeout(7000),headers:{'api-key':key,'Content-Type':'application/json'},body:JSON.stringify({sender:{name:'TravelVia',email:sender},to:[{email:r.email}],subject:'TravelVia – Utazási emlékeztető',textContent:lines.join('\n')+'\nUtazási asszisztens: '+link+'\nÉrtesítések beállítása: '+settings,htmlContent:'<div style="font-family:Arial;max-width:560px;margin:auto"><h1 style="color:#087d62">TravelVia</h1><h2>Utazási emlékeztető</h2><ul>'+lines.map(l=>'<li>'+l+'</li>').join('')+'</ul><p><a href="'+link+'">Utazási asszisztens</a></p><p><a href="'+settings+'">Értesítések beállítása</a></p></div>'})});ok=res.ok;if(!ok)console.error("[travel-reminders] provider rejected",res.status);}catch{console.error("[travel-reminders] provider request failed");}
   for(const e of claimed)await sql`UPDATE travelvia_reminder_log SET status=${ok?'accepted':'failed'} WHERE user_id=${r.user_id} AND event_key=${e.key} AND due_day=${e.day}::date AND lead=${e.lead}`;
   if(ok)stats.accepted++;else stats.failed++;
  }

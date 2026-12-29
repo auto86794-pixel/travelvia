@@ -174,3 +174,6 @@ A 2.9.0 és 2.9.1 migrációk után futtasd a sql/reminders-2.9.2.sql fájlt. A 
 
 ## 2.9.3 – Utazási ellenőrzőlista
 Futtasd a sql/checklist-2.9.3.sql migrációt a korábbi migrációk után. /fiok/ellenorzolista: utazásonként saját teendők, javasolt sablon, határidő, prioritás, teljesítési arány és külön automatikus foglalási ellenőrzések. A dátumos nyitott teendők megjelennek a naptárban, az engedélyezett napi e-mailben az esedékesség napján és előző nap. A sablon általános; a felhasználó törölheti a nem releváns tételeket. A terv nem tartalmaz megbízható utazási mód mezőt. Az automatikus jelzések nem igazolják a dokumentumok érvényességét. Az SQL migráció és a teljes build éles ellenőrzése szükséges.
+
+## 3.0.0-rc.1 – stabilizálási előkiadás
+Biztonsági HTTP fejlécek, érzékeny adatokat nem tartalmazó hibajelzések a foglalás/dokumentum/ellenőrzőlista műveleteknél és a reminder cronban. Nincs új SQL migráció; a korábbi négy migráció szükséges. A sikertelen e-mail automatikus újraküldése nincs bevezetve, mert a szolgáltatói elfogadás bizonytalan kimenetele dupla küldést okozhat. Éles adatbázis, teljes build, mobil, SEO és integrációs teszt szükséges a stable kiadás előtt.

@@ -15,6 +15,6 @@ export async function changeTask(f:FormData){
  else if(op==='delete'&&id)ok=(await sql`DELETE FROM travelvia_checklist WHERE id=${id} AND user_id=${u.id} AND journey_id=${j} RETURNING id`).length>0;
  else if(op==='toggle'&&id)ok=(await sql`UPDATE travelvia_checklist SET done=${s('done')==='true'} WHERE id=${id} AND user_id=${u.id} AND journey_id=${j} RETURNING id`).length>0;
  else if(op==='save'&&title&&title.length<=180&&(!due||isISODate(due))){const rows=id?await sql`UPDATE travelvia_checklist SET title=${title},due=${due||null}::date,priority=${priority} WHERE id=${id} AND user_id=${u.id} AND journey_id=${j} RETURNING id`:await sql`INSERT INTO travelvia_checklist(id,user_id,journey_id,title,due,priority) SELECT ${randomUUID()},${u.id},id,${title},${due||null}::date,${priority} FROM travelvia_journeys WHERE id=${j} AND user_id=${u.id} AND kind='plan' AND (SELECT count(*) FROM travelvia_checklist WHERE user_id=${u.id} AND journey_id=${j})<100 RETURNING id`;ok=rows.length>0;}
- }catch{}
+ }catch{console.error("[travelvia] ellenorzolista database operation failed");}
  revalidatePath('/fiok/naptar');revalidatePath('/fiok/utazasaim/'+j);redirect('/fiok/ellenorzolista?utazas='+encodeURIComponent(j)+'&result='+(ok?'ok':'error'));
 }
