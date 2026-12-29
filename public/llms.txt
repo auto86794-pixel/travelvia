@@ -13,6 +13,9 @@
 - [Magazin](https://www.travelvia.hu/magazin): gyakorlati utazási tanácsok.
 - [Szolgáltatások](https://www.travelvia.hu/szolgaltatasok): külső foglalási lehetőségek.
 
+- [Indulási helyek](https://www.travelvia.hu/indulasi-helyek)
+- [Gyakori kérdések](https://www.travelvia.hu/gyik)
+
 ## Tájékoztatás
 - [Rólunk](https://www.travelvia.hu/tajekoztato/rolunk)
 - [Partneri tájékoztató](https://www.travelvia.hu/tajekoztato/partner)

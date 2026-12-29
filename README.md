@@ -186,3 +186,6 @@ Service page canonical/social metadata and breadcrumbs; private route metadata a
 - Strict calendar-date validation for reminder rules.
 - Isolated MIME detection and regression tests for booking, reminder, checklist and document rules.
 - 14 test suites passed locally (11 CJS, 3 MJS); flights API suite blocked by missing dependencies/module resolution. Full build and live end-to-end testing pending. No new SQL.
+
+## 3.1.1 RC1
+Három tematikus GYIK oldal és központ, FAQPage és BreadcrumbList, abszolút canonical URL-ek, sitemap és llms.txt bővítés, navigációs linkek. Nincs SQL vagy új függőség. A robots.txt meglévő tiltásai változatlanok. Éles build és indexelés külön ellenőrizendő.
