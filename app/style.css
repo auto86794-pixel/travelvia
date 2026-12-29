@@ -1058,3 +1058,7 @@ h1,
 
 /* RC2: prevent narrow-screen form overflow */
 .tv-booking-form{grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr))}.tv-booking-form label,.tv-booking-form input,.tv-booking-form select,.tv-journey-card{min-width:0;max-width:100%;box-sizing:border-box}.tv-journey-card{overflow-wrap:anywhere}
+
+/* RC3: keyboard focus and reduced motion */
+:where(a,button,input,select,textarea,summary):focus-visible{outline:2px solid #007c6b;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:0.01ms!important;transition-duration:0.01ms!important}}

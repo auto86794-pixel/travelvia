@@ -24,7 +24,7 @@ export default function Drive() {
     setOpen(false);
     if (revoke) window.location.reload();
   }
-  if (!enabled || !url || !ready || pathname==='/fiok' || pathname?.startsWith('/fiok/')) return null;
+  if (!enabled || !url || !ready || pathname==='/fiok' || pathname?.startsWith('/fiok/') || pathname==='/admin' || pathname?.startsWith('/admin/')) return null;
   return (
     <>
       {choice === "yes" && (

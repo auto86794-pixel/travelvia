@@ -1,8 +1,3 @@
-export const metadata = {
-  title: "TravelVia | Szálláskezelés",
-  robots: { index: false, follow: false },
-  alternates: { canonical: null },
-};
-export default function Layout({ children }: { children: React.ReactNode }) {
-  return children;
-}
+import type {Metadata} from "next";
+export const metadata:Metadata={robots:{index:false,follow:false},alternates:{canonical:null},openGraph:null,twitter:null};
+export default function Layout({children}:{children:React.ReactNode}){return children;}

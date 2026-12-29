@@ -177,3 +177,6 @@ Futtasd a sql/checklist-2.9.3.sql migrációt a korábbi migrációk után. /fio
 
 ## 3.0.0-rc.1 – stabilizálási előkiadás
 Biztonsági HTTP fejlécek, érzékeny adatokat nem tartalmazó hibajelzések a foglalás/dokumentum/ellenőrzőlista műveleteknél és a reminder cronban. Nincs új SQL migráció; a korábbi négy migráció szükséges. A sikertelen e-mail automatikus újraküldése nincs bevezetve, mert a szolgáltatói elfogadás bizonytalan kimenetele dupla küldést okozhat. Éles adatbázis, teljes build, mobil, SEO és integrációs teszt szükséges a stable kiadás előtt.
+
+### 3.0.0 RC3
+Service page canonical/social metadata and breadcrumbs; private route metadata and admin marketing-script exclusion; keyboard focus and reduced motion. All ten CJS test scripts pass (two legacy scripts now default to their TypeScript source). Full build requires installing dependencies; no new SQL. RC2 ownership migration still required if not applied. Live SEO, accessibility and performance remain unverified.
