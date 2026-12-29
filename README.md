@@ -195,3 +195,6 @@ A meglévő 50 útikalauz bővítése: országindex, gyors költségösszefoglal
 
 ## 3.1.3 RC1
 Personal advisor: preferred country, weighted planning fit, opt-in browser profile storage and deletion. Dates are refreshed on reload. No SQL changes.
+
+## 3.2.0 RC1 – Partnerközpont
+Az /admin/partners felületen állapotszűrés, jelentkezési dátum, partnerfiók-azonosító, kategória és 30 napos kattintási adatok. A meglévő JSONB tárolás miatt új SQL nem szükséges. A partneri jóváhagyás manuális; nincs automatikus jelentkezés vagy konverziószinkron. Teszt: node tests/partner-center.cjs. Élesítés után admin mentés és visszatöltés ellenőrzése szükséges.
