@@ -192,3 +192,6 @@ Három tematikus GYIK oldal és központ, FAQPage és BreadcrumbList, abszolút 
 
 ## 3.1.2 RC1
 A meglévő 50 útikalauz bővítése: országindex, gyors költségösszefoglaló, három indulási hely, GYIK és tervező linkek. A meglévő canonical URL-ek és sitemap változatlanok. Nincs SQL-migráció.
+
+## 3.1.3 RC1
+Personal advisor: preferred country, weighted planning fit, opt-in browser profile storage and deletion. Dates are refreshed on reload. No SQL changes.

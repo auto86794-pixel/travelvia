@@ -4,7 +4,7 @@ import {ArrowUpRight,CalendarDays,Check,Compass,GitCompareArrows,MapPin,PlaneTak
 import {hotelLink} from '../partner';
 import {comparisonCost} from '../fiok/comparison';
 import {addDays,budapestToday} from './prefill';
-import {airports,days,publicStyles,initialDraft,defaultDraft,parseDraft,recommendPublic,selectRecommendations,flightParameters,flightSearchUrl,plannerUrl,budgetStatus,type Draft,type AdvisorProfile,type AdvisorRow,type BudgetFilter,type AdvisorSort} from './recommend';
+import {airports,days,preferredCountries,publicStyles,initialDraft,defaultDraft,parseDraft,recommendPublic,selectRecommendations,flightParameters,flightSearchUrl,plannerUrl,budgetStatus,type Draft,type AdvisorProfile,type AdvisorRow,type BudgetFilter,type AdvisorSort} from './recommend';
 
 import {money,range,statusText,dateLabel} from './display';
 import Comparison,{ComparisonToolbar} from './Comparison';
@@ -45,7 +45,7 @@ function ResultCard({p,row,state,search,selected,disabled,onSelect}:{p:AdvisorPr
     </a>
     <div className="tv-advisor-card-body">
       <small>{d.country}</small><h3><a href={'/uticelok/'+d.slug}>{d.name}</a></h3>
-      <p className="tv-advisor-sights">{d.sights.slice(0,2).join(' · ')}</p>
+      <div className="tv-advisor-fit"><strong>{row.fit}% tervezési egyezés</strong><progress max={100} value={row.fit} aria-label="Tervezési egyezés"/><small>Keret 50%, stílus 25%, szezon 15%, ország 10%. Nem foglalási valószínűség.</small>{p.preferredCountry&&<small>{row.countryMatch?"Kedvelt ország":"Más ország"}</small>}</div><p className="tv-advisor-sights">{d.sights.slice(0,2).join(' · ')}</p>
       <div className="tv-advisor-tags">
         {p.style!=='Bármilyen'&&<span className={row.styleMatch?'tv-advisor-positive':'tv-advisor-neutral'}>{row.styleMatch?'Stílushoz illeszkedik':'Más utazási stílus'}</span>}
         <span className={row.matchedDays===duration?'tv-advisor-positive':'tv-advisor-neutral'}>{row.matchedDays===duration?'Ajánlott időszak':row.matchedDays>0?'Részben ajánlott időszak':'Ajánlott időszakon kívül'}</span>
@@ -82,7 +82,8 @@ export default function Advisor(){
     const q=new URLSearchParams(window.location.search);const id=q.get('saved');
     if(id){let cancelled=false;setLoading(true);void loadJourney(id).then(r=>{if(cancelled)return;if(r.ok===true&&r.record.kind==='comparison'){const {profile,slugs}=r.record.payload;setDraft(draftFromComparison(profile));if(validateAdvisor(profile,date)){setResult({p:profile,rows:recommendPublic(profile),id:++count.current,selected:slugs,cloud:{id:r.record.id,revision:r.record.revision}});setCloudMessage('Mentett összehasonlítás betöltve. A jegyárakat kérésre frissítheted.');}else setCloudMessage('A mentett összehasonlítás dátumai már nem kereshetők. Módosítsd a dátumokat, majd készíts új összehasonlítást.');}else{setCloudMessage(r.ok===true?'A mentett elem nem összehasonlítás.':journeyMessage(r.reason));setDraft(defaultDraft(date));}}).catch(()=>{if(!cancelled){setCloudMessage('A mentett összehasonlítás nem tölthető be.');setDraft(defaultDraft(date));}}).finally(()=>{if(!cancelled)setLoading(false);});return ()=>{cancelled=true;};}
     const preference=q.get('style');
-    setDraft(old=>({...defaultDraft(date),...old,start:old.start||addDays(date,30),end:old.end||addDays(date,34),style:preference&&publicStyles.includes(preference)?preference:old.style}));
+    let saved:Partial<Draft>={};try{const raw=JSON.parse(localStorage.getItem("travelvia-advisor-profile-v1")||"null");if(raw&&typeof raw=== "object"){for(const k of ["origin","people","budget","rate","style","reserve","preferredCountry"] as const){if(typeof raw[k]==="string")saved[k]=raw[k];}}}catch{}
+    setDraft(old=>({...defaultDraft(date),...old,...saved,start:old.start||addDays(date,30),end:old.end||addDays(date,34),style:preference&&publicStyles.includes(preference)?preference:(saved.style||old.style)}));
   },[]);
   useEffect(()=>{if(result){resultHeading.current?.focus({preventScroll:true});resultHeading.current?.scrollIntoView({block:'start',behavior:'smooth'});}},[result]);
   function update<K extends keyof Draft>(key:K,value:Draft[K]){
@@ -108,11 +109,12 @@ export default function Advisor(){
         <label>Utazók száma<select aria-label="Utazók száma" value={draft.people} onChange={e=>update('people',e.target.value)}>{[1,2,3,4,5,6].map(n=><option key={n} value={n}>{n} fő</option>)}</select></label>
         <label>Teljes keret (Ft / összes utazó)<input aria-label="Teljes keret" required type="number" min={10000} max={20000000} step={1} value={draft.budget} onChange={e=>update('budget',e.target.value)}/></label>
         <label>Utazási stílus<select aria-label="Utazási stílus" value={draft.style} onChange={e=>update('style',e.target.value)}>{publicStyles.map(s=><option key={s}>{s}</option>)}</select></label>
+        <label>Kedvelt ország<select value={draft.preferredCountry||""} onChange={e=>update("preferredCountry",e.target.value)}><option value="">Bármely ország</option>{preferredCountries.map(c=><option key={c}>{c}</option>)}</select></label>
         <label>Utazási tartalék (Ft / összes utazó)<input aria-label="Utazási tartalék" type="number" min={0} max={20000000} step={1} placeholder="Opcionális, pl. 80000" value={draft.reserve} onChange={e=>update('reserve',e.target.value)}/></label>
         <label>Tervezési árfolyam (Ft/EUR)<input aria-label="Tervezési árfolyam" type="number" min={200} max={800} step={1} required value={draft.rate} onChange={e=>update('rate',e.target.value)}/></label>
       </div>
       <div className="tv-advisor-form-note"><Wallet size={19} aria-hidden="true"/><p>A helyi költség szállást, étkezést és helyi közlekedést tartalmaz. Az oda-vissza utazás árát add meg tartalékként, ha már van elképzelésed. Üres tartaléknál csak a helyi költséget vetjük össze a teljes kerettel. A 400 Ft/EUR induló árfolyam szerkeszthető tervezési feltételezés, nem élő árfolyam.</p></div>
-      <div className="tv-advisor-form-bottom"><button className="tv-advisor-submit" type="submit" disabled={!today}><Search size={20}/> Úti célok ajánlása</button><button className="tv-advisor-reset" type="button" onClick={()=>{const now=budapestToday();setToday(now);setDraft(defaultDraft(now));setResult(null);setError('');}}>Alapbeállítások visszaállítása</button></div>
+      <div className="tv-advisor-form-bottom"><button type="button" className="tv-advisor-reset" onClick={()=>{try{localStorage.setItem("travelvia-advisor-profile-v1",JSON.stringify(draft));setCloudMessage("Utazási profil mentve ezen az eszközön.");}catch{setCloudMessage("A profil nem menthető ezen az eszközön.");}}}>Profil mentése ezen az eszközön</button><button type="button" className="tv-advisor-reset" onClick={()=>{try{localStorage.removeItem("travelvia-advisor-profile-v1");setCloudMessage("Helyi profil törölve.");}catch{setCloudMessage("A helyi profil nem törölhető.");}}}>Mentett profil törlése</button><button className="tv-advisor-submit" type="submit" disabled={!today}><Search size={20}/> Úti célok ajánlása</button><button className="tv-advisor-reset" type="button" onClick={()=>{const now=budapestToday();setToday(now);setDraft(defaultDraft(now));setResult(null);setError('');}}>Alapbeállítások visszaállítása</button></div>
       {error&&<p role="alert" className="tv-advisor-error">{error}</p>}
     </form>
     {result?<AdvisorResults key={result.id} p={result.p} allRows={result.rows} heading={resultHeading} initialSelected={result.selected} cloud={result.cloud}/>:<section className="tv-advisor-ready"><Compass size={24}/><div><h3>Készen állsz a keresésre?</h3><p>Add meg a feltételeidet. Az ajánló kiszámolja a teljes csoportra vonatkozó helyi költségsávot, és megmutatja a megfelelő úti célokat.</p></div></section>}

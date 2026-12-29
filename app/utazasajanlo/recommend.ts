@@ -8,12 +8,13 @@ import {addDays,isISODate} from './prefill';
 export const advisorPath='/utazasajanlo';
 export const publicStyles=[...styles,'Romantikus'];
 export {airports};
-export type AdvisorProfile=Omit<Profile,'countries'> & {reserve:number|null};
+export const preferredCountries=[...new Set(destinations.map(d=>d.country))].sort((a,b)=>a.localeCompare(b,"hu"));
+export type AdvisorProfile=Omit<Profile,'countries'> & {reserve:number|null; preferredCountry?:string};
 export const days=(p:AdvisorProfile)=>profileDays({...p,countries:[]});
 export type BudgetFilter='all'|'possible'|'within';
 export type AdvisorSort='recommended'|'cheap'|'headroom';
 export type BudgetStatus='within'|'possible'|'over';
-export type Draft={origin:string;start:string;end:string;people:string;budget:string;rate:string;style:string;reserve:string};
+export type Draft={origin:string;start:string;end:string;people:string;budget:string;rate:string;style:string;reserve:string; preferredCountry?:string};
 export type FareQuote={price:number;link:string};
 
 export const initialDraft:Draft={origin:'DEB',start:'',end:'',people:'2',budget:'400000',rate:'400',style:'Bármilyen',reserve:''};
@@ -23,13 +24,13 @@ export function defaultDraft(today:string):Draft{
 const baseStyle=(style:string)=>style==='Romantikus'?'Bármilyen':style;
 export function validateAdvisor(p:AdvisorProfile,today:string){
   return !!p&&publicStyles.includes(p.style)&&valid({...p,style:baseStyle(p.style),countries:[]},today)&&
-    days(p)<=30&&p.budget>=10000&&p.budget<=20000000&&p.rate>=200&&p.rate<=800&&
+    (!p.preferredCountry||preferredCountries.includes(p.preferredCountry))&&days(p)<=30&&p.budget>=10000&&p.budget<=20000000&&p.rate>=200&&p.rate<=800&&
     (p.reserve===null||Number.isInteger(p.reserve)&&p.reserve>=0&&p.reserve<=p.budget);
 }
 export function parseDraft(d:Draft,today:string):AdvisorProfile|null{
   const p:AdvisorProfile={origin:d.origin as AdvisorProfile['origin'],start:d.start,end:d.end,
     people:Number(d.people),budget:Number(d.budget),rate:Number(d.rate),style:d.style,
-    reserve:d.reserve.trim()===''?null:Number(d.reserve)};
+    preferredCountry:d.preferredCountry||undefined,reserve:d.reserve.trim()===''?null:Number(d.reserve)};
   if(!d.people.trim()||!d.budget.trim()||!d.rate.trim()||!validateAdvisor(p,today))return null;
   return p;
 }
@@ -59,8 +60,10 @@ export function recommendPublic(p:AdvisorProfile){
     const status=budgetStatus(planned.low,planned.high,p.budget);
     // Keep the existing cost/style score, replacing the start-month-only season score with the whole period.
     const score=row.score-(row.reasons.includes('Ajánlott hónap')?3:0)+Math.round(3*matchedDays/duration)+(p.style==='Romantikus'&&styleMatch?9:0);
-    return {...row,score,styleMatch,matchedDays,planned,status};
-  }).sort((a,b)=>statusOrder[a.status]-statusOrder[b.status]||b.score-a.score||a.low-b.low||a.d.name.localeCompare(b.d.name,'hu'));
+    const countryMatch=!p.preferredCountry||p.preferredCountry===row.d.country;
+    const fit=Math.round(( (status==='within'?50:status==='possible'?30:0)+25*Number(styleMatch)+15*matchedDays/duration+10*Number(countryMatch)));
+    return {...row,score,styleMatch,matchedDays,planned,status,fit,countryMatch};
+  }).sort((a,b)=>statusOrder[a.status]-statusOrder[b.status]||b.fit-a.fit||b.score-a.score||a.low-b.low||a.d.name.localeCompare(b.d.name,'hu'));
 }
 export type AdvisorRow=ReturnType<typeof recommendPublic>[number];
 export function selectRecommendations(rows:AdvisorRow[],filter:BudgetFilter,sort:AdvisorSort,styleOnly:boolean){

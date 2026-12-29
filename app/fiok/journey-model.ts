@@ -29,13 +29,13 @@ export function parseCloudPlan(v:unknown):Plan|null{
 }
 export function parseComparison(v:unknown):SavedComparison|null{
  if(!obj(v)||!obj(v.profile)||!Array.isArray(v.slugs)||v.slugs.length<2||v.slugs.length>3)return null;
- const x=v.profile;const p={origin:x.origin,start:x.start,end:x.end,people:x.people,budget:x.budget,rate:x.rate,style:x.style,reserve:x.reserve} as AdvisorProfile;
+ const x=v.profile;const p={origin:x.origin,start:x.start,end:x.end,people:x.people,budget:x.budget,rate:x.rate,style:x.style,reserve:x.reserve,preferredCountry:x.preferredCountry} as AdvisorProfile;
  if(typeof p.start!=='string'||!isISODate(p.start)||typeof p.end!=='string'||!isISODate(p.end)||!publicStyles.includes(p.style)||!validateAdvisor(p,p.start))return null;
  const rows=recommendPublic(p);const slugs=v.slugs;
  if(slugs.some(s=>typeof s!=='string'||!rows.some(r=>r.d.slug===s))||new Set(slugs).size!==slugs.length)return null;
  return {profile:p,slugs:slugs as string[]};
 }
-export function draftFromComparison(p:AdvisorProfile):Draft{return {origin:p.origin,start:p.start,end:p.end,people:String(p.people),budget:String(p.budget),rate:String(p.rate),style:p.style,reserve:p.reserve===null?'':String(p.reserve)};}
+export function draftFromComparison(p:AdvisorProfile):Draft{return {origin:p.origin,start:p.start,end:p.end,people:String(p.people),budget:String(p.budget),rate:String(p.rate),style:p.style,preferredCountry:p.preferredCountry,reserve:p.reserve===null?'':String(p.reserve)};}
 export function parseJourneyRow(v:unknown):JourneyRecord|null{
  if(!obj(v)||!validId(v.id)||!validRevision(v.revision)||!validStatus(v.status))return null;
  const actual=parseActual(v.actual);if(!actual)return null;
