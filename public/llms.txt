@@ -6,7 +6,7 @@
 - [Repülőjegykereső](https://www.travelvia.hu/): indulási lehetőségek Debrecenből, Budapestről és Bécsből.
 - [Utazásajánló](https://www.travelvia.hu/utazasajanlo): nyilvános, regisztráció nélküli úti cél rangsor dátum, utazási stílus és költségkeret alapján, legfeljebb három cél összehasonlításával.
 - [Utazási asszisztens](https://www.travelvia.hu/ai-asszisztens): magyar nyelvű szabályalapú ajánlások, útiterv és költségoptimalizálás.
-- [Utazástervező](https://www.travelvia.hu/utazastervezo): költségbecslés és programtervezés.
+- [Utazástervező](https://www.travelvia.hu/utazastervezo): három költségszintes utazási csomagtervezés, szerkeszthető napi programterv, helyi mentés és nyomtatható terv.
 - [Úti célok](https://www.travelvia.hu/uticelok): városi útikalauzok.
 - [Utazási ötletek](https://www.travelvia.hu/utazasi-otletek): ötféle utazási stílus és négy évszak útikalauz-válogatásai.
 - [Országok](https://www.travelvia.hu/orszagok): országonkénti útikalauzok.

@@ -83,8 +83,11 @@ export function flightSearchUrl(p:AdvisorProfile,row:AdvisorRow){
   q.set('budget',String(ceiling));
   return '/?'+q.toString()+'#kereso';
 }
-export function plannerUrl(p:AdvisorProfile,slug:string){
-  return '/utazastervezo?'+new URLSearchParams({cel:slug,date:p.start,back:p.end,people:String(p.people),rate:String(p.rate)});
+export function plannerUrl(p:AdvisorProfile,slug:string,quote?:FareQuote|null){
+  const q=new URLSearchParams({cel:slug,date:p.start,back:p.end,people:String(p.people),rate:String(p.rate),from:p.origin,budget:String(p.budget)});
+  if(p.reserve!==null)q.set('reserve',String(p.reserve));
+  if(quote&&flightParameters(p,slug)&&Number.isSafeInteger(quote.price)&&quote.price>0&&quote.price<=100000000)q.set('fare',String(quote.price));
+  return '/utazastervezo?'+q.toString();
 }
 export function pickFare(payload:unknown,p:AdvisorProfile,slug:string):FareQuote|null{
   const q=flightParameters(p,slug);

@@ -1,0 +1,30 @@
+const assert=require('node:assert/strict');
+const fs=require('node:fs');const ts=require('typescript');
+require.extensions['.ts']=(m,f)=>m._compile(ts.transpileModule(fs.readFileSync(f,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,esModuleInterop:true}}).outputText,f);
+const {initialPlan,calculatePackages,validPlan,tripLength,readPackagePrefill,restorePlan,changePlan,dailyPlan,flightHref,tasks}=require('../app/utazastervezo/model.ts');
+const {parseDraft,defaultDraft,recommendPublic,plannerUrl}=require('../app/utazasajanlo/recommend.ts');
+const today='2027-01-01',base={...initialPlan,slug:'roma',origin:'DEB',start:'2027-05-01',end:'2027-05-05',people:2,rate:400,budget:800000};
+assert(validPlan(base));assert.deepEqual(tripLength(base),{days:5,nights:4});
+const local=calculatePackages(base);assert.deepEqual(local.map(x=>x.local),[260000,430000,600000]);assert(local.every(x=>x.total===null));assert.equal(local[1].remaining,370000);
+for(const x of local){assert.equal(x.breakdown.reduce((sum,y)=>sum+y.amount,0),x.local);assert(x.breakdown.every(y=>y.amount>=0));}
+const withFare={...base,transport:80000,transportSource:'quote'};const full=calculatePackages(withFare);assert.deepEqual(full.map(x=>x.total),[340000,510000,680000]);assert.equal(full[2].remaining,120000);
+const zero=calculatePackages({...base,transport:0,transportSource:'manual'});assert.equal(zero[0].total,zero[0].local);
+const noBudget=calculatePackages({...base,budget:null});assert(noBudget.every(x=>x.remaining===null&&x.within===null));
+assert.equal(calculatePackages({...base,budget:10000})[0].within,false);
+for(const patch of [{people:0},{people:13},{people:1.5},{rate:0},{rate:10001},{transport:-1},{budget:0},{start:'2027-02-31'},{end:'2027-06-05'},{slug:'fake'}])assert.deepEqual(calculatePackages({...base,...patch}),[],JSON.stringify(patch));
+assert.deepEqual(tripLength({...base,end:'2027-05-31'}),{days:31,nights:30});
+const p=parseDraft({...defaultDraft(today),origin:'DEB',start:base.start,end:base.end,budget:'800000',reserve:'120000',people:'2',rate:'400'},today);assert(p);
+const row=recommendPublic(p).find(x=>x.d.slug==='roma');assert.equal(local[0].local,row.low);assert.equal(local[2].local,row.high);
+function handoff(slug,quote){return readPackagePrefill(new URL(plannerUrl(p,slug,quote),'https://example.test').searchParams,today);}
+const passed=handoff('roma',{price:80000,link:'https://www.aviasales.com/search/test'});assert.equal(passed.transport,80000);assert.equal(passed.transportSource,'quote');assert.equal(passed.budget,800000);assert.equal(passed.origin,'DEB');assert.equal(calculatePackages(passed)[0].total,row.low+80000);
+const reserve=handoff('roma',null);assert.equal(reserve.transport,120000);assert.equal(reserve.transportSource,'reserve');assert.equal(handoff('pecs',{price:80000,link:'x'}).transportSource,'reserve');
+const malformed=readPackagePrefill(new URLSearchParams('cel=roma&date=2027-05-01&back=2027-05-05&people=2&from=evil&budget=200000&reserve=999999&fare=5000'),today);assert.equal(malformed.transport,null);assert.equal(malformed.origin,'');
+assert.equal(readPackagePrefill(new URLSearchParams('cel=pecs'),today).slug,'pecs');assert.equal(readPackagePrefill(new URLSearchParams('cel=wrong'),today),null);
+const old=restorePlan({slug:'roma',start:base.start,end:base.end,people:3,rate:400,flight:42000,checked:[tasks[0],'fake'],notes:{[base.start]:'Saját program','bad':'no'}},true);assert.equal(old.transport,126000);assert.equal(old.transportSource,'manual');assert.deepEqual(old.checked,[tasks[0]]);assert.deepEqual(old.notes,{[base.start]:'Saját program'});
+assert.equal(restorePlan({slug:'roma',people:2,flight:0},true).transport,null);assert.equal(restorePlan({slug:'roma',transport:0,transportSource:'manual'}).transport,0);assert.equal(restorePlan({slug:'fake'}),null);
+for(const [k,v] of [['slug','parizs'],['origin','BUD'],['start','2027-05-02'],['end','2027-05-06'],['people',3]])assert.equal(changePlan(withFare,k,v).transport,null,k);
+assert.equal(changePlan(withFare,'rate',410).transport,80000);assert.equal(changePlan(withFare,'level','premium').transport,80000);assert.equal(changePlan(withFare,'transport',0).transportSource,'manual');
+const itinerary=dailyPlan({...base,notes:{'2027-05-03':'Saját program'}});assert.equal(itinerary.length,5);assert.equal(itinerary[2].text,'Saját program');assert.match(itinerary[4].text,/hazautazás/);
+const search=new URL(flightHref(passed,today),'https://example.test');for(const [k,v] of Object.entries({to:'ROM',from:'DEB',date:base.start,back:base.end,people:'2',budget:'80000',round:'1'}))assert.equal(search.searchParams.get(k),v);
+assert.equal(flightHref({...passed,slug:'pecs'},today),null);assert.equal(new URL(flightHref({...passed,people:12},today),'https://example.test').searchParams.get('people'),null);
+console.log('TravelVia 2.8.6 package planner tests OK (handoff, costs, budget, migration, reset, notes, flight links)');

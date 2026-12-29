@@ -59,7 +59,7 @@ function ResultCard({p,row,state,search,selected,disabled,onSelect}:{p:AdvisorPr
         <a className="tv-guide-main-link" href={'/uticelok/'+d.slug}>Útikalauz <ArrowUpRight size={16}/></a>
         <a className="tv-guide-secondary-link" href={hotelLink(d.name,p.people,p.start,p.end)} target="_blank" rel="sponsored noopener noreferrer">Szálláskeresés <ArrowUpRight size={14}/></a>
         {flightUrl&&<a className="tv-guide-secondary-link" href={flightUrl}>Járatkereső ↗</a>}
-        <a className="tv-guide-secondary-link" href={plannerUrl(p,d.slug)}>Útiterv ↗</a>
+        <a className="tv-guide-secondary-link" href={plannerUrl(p,d.slug,state.quote)}>Útiterv és csomag ↗</a>
       </div>
     </div>
   </article>;
